@@ -1,0 +1,44 @@
+.wt_gant_main_renderer{
+  width: 100%
+}
+.wt_gantt_view_size{
+  display: -webkit-box;
+  background: lightgray;
+  padding: 0px 5px;
+  // margin: 0px auto;
+  input{
+    max-width: 65px;
+  }
+}
+
+.wt_gantt_pill_order .wt_gantt_pill_order_data_content {
+  visibility: hidden;
+  background-color: #fff;
+  border-radius: 10px;
+  border: 1px solid;
+  text-align: center;
+  border-radius: 6px;
+  padding: 5px 0;
+  position: absolute;
+  z-index: 1;
+  margin-top: 1px;
+  top: auto;
+  left: auto;
+  overflow: hidden;
+  padding: 3px;
+  max-width: 200px;
+  margin-left: -60px;
+}
+.wt_gantt_pill_order:hover{
+  z-index: 11 !important;
+  display: table;
+  .wt_gantt_pill_order_data_content {
+    visibility: visible;
+  }
+}
+
+.wt_rental_cancle_order{
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+  background-image: url(/wt_scheduled_rental_order/static/src/image/red-cross.png) !important;
+}

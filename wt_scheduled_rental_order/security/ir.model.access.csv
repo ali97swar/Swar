@@ -1,0 +1,9 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_sale_rental_order_create_wizard_manager,access.sale.rental.order.create.wizard,model_sale_rental_order_create_wizard,sales_team.group_sale_manager,1,1,1,1
+sale_renting.access_sale_rental_schedule_manager,rental.schedule,sale_renting.model_sale_rental_schedule,sales_team.group_sale_manager,1,1,1,1
+access_week_days,access.week.days,model_week_days,,1,0,0,0
+wt_scheduled_rental_order.access_sale_order_cancellation_details,access_sale_order_cancellation_details,wt_scheduled_rental_order.model_sale_order_cancellation_details,base.group_user,1,1,1,1
+
+access_rental_cleaner_availability_wizard,rental.cleaner.availability.wizard,model_rental_cleaner_availability_wizard,base.group_user,1,1,1,1
+access_rental_cleaner_availability_schedule_stat,rental.cleaner.availability.schedule.stat,model_rental_cleaner_availability_schedule_stat,base.group_user,1,0,1,1
+access_rental_cleaner_availability_line,rental.cleaner.availability.line,model_rental_cleaner_availability_line,base.group_user,1,0,1,1

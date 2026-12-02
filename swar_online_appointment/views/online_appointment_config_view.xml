@@ -1,0 +1,179 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Online Appointment Configuration form -->
+    <record id="view_rental_online_appointment_config_form" model="ir.ui.view">
+        <field name="name">rental.online.appointment.config.form</field>
+        <field name="model">rental.online.appointment.config</field>
+        <field name="arch" type="xml">
+            <form string="Online Appointment Configuration">
+                <sheet>
+                    <group>
+                        <field name="active" widget="boolean_toggle"/>
+                        <field name="company_id" invisible="1"/>
+                    </group>
+                    <group string="Working Shifts">
+                        <field name="morning_start_hour" readonly="active"/>
+                        <field name="morning_end_hour" readonly="active"/>
+                        <field name="evening_start_hour" readonly="active"/>
+                        <field name="evening_end_hour" readonly="active"/>
+                    </group>
+                    <group string="Policies">
+                        <field name="slot_interval_minutes" readonly="active"/>
+                        <field name="slot_hold_minutes" readonly="active"/>
+                        <field name="min_hours_before_slot" readonly="active"/>
+                        <field name="slot_order_state_filter" readonly="active"/>
+                        <field name="arrival_flexibility_minutes" readonly="active"/>
+                        <field name="cancellation_hours_before" readonly="active"/>
+                        <field name="reminder_hours_before" readonly="active"/>
+                    </group>
+
+                    <group string="Special Periods">
+                        <field name="period_ids"
+                               context="{'default_config_id': active_id, 'default_company_id': company_id}"
+                               readonly="active">
+                            <tree editable="bottom">
+                                <field name="sequence" optional="hide"/>
+                                <field name="name"/>
+                                <field name="date_start"/>
+                                <field name="date_end"/>
+                                <field name="morning_start_hour"/>
+                                <field name="morning_end_hour"/>
+                                <field name="evening_start_hour"/>
+                                <field name="evening_end_hour"/>
+                                <field name="active" widget="boolean_toggle"/>
+                            </tree>
+                        </field>
+                    </group>
+
+                    <group string="Extras">
+                        <field name="tool_product_id" readonly="active"/>
+                        <field name="delivery_product_id" readonly="active"/>
+                        <field name="online_tax_id" readonly="active"
+                               options="{'no_create': True, 'no_create_edit': True}"/>
+                    </group>
+                    <group string="Location">
+                        <field name="use_location_based_schedule" widget="boolean_toggle" readonly="active"/>
+                        <small colspan="2">If enabled, the system will use the City / Schedule Mapping to auto-pick the
+                            cleaners'
+                            schedule based on the customer's city/state.
+                        </small>
+                    </group>
+                    <group string="Online Payment">
+                        <field name="payment_mode" readonly="active"/>
+                        <field name="payment_partial_percent"
+                               invisible="payment_mode != 'partial'" readonly="active"/>
+                        <field name="payment_deadline_minutes" readonly="active"/>
+                    </group>
+
+                    <group string="Notification">
+                        <field name="new_order_notify_user_ids" widget="many2many_tags"
+                               options="{'no_create_edit': True}" readonly="active"/>
+                        <field name="change_order_notify_user_ids" widget="many2many_tags"
+                               options="{'no_create_edit': True}" readonly="active"/>
+                    </group>
+
+                    <group string="Visit Reminders">
+                        <field name="reminder_enabled" widget="boolean_toggle" readonly="active"/>
+                        <field name="reminder_hours_before"
+                               invisible="not reminder_enabled" readonly="active"/>
+                        <field name="reminder_window_minutes"
+                               invisible="not reminder_enabled" readonly="active"/>
+                        <field name="reminder_channel"
+                               invisible="not reminder_enabled" readonly="active"/>
+
+                        <field name="reminder_email_template_id"
+                               invisible="not reminder_enabled or (reminder_channel not in ('email', 'both'))" readonly="active"/>
+                        <field name="reminder_whatsapp_template_id"
+                               invisible="not reminder_enabled or (reminder_channel not in ('whatsapp', 'both'))" readonly="active"/>
+                    </group>
+
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids"/>
+                    <field name="message_ids"/>
+                    <field name="activity_ids"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_rental_online_appointment_config_tree" model="ir.ui.view">
+        <field name="name">rental.online.appointment.config.tree</field>
+        <field name="model">rental.online.appointment.config</field>
+        <field name="arch" type="xml">
+            <tree string="Online Appointment">
+                <field name="company_id"/>
+                <field name="morning_start_hour"/>
+                <field name="morning_end_hour"/>
+                <field name="evening_start_hour"/>
+                <field name="evening_end_hour"/>
+                <field name="arrival_flexibility_minutes"/>
+                <field name="cancellation_hours_before"/>
+                <field name="reminder_hours_before"/>
+                <field name="use_location_based_schedule"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="action_rental_online_appointment_config" model="ir.actions.act_window">
+        <field name="name">Online Appointment Configuration</field>
+        <field name="res_model">rental.online.appointment.config</field>
+        <field name="view_mode">tree,form</field>
+        <field name="target">current</field>
+    </record>
+
+    <record id="view_rental_online_appointment_period_tree" model="ir.ui.view">
+        <field name="name">rental.online.appointment.period.tree</field>
+        <field name="model">rental.online.appointment.period</field>
+        <field name="arch" type="xml">
+            <tree string="Special Periods">
+                <field name="sequence" optional="hide"/>
+                <field name="name"/>
+                <field name="company_id"/>
+                <field name="date_start"/>
+                <field name="date_end"/>
+                <field name="morning_start_hour"/>
+                <field name="morning_end_hour"/>
+                <field name="evening_start_hour"/>
+                <field name="evening_end_hour"/>
+                <field name="active" widget="boolean_toggle"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_rental_online_appointment_period_form" model="ir.ui.view">
+        <field name="name">rental.online.appointment.period.form</field>
+        <field name="model">rental.online.appointment.period</field>
+        <field name="arch" type="xml">
+            <form string="Special Period">
+                <sheet>
+                    <group>
+                        <field name="active" widget="boolean_toggle"/>
+                        <field name="sequence"/>
+                        <field name="name"/>
+                        <field name="company_id"/>
+                        <field name="config_id"/>
+                    </group>
+                    <group string="Dates">
+                        <field name="date_start"/>
+                        <field name="date_end"/>
+                    </group>
+                    <group string="Working Shifts">
+                        <field name="morning_start_hour"/>
+                        <field name="morning_end_hour"/>
+                        <field name="evening_start_hour"/>
+                        <field name="evening_end_hour"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <menuitem id="menu_rental_online_appointment_config"
+              name="Online Appointment"
+              parent="sale_renting.menu_rental_config"
+              action="action_rental_online_appointment_config"
+              sequence="50"/>
+
+</odoo>

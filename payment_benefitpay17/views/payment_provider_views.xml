@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="payment_provider_form" model="ir.ui.view">
+        <field name="name">Benefit Provider Form</field>
+        <field name="model">payment.provider</field>
+        <field name="inherit_id" ref="payment.payment_provider_form"/>
+        <field name="arch" type="xml">
+            <group name="provider_credentials" position="inside">
+                <group invisible="code != 'benefitpay'"
+                       name="benefit_credentials">
+                    <field name="benefitpay_id"
+                           string="Merchant ID"
+                           required="code == 'benefitpay' and state != 'disabled'"/>
+                    <field name="benefitpay_app_id"
+                           string="App ID"
+                           required="code == 'benefitpay' and state != 'disabled'"/>
+                    <field name="benefitpay_secret_key"
+                           string="Secret Key"
+                           required="code == 'benefitpay' and state != 'disabled'"
+                           password="True"/>
+                    <field name="benefitpay_merchant_name"
+                           string="Merchant Name"
+                           required="code == 'benefitpay' and state != 'disabled'"/>
+                    <field name="benefitpay_mcc"
+                           string="MCC"
+                           required="code == 'benefitpay' and state != 'disabled'"/>
+                    <field name="benefitpay_merchant_city"
+                           string="Merchant City"
+                           required="code == 'benefitpay' and state != 'disabled'"/>
+                    <field name="benefitpay_country"
+                           string="Country"
+                           required="code == 'benefitpay' and state != 'disabled'"/>
+                    <field name="benefitpay_password"
+                           string="Tranportal Password"
+                           required="code == 'benefitpay' and state != 'disabled'"
+                           password="True"/>
+                    <field name="benefitpay_resource_key"
+                           string="Resource Key"
+                           required="code == 'benefitpay' and state != 'disabled'"
+                           password="True"/>
+                </group>
+            </group>
+        </field>
+    </record>
+
+</odoo>

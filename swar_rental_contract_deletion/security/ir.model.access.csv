@@ -1,0 +1,2 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_swar_rental_contract_deletion_wizard,swar.rental.contract.deletion.wizard access,model_swar_rental_contract_deletion_wizard,swar_rental_contract_deletion.group_rental_contract_deletion_user,1,1,1,1

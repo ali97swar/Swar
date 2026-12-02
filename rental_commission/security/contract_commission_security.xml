@@ -1,0 +1,30 @@
+<odoo>
+    <data noupdate="1">
+        <!-- Allows standard authenticated users to READ only their own contract commission records.
+             This prevents employees from seeing colleagues' commission data. -->
+        <record id="contract_commission_employee_rule" model="ir.rule">
+            <field name="name">Employee Contract Commission Read Access</field>
+            <field name="model_id" ref="model_contract_commission"/>
+            <field name="groups" eval="[(4, ref('base.group_user'))]"/>
+            <!-- Domain: The employee linked to the commission must be linked to the current user. -->
+            <field name="domain_force">[('employee_id.user_id', '=', user.id)]</field>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="False"/>
+            <field name="perm_create" eval="False"/>
+            <field name="perm_unlink" eval="False"/>
+        </record>
+
+        <!-- Record rule for commission lines, allowing employees to see lines of their accessible commissions. -->
+        <record id="contract_commission_line_employee_rule" model="ir.rule">
+            <field name="name">Employee Contract Commission Line Read Access</field>
+            <field name="model_id" ref="model_contract_commission_line"/>
+            <field name="groups" eval="[(4, ref('base.group_user'))]"/>
+            <!-- Domain: The parent commission must be accessible to the current user (which is handled by the rule above) -->
+            <field name="domain_force">[('commission_id.employee_id.user_id', '=', user.id)]</field>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="False"/>
+            <field name="perm_create" eval="False"/>
+            <field name="perm_unlink" eval="False"/>
+        </record>
+    </data>
+</odoo>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <template id="afs_show_checkout_payment_page" name="Payment Page">
+        <t t-call="website.layout">
+            <div id="show_checkout_payment_page_div"
+                 t-att-data-session-id="data['session_id']"
+                 t-att-data-provider="data['provider']"
+                 t-att-data-result="data['result']"
+                 t-att-data-error-explanation="data['error']['explanation']">
+            </div>
+            <script type="text/javascript" src="/az_afs_payment17/static/src/js/afs_checkout.js"></script>
+        </t>
+    </template>
+</odoo>

@@ -1,0 +1,49 @@
+<odoo>
+    <record id="view_order_form_survey_links" model="ir.ui.view">
+        <field name="name">sale.order.form.survey.links</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet//div[@class='oe_button_box']" position="inside">
+                <button type="object" name="action_open_survey_participations" class="oe_stat_button"
+                        icon="fa-check-square-o"
+                        invisible="survey_user_input_count &lt; 1">
+                    <div class="o_stat_info">
+                        <span class="o_stat_value">
+                            <field name="survey_user_input_count"/>
+                        </span>
+                        <span class="o_stat_text">Survey Participations</span>
+                    </div>
+                </button>
+
+<!--                <button class="oe_stat_button"-->
+<!--                        invisible="survey_link_count &lt; 1"-->
+<!--                        type="object" name="action_open_survey_links" icon="fa-comment">-->
+<!--                    <div class="o_stat_info">-->
+<!--                        <span class="o_stat_value">-->
+<!--                            <field name="survey_link_count"/>-->
+<!--                        </span>-->
+<!--                        <span class="o_stat_text">Survey Links</span>-->
+<!--                    </div>-->
+<!--                </button>-->
+            </xpath>
+
+            <xpath expr="//sheet/notebook" position="inside">
+                <page string="Surveys">
+                    <group>
+                        <field name="survey_direct_url" widget="url" string="Direct Attempt URL" invisible="1" readonly="1"/>
+                        <field name="survey_public_short_url" widget="CopyClipboardChar" string="Survey Short URL" readonly="1"/>
+                    </group>
+                    <field name="survey_link_ids" context="{'default_sale_order_id': active_id}" readonly="1">
+                        <tree editable="bottom">
+                            <field name="survey_id"/>
+                            <field name="user_input_id" readonly="1"/>
+                            <field name="public_short_url" widget="url" readonly="1" string="Short URL"/>
+                        </tree>
+                    </field>
+                </page>
+            </xpath>
+
+        </field>
+    </record>
+</odoo>

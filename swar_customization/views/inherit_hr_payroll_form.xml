@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record model="ir.ui.view" id="view_hr_payslip_form_swar">
+		<field name="name">hr.payslip.form</field>
+		<field name="model">hr.payslip</field>
+		<field name="inherit_id" ref="hr_payroll.view_hr_payslip_form"/>
+		<field name="arch" type="xml">
+			 <field name="struct_id" position="after">
+			 	<field name="employee_overtime" invisible="1"/>
+			 </field>
+		</field>
+	</record>
+</odoo>

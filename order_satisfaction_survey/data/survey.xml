@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+            <record id="survey_customer_satisfaction" model="survey.survey">
+        <field name="title">استبيان رضا خدمة التنظيف / Cleaning Service Satisfaction</field>
+        <field name="description"><![CDATA[
+نقدّر وقتكم. الرجاء تعبئة هذا الاستبيان القصير لتحسين خدماتنا.
+We appreciate your time. Please fill this short survey to help us improve.
+        ]]></field>
+        <field name="survey_type">survey</field>
+        <field name="access_mode">public</field>
+        <field name="scoring_type">no_scoring</field>
+        <field name="questions_layout">one_page</field>
+        <field name="users_login_required">False</field>
+        <field name="is_attempts_limited">True</field>
+        <field name="attempts_limit">1</field>
+    </record>
+
+    <record id="q1_quality" model="survey.question">
+        <field name="survey_id" ref="survey_customer_satisfaction"/>
+        <field name="title">1- كيف تقيم جودة الخدمة المقدمة؟ / 1- How would you rate the quality of the service provided?</field>
+        <field name="question_type">simple_choice</field>
+        <field name="constr_mandatory">True</field>
+        <field name="sequence">1</field>
+        <field name="suggested_answer_ids" eval="[
+            (0,0,{'value':'ممتاز / Excellent'}),
+            (0,0,{'value':'جيد جدًا / Very good'}),
+            (0,0,{'value':'جيد / Good'}),
+            (0,0,{'value':'مقبول / Fair'}),
+            (0,0,{'value':'ضعيف / Poor'})
+        ]"/>
+    </record>
+
+    <record id="q2_expectations" model="survey.question">
+        <field name="survey_id" ref="survey_customer_satisfaction"/>
+        <field name="title">2- هل تم تنظيف المنزل بشكل يلبي توقعاتكم؟ / 2- Was your home cleaned to meet your expectations?</field>
+        <field name="question_type">simple_choice</field>
+        <field name="constr_mandatory">True</field>
+        <field name="sequence">2</field>
+        <field name="suggested_answer_ids" eval="[
+            (0,0,{'value':'نعم تمامًا / Fully satisfied'}),
+            (0,0,{'value':'إلى حد كبير / Mostly satisfied'}),
+            (0,0,{'value':'إلى حد ما / Somewhat / Neutral'}),
+            (0,0,{'value':'غير راض / Unsatisfied'})
+        ]"/>
+    </record>
+
+    <record id="q3_professionalism" model="survey.question">
+        <field name="survey_id" ref="survey_customer_satisfaction"/>
+        <field name="title">3- كيف تقيم احترافية وسلوك العاملة أثناء الخدمة؟ / 3- How would you rate the professionalism and behavior of the cleaner during the service?</field>
+        <field name="question_type">simple_choice</field>
+        <field name="constr_mandatory">True</field>
+        <field name="sequence">3</field>
+        <field name="suggested_answer_ids" eval="[
+            (0,0,{'value':'ممتاز / Excellent'}),
+            (0,0,{'value':'جيد جدًا / Very good'}),
+            (0,0,{'value':'جيد / Good'}),
+            (0,0,{'value':'مقبول / Fair'}),
+            (0,0,{'value':'ضعيف / Poor'})
+        ]"/>
+    </record>
+
+    <record id="q4_ontime" model="survey.question">
+        <field name="survey_id" ref="survey_customer_satisfaction"/>
+        <field name="title">4- هل قُدمت الخدمة في الوقت المُجدول؟ / 4- Was the service provided at the scheduled time?</field>
+        <field name="question_type">simple_choice</field>
+        <field name="constr_mandatory">True</field>
+        <field name="sequence">4</field>
+        <field name="suggested_answer_ids" eval="[
+            (0,0,{'value':'ممتاز / Excellent'}),
+            (0,0,{'value':'جيد جدًا / Very good'}),
+            (0,0,{'value':'جيد / Good'}),
+            (0,0,{'value':'مقبول / Fair'}),
+            (0,0,{'value':'ضعيف / Poor'})
+        ]"/>
+    </record>
+
+
+    <record id="q5_communication" model="survey.question">
+        <field name="survey_id" ref="survey_customer_satisfaction"/>
+        <field name="title">5- كيف تقيم سهولة التواصل مع الشركة واحترافية فريقنا؟ / 5- How would you rate the ease of communication and professionalism of our team?</field>
+        <field name="question_type">simple_choice</field>
+        <field name="constr_mandatory">True</field>
+        <field name="sequence">5</field>
+        <field name="suggested_answer_ids" eval="[
+            (0,0,{'value':'ممتاز / Excellent'}),
+            (0,0,{'value':'جيد جدًا / Very good'}),
+            (0,0,{'value':'جيد / Good'}),
+            (0,0,{'value':'مقبول / Fair'}),
+            (0,0,{'value':'ضعيف / Poor'})
+        ]"/>
+    </record>
+
+    <record id="q6_use_again" model="survey.question">
+        <field name="survey_id" ref="survey_customer_satisfaction"/>
+        <field name="title">6- هل تنوي استخدام خدماتنا مرة أخرى؟ / 6- Would you use our service again?</field>
+        <field name="question_type">simple_choice</field>
+        <field name="constr_mandatory">True</field>
+        <field name="sequence">6</field>
+        <field name="suggested_answer_ids" eval="[
+            (0,0,{'value':'نعم بالتأكيد / Definitely'}),
+            (0,0,{'value':'ربما / Maybe'}),
+            (0,0,{'value':'لا / No'})
+        ]"/>
+    </record>
+
+    <record id="q7_recommend" model="survey.question">
+        <field name="survey_id" ref="survey_customer_satisfaction"/>
+        <field name="title">7- هل تنصح أصدقاءك ومعارفك بنا؟ / 7- Would you recommend our service to your friends?</field>
+        <field name="question_type">simple_choice</field>
+        <field name="constr_mandatory">True</field>
+        <field name="sequence">7</field>
+        <field name="suggested_answer_ids" eval="[
+            (0,0,{'value':'نعم بالتأكيد / Definitely'}),
+            (0,0,{'value':'ربما / Maybe'}),
+            (0,0,{'value':'لا / No'})
+        ]"/>
+    </record>
+
+    <record id="q8_feedback" model="survey.question">
+        <field name="survey_id" ref="survey_customer_satisfaction"/>
+        <field name="title">- يرجى كتابة أي اقتراحات أو ملاحظات لتحسين الخدمة: / - Please write any suggestions or feedback to improve our service:</field>
+        <field name="question_type">text_box</field>
+        <field name="constr_mandatory">False</field>
+        <field name="sequence">8</field>
+    </record>
+    </data>
+</odoo>

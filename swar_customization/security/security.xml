@@ -1,0 +1,11 @@
+<odoo>
+    <data>
+        <record id="swar_confirm_free_so" model="res.groups">
+            <field name="name">Approve SO</field>
+        </record>
+
+        <record id="swar_cancel_free_so" model="res.groups">
+            <field name="name">Cancel SO</field>
+        </record>
+    </data>
+</odoo>

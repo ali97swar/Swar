@@ -1,0 +1,5 @@
+<odoo>
+    <record id="group_online_appointment_configuration" model="res.groups">
+        <field name="name">Can Access Online Appointment Configuration</field>
+    </record>
+</odoo>

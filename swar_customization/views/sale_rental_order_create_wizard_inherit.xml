@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="sale_rental_order_create_wizard_form_inherit" model="ir.ui.view">
+        <field name="name">sale.rental.order.create.wizard.form.inherit</field>
+        <field name="model">sale.rental.order.create.wizard</field>
+        <field name="inherit_id" ref="wt_scheduled_rental_order.sale_rental_order_create_wizard_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='product_ids']" position="after">
+                <field name="employee_password" required="True" password="True"/>
+                <field name="tax_id"/>
+            </xpath>
+
+            <xpath expr="//field[@name='tool_product_id']" position="after">
+                <field name="advance_payment_readonly" invisible="1"/>
+                <field name="advance_payment" readonly="advance_payment_readonly" required="1" force_save="1"/>
+                <field name="driver_id" required="1"/>
+
+            </xpath>
+
+<!--            <xpath expr="//field[@name='to_hour']" position="after">-->
+<!--                <field name="driver_id" required="1"/>-->
+<!--            </xpath>-->
+            <xpath expr="//form/sheet/div" position="after">
+                <group>
+                    <field name="order_note"/>
+                </group>
+            </xpath>
+        </field>
+    </record>
+</odoo>

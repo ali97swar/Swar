@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Show Sale Order on the Survey Participation FORM -->
+    <record id="view_survey_user_input_form_inherit_so" model="ir.ui.view">
+        <field name="name">survey.user_input.form.inherit.sale.order</field>
+        <field name="model">survey.user_input</field>
+        <field name="inherit_id" ref="survey.survey_user_input_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet/group" position="inside">
+                <group string="Sale Order">
+                    <field name="sale_order_id" options="{'no_create': True, 'no_open': False}" readonly="1"/>
+                </group>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_survey_user_input_tree_inherit_so" model="ir.ui.view">
+        <field name="name">survey.user_input.tree.inherit.sale.order</field>
+        <field name="model">survey.user_input</field>
+        <field name="inherit_id" ref="survey.survey_user_input_view_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='survey_id']" position="after">
+                <field name="sale_order_id"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_survey_user_input_search_inherit_so" model="ir.ui.view">
+        <field name="name">survey.user_input.search.inherit.sale.order</field>
+        <field name="model">survey.user_input</field>
+        <field name="inherit_id" ref="survey.survey_user_input_view_search"/>
+        <field name="arch" type="xml">
+            <xpath expr="//search" position="inside">
+                <field name="sale_order_id" string="Sale Order"/>
+                <filter name="filter_has_so" string="With Sale Order"
+                        domain="[('sale_order_id','!=',False)]"/>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

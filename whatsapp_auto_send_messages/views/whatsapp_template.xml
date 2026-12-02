@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <data>
+        <record id="whatsapp_template_button_view_form_send_wp_message_on_confirm" model="ir.ui.view">
+            <field name="name">whatsapp.template.button.view.form.send.wp.message.on.confirm</field>
+            <field name="model">whatsapp.template</field>
+            <field name="inherit_id" ref="whatsapp.whatsapp_template_view_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='footer_text']" position="after">
+                    <field name="send_wp_message_on_confirm" widget="boolean_toggle" groups="whatsapp.group_whatsapp_admin"/>
+                </xpath>
+            </field>
+        </record>
+    </data>
+</odoo>

@@ -1,0 +1,41 @@
+<odoo>
+    <record id="view_swar_rental_contract_deletion_wizard_form" model="ir.ui.view">
+        <field name="name">swar.rental.contract.deletion.wizard.form</field>
+        <field name="model">swar.rental.contract.deletion.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Rental Contract Deletion">
+                <sheet>
+                    <group>
+                        <field name="sale_order_id" options="{'no_create': True}"/>
+                        <field name="repeat_related_order_ids"
+                               widget="many2many_tags"/>
+                        <field name="delete_main_order"/>
+                    </group>
+                    <footer>
+                        <button string="Delete Related Orders"
+                                type="object"
+                                name="action_cancel_delete_orders"
+                                class="btn-primary"/>
+                        <button string="Cancel"
+                                class="btn-secondary"
+                                special="cancel"/>
+                    </footer>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_swar_rental_contract_deletion_wizard" model="ir.actions.act_window">
+        <field name="name">Rental Contract Deletion</field>
+        <field name="res_model">swar.rental.contract.deletion.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="view_swar_rental_contract_deletion_wizard_form"/>
+        <field name="target">new</field>
+        <field name="res_id" eval="False"/>
+    </record>
+
+    <menuitem id="menu_swar_rental_contract_deletion" name="Rental Contract Deletion"
+              parent="sale_renting.rental_order_menu"
+              action="action_swar_rental_contract_deletion_wizard"
+              groups="swar_rental_contract_deletion.group_rental_contract_deletion_user"/>
+</odoo>

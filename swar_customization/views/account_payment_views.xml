@@ -1,0 +1,33 @@
+<odoo>
+    <record id="view_account_payment_search_adv_unlinked" model="ir.ui.view">
+        <field name="name">account.payment.search.adv.unlinked</field>
+        <field name="model">account.payment</field>
+        <field name="inherit_id" ref="account.view_account_payment_search"/>
+        <field name="arch" type="xml">
+            <xpath expr="//search" position="inside">
+                <filter name="advance_payment" domain="[('is_advance_payment','=',True)]" string="Advance Payment"/>
+                <filter name="advance_no_invoice"
+                        string="Advance without Invoice"
+                        domain="[('is_advance_payment','=',True),
+                         ('state','=','posted'),
+                         ('payment_type','=','inbound'),
+                         ('partner_type','=','customer'),
+                         ('has_invoice_link','=',False)]"/>
+
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_account_payment_form" model="ir.ui.view">
+        <field name="name">account.payment.form</field>
+        <field name="model">account.payment</field>
+        <field name="inherit_id" ref="account.view_account_payment_form"/>
+        <field name="arch" type="xml">
+
+            <xpath expr="//field[@name='ref']" position="after">
+                <field name="is_advance_payment" invisible="1"/>
+                <field name="linked_sale_ids" widget="many2many_tags" invisible="not is_advance_payment"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

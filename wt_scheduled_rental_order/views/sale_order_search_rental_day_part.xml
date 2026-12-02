@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+    <record id="view_order_filter_rental_day_part" model="ir.ui.view">
+        <field name="name">sale.order.search.rental_day_part</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_sales_order_filter"/>
+        <field name="arch" type="xml">
+
+            <xpath expr="//filter[@name='my_sale_orders_filter']" position="after">
+                <filter string="AM Orders"
+                        name="am_rental_orders"
+                        domain="[('rental_day_part', '=', 'am')]"/>
+                <filter string="PM Orders"
+                        name="pm_rental_orders"
+                        domain="[('rental_day_part', '=', 'pm')]"/>
+            </xpath>
+
+            <xpath expr="//group" position="inside">
+                <filter string="AM / PM"
+                        name="group_by_rental_day_part"
+                        context="{'group_by': 'rental_day_part'}"/>
+            </xpath>
+
+        </field>
+    </record>
+
+</odoo>

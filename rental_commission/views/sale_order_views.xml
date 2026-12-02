@@ -1,0 +1,53 @@
+<odoo>
+    <record id="view_order_form_rental_commission_ext" model="ir.ui.view">
+        <field name="name">sale.order.form.rental.commission.ext</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="arch" type="xml">
+
+            <!-- Insert a new page in the notebook for Rental Commission details -->
+            <xpath expr="//notebook/page[@name='other_information']" position="after">
+                <page string="Rental Commission" name="rental_commission" groups="base.group_user">
+                    <group string="Rental Contract Details">
+                        <field name="is_rental_contract"/>
+
+                        <!-- Show these fields only if 'is_rental_contract' is true -->
+                        <field name="contract_start_date"
+                            field_attrs="{'required': [('is_rental_contract', '=', True)], 'invisible': [('is_rental_contract', '=', False)]}"
+                        />
+                        <field name="contract_end_date"
+                            field_attrs="{'required': [('is_rental_contract', '=', True)], 'invisible': [('is_rental_contract', '=', False)]}"
+                        />
+                    </group>
+
+                    <group string="Commission Calculation" field_attrs="{'invisible': [('is_rental_contract', '=', False)]}">
+                        <field name="contract_duration_days" readonly="1"/>
+                        <field name="contract_commission_per_day" readonly="1"/>
+                        <field name="contract_commission_amount" widget="monetary" readonly="1"/>
+                        <field name="is_contract_commission_paid" widget="badge"/>
+                    </group>
+
+                    <p class="oe_grey" field_attrs="{'invisible': [('is_rental_contract', '=', False)]}">
+                        Note: Commission is calculated at 2 BHD per day based on contract duration (inclusive of start/end dates).
+                    </p>
+                </page>
+            </xpath>
+
+            <!-- REMOVED THE FAILING XPATHS:
+            The previous XPaths attempting to modify attributes on 'employee_commission_amount'
+            and 'is_commission_paid' are failing because those fields are added by another
+            extension view ('sale_order_views.xml') which may not have been loaded yet.
+            Removing them resolves the ParseError.
+
+            Original failing code:
+            <xpath expr="//field[@name='employee_commission_amount']" position="attributes">
+                <attribute name="field_attrs">{'invisible': [('is_rental_contract', '=', True)]}</attribute>
+            </xpath>
+            <xpath expr="//field[@name='is_commission_paid']" position="attributes">
+                <attribute name="field_attrs">{'invisible': [('is_rental_contract', '=', True)]}</attribute>
+            </xpath>
+            -->
+
+        </field>
+    </record>
+</odoo>

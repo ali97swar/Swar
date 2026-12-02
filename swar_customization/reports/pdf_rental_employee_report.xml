@@ -1,0 +1,304 @@
+<odoo>
+    <template id="external_layout_pdf_rental_employee_report">
+        <!-- unchanged header/footer -->
+        <t t-if="not o" t-set="o" t-value="doc"/>
+        <t t-if="not company">
+            <t t-if="company_id">
+                <t t-set="company" t-value="company_id"/>
+            </t>
+            <t t-elif="o and 'company_id' in o and o.company_id.sudo()">
+                <t t-set="company" t-value="o.company_id.sudo()"/>
+            </t>
+            <t t-else="else">
+                <t t-set="company" t-value="res_company"/>
+            </t>
+        </t>
+        <div t-attf-class="header o_company_#{company.id}_layout" t-att-style="report_header_style">
+            <div class="row">
+                <div class="col-3 mb4">
+                    <img t-if="company.logo" t-att-src="image_data_uri(company.logo)" style="height:80px;width:80px;"
+                         alt="Logo"/>
+                </div>
+                <div class="col-9 text-end" style="margin-top:22px;" t-if="company.report_header"
+                     t-field="company.report_header">
+                    Company tagline
+                </div>
+            </div>
+            <div t-if="company.logo or company.report_header" class="row zero_min_height">
+                <div class="col-12">
+                    <div style="border-bottom: 1px solid black;"/>
+                </div>
+            </div>
+        </div>
+        <div class="article o_report_layout_standard">
+            <t t-raw="0"/>
+        </div>
+        <div class="footer o_background_footer">
+            <div class="text-center" style="font-size:14px;">
+                <div t-if="report_type == 'pdf'" class="text-muted">
+                    Page:
+                    <span class="page"/>
+                    of
+                    <span class="topage"/>
+                </div>
+            </div>
+        </div>
+    </template>
+
+    <template id="pdf_rental_employee_report">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+                <t t-call="swar_customization.external_layout_pdf_rental_employee_report">
+                    <div class="page">
+                        <style>
+                            .page { font-family: 'SakkalMajalla'; }
+                            tr, td, th { border: 1px solid black; }
+                            th {
+                            font-weight: bold; color: #800080; text-align: center;
+                            font-size: 20px; background-color: #d9d9d9;
+                            }
+                        </style>
+
+                        <div class="row" style="font-weight:bold;">
+                            <div class="col-1">
+                                <h4>Date From:</h4>
+                            </div>
+                            <div class="col-2" style="color:#800080;font-size:20px;text-align:left;">
+                                <h4>
+                                    <t t-esc="doc.date"/>
+                                </h4>
+                            </div>
+                            <div class="col-1">
+                                <h4>Date To:</h4>
+                            </div>
+                            <div class="col-2" style="color:#800080;font-size:20px;text-align:left;">
+                                <h4>
+                                    <t t-esc="doc.date_to"/>
+                                </h4>
+                            </div>
+                            <div class="col-1">
+                                <h4>Schedule:</h4>
+                            </div>
+                            <div class="col-2" style="color:#800080;font-size:20px;text-align:left;">
+                                <h4>
+                                    <t t-if="doc.schedule">
+                                        <t t-esc="dict(doc._fields['schedule'].selection)[doc.schedule]"/>
+                                    </t>
+                                    <t t-if="not doc.schedule">All</t>
+                                </h4>
+                            </div>
+                        </div>
+
+                        <t t-set="all_data" t-value="doc.get_so_invoices()"/>
+
+                        <!-- PER-SCHEDULE INVOICE TABLES -->
+                        <span style="page-break-inside: avoid;">
+                            <t t-foreach="all_data['by_schedule'].items()" t-as="sched_section">
+                                <t t-set="sched_code" t-value="sched_section[0]"/>
+                                <t t-set="sched_data" t-value="sched_section[1]"/>
+
+                                <h2 style="margin-top:20px; color:#760a34; font-weight:bold; text-decoration:underline;">
+                                    <t t-esc="dict(doc._fields['schedule'].selection)[sched_code]"/>
+                                </h2>
+                                <table class="table table-sm">
+                                    <thead>
+                                        <tr>
+                                            <th>#</th>
+                                            <th>Invoice #</th>
+                                            <th>Order ref #</th>
+                                            <th>Customer</th>
+                                            <th>Amount Total</th>
+                                            <th>VAT Amount</th>
+                                            <th>Advance Payment</th>
+                                            <th>Amount Paid</th>
+                                            <th>Amount Due</th>
+                                            <th>Employee</th>
+                                            <th>Staff Name(s)</th>
+                                        </tr>
+                                    </thead>
+                                    <t t-set="line_no" t-value="1"/>
+                                    <t t-foreach="sched_data['invoices']" t-as="invoice">
+                                        <tr>
+                                            <td>
+                                                <t t-esc="line_no"/>
+                                            </td>
+                                            <td>
+                                                <t t-esc="invoice['name']"/>
+                                            </td>
+                                            <td>
+                                                <t t-esc="invoice['order_ref']"/>
+                                            </td>
+                                            <td>
+                                                <t t-esc="invoice['partner_name']"/>
+                                            </td>
+                                            <td>
+                                                <t t-esc="invoice['amount_total']"/>
+                                            </td>
+                                            <td>
+                                                <t t-esc="invoice['vat_amount']"/>
+                                            </td>
+                                            <td>
+                                                <t t-esc="invoice.get('advance_payment', 0.0)"/>
+                                            </td>
+                                            <td>
+                                                <t t-esc="invoice['amount_paid']"/>
+                                            </td>
+                                            <td>
+                                                <t t-esc="invoice['amount_residual']"/>
+                                            </td>
+                                            <td>
+                                                <t t-esc="invoice['employee_name']"/>
+                                            </td>
+                                            <td>
+                                                <t t-esc="invoice['staffs']"/>
+                                            </td>
+                                        </tr>
+                                        <t t-set="line_no" t-value="line_no + 1"/>
+                                    </t>
+                                    <tr style="background-color:#d9d9d9;">
+                                        <td colspan="4">
+                                            <strong>Total</strong>
+                                        </td>
+                                        <td>
+                                            <t t-esc="sched_data['total_amount']"/>
+                                        </td>
+                                        <td>
+                                            <t t-esc="sched_data['total_vat']"/>
+                                        </td>
+                                        <td>
+                                            <t t-esc="sched_data['total_advance']"/>
+                                        </td>
+                                        <td>
+                                            <t t-esc="sched_data['total_paid']"/>
+                                        </td>
+                                        <td>
+                                            <t t-esc="sched_data['amount_residual']"/>
+                                        </td>
+                                        <td/>
+                                        <td/>
+                                    </tr>
+                                </table>
+                            </t>
+                        </span>
+                        <br/>
+                        <t t-set="by_schedule" t-value="all_data['by_schedule']"/>
+                        <t t-set="total_orders_count" t-value="sum(len(data['invoices']) for data in by_schedule.values())"/>
+                        <t t-set="total_vat_all" t-value="sum(data['total_vat'] for data in by_schedule.values())"/>
+                        <t t-set="total_amount_all" t-value="sum(data['total_amount'] for data in by_schedule.values())"/>
+                        <t t-set="total_untaxed_all" t-value="total_amount_all - total_vat_all"/>
+
+                        <table class="table table-sm" style="width: 50%; margin-bottom: 10px;">
+                            <thead>
+                                <tr style="background-color:#f5f5f5;">
+                                    <th>Total Orders</th>
+                                    <th>Total Untaxed</th>
+                                    <th>Total VAT</th>
+                                    <th>Total</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td style="text-align: center;"><t t-esc="total_orders_count"/></td>
+                                    <td style="text-align: center;"><t t-esc="total_untaxed_all"/></td>
+                                    <td style="text-align: center;"><t t-esc="total_vat_all"/></td>
+                                    <td style="text-align: center;"><t t-esc="total_amount_all"/></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <br/>
+                        <div class="row" style="page-break-inside: avoid;">
+                            <div class="col-6">
+                                <h4 style="color:#760a34; font-weight:bold;">
+                                    Payments Breakdown
+                                </h4>
+                                <table class="table table-sm">
+                                    <thead>
+                                        <tr>
+                                            <th>Journal</th>
+                                            <th>Advance Payments</th>
+                                            <th>Invoice Payments</th>
+                                            <th>Balance Payments</th>
+                                            <th>Total</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <t t-foreach="all_data['journal_totals'].items()" t-as="journal">
+                                            <tr>
+                                                <td>
+                                                    <strong>
+                                                        <t t-esc="journal[0]"/>
+                                                    </strong>
+                                                </td>
+                                                <td>
+                                                    <t t-esc="journal[1]['advance'] or 0.0"/>
+                                                </td>
+                                                <td>
+                                                    <t t-esc="journal[1]['invoice'] or 0.0"/>
+                                                </td>
+                                                <td>
+                                                    <t t-esc="journal[1]['balance'] or 0.0"/>
+                                                </td>
+                                                <td>
+                                                    <t t-esc="round(
+                                                    (journal[1]['advance'] or 0.0)
+                                                    + (journal[1]['invoice'] or 0.0)
+                                                    + (journal[1]['balance'] or 0.0), 3)"/>
+                                                </td>
+                                            </tr>
+                                        </t>
+                                        <tr style="font-weight:bold; background-color:#f0f0f0;">
+                                            <td>Total</td>
+                                            <td>
+                                                <t t-esc="all_data['sum_advance_all'] or 0.0"/>
+                                            </td>
+                                            <td>
+                                                <t t-esc="all_data['sum_invoice_all'] or 0.0"/>
+                                            </td>
+                                            <td>
+                                                <t t-esc="all_data['sum_balance_all'] or 0.0"/>
+                                            </td>
+                                            <td>
+                                                <t t-esc="all_data['sum_all_types'] or 0.0"/>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+
+    <record id="paperformat_pdf_rental_employee" model="report.paperformat">
+        <field name="name">paperformat_pdf_rental_employee</field>
+        <field name="default" eval="True"/>
+        <field name="format">A4</field>
+        <field name="orientation">Landscape</field>
+        <field name="margin_top">35</field>
+        <field name="margin_bottom">0</field>
+        <field name="margin_left">0</field>
+        <field name="margin_right">0</field>
+        <field name="header_line" eval="False"/>
+        <field name="header_spacing">30</field>
+        <field name="disable_shrinking" eval="True"/>
+        <field name="dpi">96</field>
+    </record>
+
+    <record id="pdf_rental_employee_report_action" model="ir.actions.report">
+        <field name="name">Rental Employee Report</field>
+        <field name="model">rental.employee.wizard</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">swar_customization.pdf_rental_employee_report</field>
+        <field name="report_file">swar_customization.pdf_rental_employee_report</field>
+        <field name="binding_type">report</field>
+        <field name="print_report_name">'Rental Employee Report'</field>
+        <field name="paperformat_id" ref="paperformat_pdf_rental_employee"/>
+        <field name="groups_id" eval="[
+            (4, ref('account.group_account_manager')),
+            (4, ref('base.group_erp_manager'))
+        ]"/>
+    </record>
+</odoo>

@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!--
+        BenefitPay Inline Form
+        ======================
+        Odoo 17 payment architecture:
+          - provider.inline_form_view_id  ? this template (id="inline_form")
+          - Called by payment.method_form via t-call="{{inline_form_xml_id}}"
+          - Available context: provider_sudo, pm_sudo, provider_id, amount,
+                               currency, partner_id, mode
+
+        No inherit_id needed ? this is a standalone template registered on
+        the provider record, not an override of a global checkout template.
+
+        Data flow:
+          QWeb renders hidden data-* attrs from provider fields.
+          payment_benefitpay.js reads them and calls InApp.open().
+          JS POSTs callback ? /payment/benefitpay/callback (Odoo controller).
+          Controller calls _benefitpay_check_status() before setting tx done.
+    -->
+    <template id="inline_form" name="BenefitPay: Inline Payment Form">
+
+        <div t-attf-id="benefitpay-container-{{provider_id}}"
+             class="o_payment_benefitpay"
+             t-att-data-provider-id="provider_id"
+             t-att-data-merchant-id="provider_sudo.benefitpay_merchant_id"
+             t-att-data-app-id="provider_sudo.benefitpay_app_id"
+             t-att-data-show-result="provider_sudo.benefitpay_show_result"
+             t-att-data-hide-mobile-qr="provider_sudo.benefitpay_hide_mobile_qr"
+             t-att-data-qr-timeout="provider_sudo.benefitpay_qr_timeout"
+             t-att-data-endpoint="provider_sudo.benefitpay_endpoint"
+             t-att-data-currency="'BHD'"
+        >
+            <!-- The .inapp-btn is the FOO SDK trigger button.
+                 Dimensions default to 201�48px per spec �1.2.  -->
+            <div class="text-center mt-3">
+                <button class="inapp-btn btn"
+                        type="button"
+                        t-attf-id="benefitpay_btn_{{provider_id}}"
+                        t-att-data-provider-id="provider_id"
+                        aria-label="Pay with BenefitPay"/>
+                <p class="text-muted small mt-2">
+                    Scan the QR code with your BenefitPay app to complete payment.
+                </p>
+            </div>
+        </div>
+
+    </template>
+
+</odoo>

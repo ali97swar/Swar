@@ -1,0 +1,2461 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* swar_online_appointment
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 17.0+e\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-06-30 08:41+0000\n"
+"PO-Revision-Date: 2025-12-07 11:47+0000\n"
+"Last-Translator: \n"
+"Language-Team: Arabic\n"
+"Language: ar_001\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: swar_online_appointment
+#. odoo-python
+#: code:addons/swar_online_appointment/controllers/online_appointment.py:0
+#, python-format
+msgid ""
+"A new online appointment order <strong>%(name)s</strong> has been created by"
+" <strong>%(customer)s</strong>."
+msgstr ""
+"تم إنشاء حجز تنظيف جديد عبر الموقع بالرقم <strong>%(name)s</strong> من قِبل "
+"<strong>%(customer)s</strong>."
+
+#. module: swar_online_appointment
+#. odoo-python
+#: code:addons/swar_online_appointment/controllers/online_appointment.py:0
+#, python-format
+msgid "AM"
+msgstr "ص"
+
+#. module: swar_online_appointment
+#. odoo-python
+#: code:addons/swar_online_appointment/controllers/online_appointment.py:0
+#: model_terms:ir.ui.view,arch_db:swar_online_appointment.online_appointment_page
+#: model_terms:ir.ui.view,arch_db:swar_online_appointment.portal_my_appointments
+#, python-format
+msgid "Date"
+msgstr "التاريخ"
+
+#. module: swar_online_appointment
+#. odoo-python
+#: code:addons/swar_online_appointment/controllers/online_appointment.py:0
+#, python-format
+msgid "PM"
+msgstr "م"
+
+#. module: swar_online_appointment
+#. odoo-python
+#: code:addons/swar_online_appointment/controllers/online_appointment.py:0
+#: code:addons/swar_online_appointment/controllers/online_appointment_portal.py:0
+#, python-format
+msgid "Selected time is no longer available. Please choose another slot."
+msgstr "الوقت المحدّد لم يعد متاحًا. الرجاء اختيار موعد آخر."
+
+#. module: swar_online_appointment
+#. odoo-python
+#: code:addons/swar_online_appointment/controllers/online_appointment.py:0
+#, python-format
+msgid ""
+"These cleaners are no longer available: %s. Please choose another cleaner."
+msgstr "هؤلاء العمال لم يعودوا متاحين: %s. الرجاء اختيار عامل آخر."
+
+#. module: swar_online_appointment
+#. odoo-python
+#: code:addons/swar_online_appointment/controllers/online_appointment.py:0
+#, python-format
+msgid "Please select cleaners from the same accommodation only."
+msgstr "الرجاء اختيار العاملات من نفس السكن فقط."
+
+#. module: swar_online_appointment
+#. odoo-python
+#: code:addons/swar_online_appointment/controllers/online_appointment.py:0
+#, python-format
+msgid "View the order"
+msgstr "عرض الطلب"
+
+#. module: swar_online_appointment
+#. odoo-python
+#: code:addons/swar_online_appointment/controllers/online_appointment.py:0
+#, python-format
+msgid ""
+"We could not find products for the selected cleaners. Please contact us."
+msgstr "تعذر العثور على منتجات للعاملين المحددين. يرجى التواصل معنا."
+
+#. module: swar_online_appointment
+#. odoo-python
+#: code:addons/swar_online_appointment/controllers/online_appointment_portal.py:0
+#, python-format
+msgid ""
+"<p>Order: <strong>%(name)s</strong> — Customer: "
+"<strong>%(customer)s</strong>.</p>"
+msgstr ""
+"<p>الطلب: <strong>%(name)s</strong> — العميل: "
+"<strong>%(customer)s</strong>.</p>"
+
+#. module: swar_online_appointment
+#. odoo-python
+#: code:addons/swar_online_appointment/controllers/online_appointment_portal.py:0
+#: model_terms:ir.ui.view,arch_db:swar_online_appointment.portal_my_appointments
+#, python-format
+msgid "All"
+msgstr "الكل"
+
+#. module: swar_online_appointment
+#. odoo-python
+#: code:addons/swar_online_appointment/controllers/online_appointment_portal.py:0
+#, python-format
+msgid "Booking cancelled from portal"
+msgstr "تم إلغاء الحجز من البوابة"
+
+#. module: swar_online_appointment
+#. odoo-python
+#: code:addons/swar_online_appointment/controllers/online_appointment_portal.py:0
+#, python-format
+msgid "Booking rescheduled from portal"
+msgstr "تمت إعادة جدولة الحجز من البوابة"
+
+#. module: swar_online_appointment
+#. odoo-python
+#: code:addons/swar_online_appointment/controllers/online_appointment_portal.py:0
+#, python-format
+msgid "Cleaner %s is already assigned on overlapping orders: %s"
+msgstr "العاملة %s مكلّفة مسبقًا في طلبات متداخلة: %s"
+
+#. module: swar_online_appointment
+#. odoo-python
+#: code:addons/swar_online_appointment/controllers/online_appointment_portal.py:0
+#, python-format
+msgid "Cleaner %s is on leave during this period."
+msgstr "العاملة %s في إجازة خلال هذه الفترة."
+
+#. module: swar_online_appointment
+#. odoo-python
+#: code:addons/swar_online_appointment/controllers/online_appointment_portal.py:0
+#, python-format
+msgid "Cleaner change from portal"
+msgstr "تغيير العاملة من البوابة"
+
+#. module: swar_online_appointment
+#. odoo-python
+#: code:addons/swar_online_appointment/controllers/online_appointment_portal.py:0
+#, python-format
+msgid "Cleaner has been changed successfully."
+msgstr "تم تغيير العاملة بنجاح."
+
+#. module: swar_online_appointment
+#. odoo-python
+#: code:addons/swar_online_appointment/controllers/online_appointment_portal.py:0
+#, python-format
+msgid ""
+"Cleaner on invoice line '%s' changed from %s to %s (Sales Order %s, line "
+"'%s') by %s (portal)."
+msgstr ""
+"تم تغيير العاملة في سطر الفاتورة '%s' من %s إلى %s (أمر البيع %s، السطر "
+"'%s') بواسطة %s (البوابة)."
+
+#. module: swar_online_appointment
+#. odoo-python
+#: code:addons/swar_online_appointment/controllers/online_appointment_portal.py:0
+#, python-format
+msgid "Cleaner on line '%s' changed from %s to '%s' by %s (portal)."
+msgstr "تم تغيير العاملة في السطر '%s' من %s إلى '%s' بواسطة %s (البوابة)."
+
+#. module: swar_online_appointment
+#. odoo-python
+#: code:addons/swar_online_appointment/controllers/online_appointment_portal.py:0
+#, python-format
+msgid "Could not find a cleaner line for this booking."
+msgstr "تعذر العثور على سطر عامل لهذا الحجز."
+
+#. module: swar_online_appointment
+#. odoo-python
+#: code:addons/swar_online_appointment/controllers/online_appointment_portal.py:0
+#: model:ir.model.fields,field_description:swar_online_appointment.field_online_appointment_slot_hold__partner_id
+#, python-format
+msgid "Customer"
+msgstr "العميل"
+
+#. module: swar_online_appointment
+#. odoo-python
+#: code:addons/swar_online_appointment/controllers/online_appointment_portal.py:0
+#, python-format
+msgid ""
+"Customer cancelled this online booking from the portal. Policy: NOT eligible"
+" (< %(hours)s hours before visit). Refund handling is outside Odoo."
+msgstr ""
+"ألغى العميل هذا الحجز الإلكتروني من البوابة. السياسة: غير مؤهّل للاسترداد "
+"(أقل من %(hours)s ساعة قبل الزيارة). تتم معالجة الاسترداد خارج Odoo."
+
+#. module: swar_online_appointment
+#. odoo-python
+#: code:addons/swar_online_appointment/controllers/online_appointment_portal.py:0
+#, python-format
+msgid ""
+"Customer cancelled this online booking from the portal. Policy: eligible (>="
+" %(hours)s hours before visit). Refund handling is outside Odoo."
+msgstr ""
+"ألغى العميل هذا الحجز الإلكتروني من البوابة. السياسة: مؤهّل للاسترداد "
+"(%(hours)s ساعة أو أكثر قبل الزيارة). تتم معالجة الاسترداد خارج Odoo."
+
+#. module: swar_online_appointment
+#. odoo-python
+#: code:addons/swar_online_appointment/controllers/online_appointment_portal.py:0
+#, python-format
+msgid ""
+"Customer cancelled this online booking from the portal. Refund handling is "
+"outside Odoo."
+msgstr ""
+"ألغى العميل هذا الحجز الإلكتروني من البوابة. تتم معالجة الاسترداد خارج Odoo."
+
+#. module: swar_online_appointment
+#. odoo-python
+#: code:addons/swar_online_appointment/controllers/online_appointment_portal.py:0
+#, python-format
+msgid ""
+"Customer changed the cleaner on this online booking from "
+"<strong>%(old)s</strong> to <strong>%(new)s</strong>."
+msgstr ""
+"قام العميل بتغيير العاملة في هذا الحجز الإلكتروني من "
+"<strong>%(old)s</strong> إلى <strong>%(new)s</strong>."
+
+#. module: swar_online_appointment
+#. odoo-python
+#: code:addons/swar_online_appointment/controllers/online_appointment_portal.py:0
+#, python-format
+msgid ""
+"Customer requested to reschedule this booking from the portal to %(date)s at"
+" %(time)s (duration unchanged)."
+msgstr ""
+"طلب العميل إعادة جدولة هذا الحجز من البوابة إلى %(date)s في %(time)s (نفس "
+"المدة)."
+
+#. module: swar_online_appointment
+#. odoo-python
+#: code:addons/swar_online_appointment/controllers/online_appointment_portal.py:0
+#, python-format
+msgid ""
+"Customer rescheduled this booking from the portal to %(date)s %(time)s "
+"(portal)."
+msgstr ""
+"قام العميل بإعادة جدولة هذا الحجز من البوابة إلى %(date)s %(time)s (من "
+"البوابة)."
+
+#. module: swar_online_appointment
+#. odoo-python
+#: code:addons/swar_online_appointment/controllers/online_appointment_portal.py:0
+#, python-format
+msgid ""
+"Customer rescheduled this online booking from the portal to "
+"<strong>%(date)s</strong> at <strong>%(time)s</strong> (duration unchanged)."
+msgstr ""
+"قام العميل بإعادة جدولة هذا الحجز الإلكتروني من البوابة إلى "
+"<strong>%(date)s</strong> في <strong>%(time)s</strong> (نفس المدة)."
+
+#. module: swar_online_appointment
+#. odoo-python
+#: code:addons/swar_online_appointment/controllers/online_appointment_portal.py:0
+#, python-format
+msgid "Date (newest)"
+msgstr "التاريخ (الأحدث)"
+
+#. module: swar_online_appointment
+#. odoo-python
+#: code:addons/swar_online_appointment/controllers/online_appointment_portal.py:0
+#, python-format
+msgid "Date (oldest)"
+msgstr "التاريخ (الأقدم)"
+
+#. module: swar_online_appointment
+#. odoo-python
+#: code:addons/swar_online_appointment/controllers/online_appointment_portal.py:0
+#, python-format
+msgid "Invalid date."
+msgstr "تاريخ غير صالح."
+
+#. module: swar_online_appointment
+#. odoo-python
+#: code:addons/swar_online_appointment/controllers/online_appointment_portal.py:0
+#, python-format
+msgid "Invalid time format."
+msgstr "تنسيق الوقت غير صالح."
+
+#. module: swar_online_appointment
+#. odoo-python
+#: code:addons/swar_online_appointment/controllers/online_appointment_portal.py:0
+#, python-format
+msgid "New visit must be in the future."
+msgstr "يجب أن تكون الزيارة الجديدة في المستقبل."
+
+#. module: swar_online_appointment
+#. odoo-python
+#: code:addons/swar_online_appointment/controllers/online_appointment_portal.py:0
+#, python-format
+msgid "Please select a cleaner."
+msgstr "يرجى اختيار عامل."
+
+#. module: swar_online_appointment
+#. odoo-python
+#: code:addons/swar_online_appointment/controllers/online_appointment_portal.py:0
+#, python-format
+msgid "Please select a date and a time slot."
+msgstr "يرجى اختيار تاريخ ووقت للزيارة."
+
+#. module: swar_online_appointment
+#. odoo-python
+#: code:addons/swar_online_appointment/controllers/online_appointment_portal.py:0
+#: model_terms:ir.ui.view,arch_db:swar_online_appointment.portal_my_appointments
+#, python-format
+msgid "Reference"
+msgstr "المرجع"
+
+#. module: swar_online_appointment
+#. odoo-python
+#: code:addons/swar_online_appointment/controllers/online_appointment_portal.py:0
+#, python-format
+msgid "Reschedule request from portal"
+msgstr "طلب إعادة جدولة من البوابة"
+
+#. module: swar_online_appointment
+#. odoo-python
+#: code:addons/swar_online_appointment/controllers/online_appointment_portal.py:0
+#, python-format
+msgid "Search in all"
+msgstr "البحث في الكل"
+
+#. module: swar_online_appointment
+#. odoo-python
+#: code:addons/swar_online_appointment/controllers/online_appointment_portal.py:0
+#, python-format
+msgid "Selected cleaner not found."
+msgstr "لم يتم العثور على العاملة المحددة."
+
+#. module: swar_online_appointment
+#. odoo-python
+#: code:addons/swar_online_appointment/controllers/online_appointment_portal.py:0
+#, python-format
+msgid "The selected cleaner has no rental product configured."
+msgstr "العاملة المحددة لا يوجد لديها منتج إيجار مكوَّن."
+
+#. module: swar_online_appointment
+#. odoo-python
+#: code:addons/swar_online_appointment/controllers/online_appointment_portal.py:0
+#, python-format
+msgid ""
+"The selected time is no longer available because one of your cleaners is "
+"already booked in order %s. Please choose another time."
+msgstr ""
+"الوقت المحدد لم يعد متاحًا لأن إحدى العاملات محجوزة بالفعل في الطلب %s. يرجى"
+" اختيار وقت آخر."
+
+#. module: swar_online_appointment
+#. odoo-python
+#: code:addons/swar_online_appointment/controllers/online_appointment_portal.py:0
+#, python-format
+msgid ""
+"This booking is part of a recurring contract. Please contact us if you need "
+"to change the schedule."
+msgstr ""
+"هذا الحجز جزء من عقد متكرر. يرجى التواصل معنا في حال الحاجة لتغيير الجدول."
+
+#. module: swar_online_appointment
+#. odoo-python
+#: code:addons/swar_online_appointment/controllers/online_appointment_portal.py:0
+#: model_terms:ir.ui.view,arch_db:swar_online_appointment.portal_my_appointments
+#, python-format
+msgid "Upcoming"
+msgstr "قادمة"
+
+#. module: swar_online_appointment
+#. odoo-python
+#: code:addons/swar_online_appointment/controllers/online_appointment_portal.py:0
+#, python-format
+msgid "Your booking has been cancelled"
+msgstr "تم إلغاء حجزك"
+
+#. module: swar_online_appointment
+#. odoo-python
+#: code:addons/swar_online_appointment/controllers/online_appointment_portal.py:0
+#, python-format
+msgid "Your booking has been cancelled."
+msgstr "تم إلغاء حجزك."
+
+#. module: swar_online_appointment
+#. odoo-python
+#: code:addons/swar_online_appointment/controllers/online_appointment_portal.py:0
+#, python-format
+msgid "Your booking has been rescheduled."
+msgstr "تمت إعادة جدولة حجزك."
+
+#. module: swar_online_appointment
+#. odoo-python
+#: code:addons/swar_online_appointment/controllers/online_appointment_portal.py:0
+#, python-format
+msgid "Your reschedule request has been sent. We will contact you to confirm."
+msgstr "تم إرسال طلب إعادة الجدولة الخاص بك. سنتواصل معك للتأكيد."
+
+#. module: swar_online_appointment
+#. odoo-python
+#: code:addons/swar_online_appointment/models/online_appointment_period.py:0
+#, python-format
+msgid "Evening start must be before evening end."
+msgstr "يجب أن تكون بداية المساء قبل نهايته."
+
+#. module: swar_online_appointment
+#. odoo-python
+#: code:addons/swar_online_appointment/models/online_appointment_period.py:0
+#, python-format
+msgid "Morning start must be before morning end."
+msgstr "يجب أن تكون بداية الصباح قبل نهايته."
+
+#. module: swar_online_appointment
+#. odoo-python
+#: code:addons/swar_online_appointment/models/online_appointment_period.py:0
+#, python-format
+msgid "Start date must be before end date."
+msgstr "يجب أن يكون تاريخ البداية قبل تاريخ النهاية."
+
+#. module: swar_online_appointment
+#. odoo-python
+#: code:addons/swar_online_appointment/models/online_appointment_period.py:0
+#, python-format
+msgid "This period overlaps with another special period (%s)."
+msgstr "تتداخل هذه الفترة مع فترة خاصة أخرى (%s)."
+
+#. module: swar_online_appointment
+#. odoo-python
+#: code:addons/swar_online_appointment/models/rental_online_appointment_config.py:0
+#, python-format
+msgid ""
+"Only one active online appointment configuration is allowed per company. "
+"Please archive the other configuration first."
+msgstr ""
+"يسمح بتكوين واحد نشط للحجز الإلكتروني لكل شركة. يرجى أرشفة التكوين الآخر "
+"أولاً."
+
+#. module: swar_online_appointment
+#. odoo-python
+#: code:addons/swar_online_appointment/models/rental_online_appointment_config.py:0
+#, python-format
+msgid ""
+"There is already an active configuration for this company (%s).\n"
+"\n"
+"Please archive the existing one before creating a new active configuration."
+msgstr ""
+"يوجد بالفعل تكوين نشط لهذه الشركة (%s).\n"
+"\n"
+"يرجى أرشفة التكوين الحالي قبل إنشاء تكوين نشط جديد."
+
+#. module: swar_online_appointment
+#. odoo-python
+#: code:addons/swar_online_appointment/models/sale_order.py:0
+#, python-format
+msgid ""
+"Customer cancelled from portal. Policy: NOT eligible (< %(hours)s hours "
+"before visit). Refund handling is outside Odoo."
+msgstr ""
+"ألغى العميل من البوابة. السياسة: غير مؤهّل للاسترداد (أقل من %(hours)s ساعة "
+"قبل الزيارة). تتم معالجة الاسترداد خارج Odoo."
+
+#. module: swar_online_appointment
+#. odoo-python
+#: code:addons/swar_online_appointment/models/sale_order.py:0
+#, python-format
+msgid ""
+"Customer cancelled from portal. Policy: eligible (>= %(hours)s hours before "
+"visit). Refund handling is outside Odoo."
+msgstr ""
+"ألغى العميل من البوابة. السياسة: مؤهّل للاسترداد (%(hours)s ساعة أو أكثر قبل"
+" الزيارة). تتم معالجة الاسترداد خارج Odoo."
+
+#. module: swar_online_appointment
+#. odoo-python
+#: code:addons/swar_online_appointment/models/sale_order.py:0
+#, python-format
+msgid ""
+"This booking has no valid date/time and cannot be handled online. Please "
+"contact us."
+msgstr ""
+"هذا الحجز لا يحتوي على تاريخ/وقت صالح، ولا يمكن التعامل معه إلكترونيًا. يرجى"
+" التواصل معنا."
+
+#. module: swar_online_appointment
+#. odoo-python
+#: code:addons/swar_online_appointment/models/sale_order.py:0
+#, python-format
+msgid "This booking has no valid date/time. Please contact us."
+msgstr "لا يحتوي هذا الحجز على تاريخ/وقت صالح. الرجاء التواصل معنا."
+
+#. module: swar_online_appointment
+#. odoo-python
+#: code:addons/swar_online_appointment/models/sale_order.py:0
+#, python-format
+msgid "Visit reminder sent to the customer (portal online appointment)."
+msgstr "تم إرسال تذكير بالزيارة إلى العميل (حجز إلكتروني عبر البوابة)."
+
+#. module: swar_online_appointment
+#. odoo-python
+#: code:addons/swar_online_appointment/models/sale_order.py:0
+#, python-format
+msgid "Visit reminder was NOT sent (all channels skipped/failed)."
+msgstr "لم يتم إرسال تذكير الزيارة (تم تخطّي/فشل جميع القنوات)."
+
+#. module: swar_online_appointment
+#. odoo-python
+#: code:addons/swar_online_appointment/models/sale_order.py:0
+#, python-format
+msgid ""
+"You can no longer %(action)s this booking online. Changes are allowed only "
+"at least %(hours)s hours before the visit."
+msgstr ""
+"لم يعد بإمكانك %(action)s هذا الحجز إلكترونيًا. التغييرات مسموحة فقط قبل "
+"%(hours)s ساعة على الأقل من موعد الزيارة."
+
+#. module: swar_online_appointment
+#. odoo-python
+#: code:addons/swar_online_appointment/models/sale_order.py:0
+#, python-format
+msgid "You can only %(action)s confirmed or quotation bookings."
+msgstr "يمكنك فقط %(action)s الحجوزات المؤكدة أو عروض الأسعار."
+
+#. module: swar_online_appointment
+#. odoo-python
+#: code:addons/swar_online_appointment/models/sale_order.py:0
+#, python-format
+msgid "You can only cancel active bookings."
+msgstr "يمكنك إلغاء الحجوزات النشطة فقط."
+
+#. module: swar_online_appointment
+#. odoo-python
+#: code:addons/swar_online_appointment/models/sale_order.py:0
+#, python-format
+msgid ""
+"You cannot %(action)s this booking because it has a paid or in-payment "
+"invoice. Please contact us to modify or refund this booking."
+msgstr ""
+"لا يمكنك %(action)s هذا الحجز لوجود فاتورة مدفوعة أو قيد الدفع. يرجى التواصل"
+" معنا لتعديل أو استرجاع هذا الحجز."
+
+#. module: swar_online_appointment
+#. odoo-python
+#: code:addons/swar_online_appointment/models/sale_order.py:0
+#, python-format
+msgid "You cannot cancel a past booking."
+msgstr "لا يمكنك إلغاء حجز سابق."
+
+#. module: swar_online_appointment
+#. odoo-python
+#: code:addons/swar_online_appointment/models/sale_order.py:0
+#, python-format
+msgid "change the cleaner for"
+msgstr "تغيير العاملة لـ"
+
+#. module: swar_online_appointment
+#. odoo-python
+#: code:addons/swar_online_appointment/models/sale_order.py:0
+#, python-format
+msgid "reschedule"
+msgstr "إعادة جدولة"
+
+#. module: swar_online_appointment
+#. odoo-javascript
+#: code:addons/swar_online_appointment/static/src/js/online_appointment_details.js:0
+#, python-format
+msgid "Could not read your location. Please paste a Google Maps link."
+msgstr "تعذّر قراءة موقعك. الرجاء لصق رابط خرائط جوجل."
+
+#. module: swar_online_appointment
+#. odoo-javascript
+#: code:addons/swar_online_appointment/static/src/js/online_appointment_details.js:0
+#, python-format
+msgid "Could not validate phone number, please try again."
+msgstr "تعذّر التحقق من رقم الهاتف، الرجاء المحاولة مرة أخرى."
+
+#. module: swar_online_appointment
+#. odoo-javascript
+#: code:addons/swar_online_appointment/static/src/js/online_appointment_details.js:0
+#, python-format
+msgid "Geolocation is not supported by this browser."
+msgstr "تحديد الموقع الجغرافي غير مدعوم في هذا المتصفح."
+
+#. module: swar_online_appointment
+#. odoo-javascript
+#: code:addons/swar_online_appointment/static/src/js/online_appointment_details.js:0
+#, python-format
+msgid "Invalid phone number."
+msgstr "رقم هاتف غير صالح."
+
+#. module: swar_online_appointment
+#. odoo-javascript
+#: code:addons/swar_online_appointment/static/src/js/online_appointment_details.js:0
+#, python-format
+msgid "Please enter at least a Phone or WhatsApp number."
+msgstr "الرجاء إدخال رقم هاتف أو واتساب على الأقل."
+
+#. module: swar_online_appointment
+#. odoo-javascript
+#: code:addons/swar_online_appointment/static/src/js/online_appointment_details.js:0
+#, python-format
+msgid ""
+"Unable to access your location. Please allow location access or paste a "
+"Google Maps link."
+msgstr ""
+"تعذّر الوصول إلى موقعك. الرجاء السماح بالوصول إلى الموقع أو لصق رابط خرائط "
+"جوجل."
+
+#. module: swar_online_appointment
+#: model:ir.actions.act_window,name:swar_online_appointment.action_online_appointment_slot_hold
+#: model_terms:ir.ui.view,arch_db:swar_online_appointment.view_online_appointment_slot_hold_tree
+msgid "Appointment Slot Holds"
+msgstr "الحجوزات المؤقتة للمواعيد"
+
+#. module: swar_online_appointment
+#: model:ir.actions.act_window,name:swar_online_appointment.action_rental_online_appointment_config
+#: model:ir.model,name:swar_online_appointment.model_rental_online_appointment_config
+#: model_terms:ir.ui.view,arch_db:swar_online_appointment.view_rental_online_appointment_config_form
+msgid "Online Appointment Configuration"
+msgstr "إعدادات الحجز الإلكتروني"
+
+#. module: swar_online_appointment
+#: model:ir.actions.act_window,name:swar_online_appointment.action_rental_schedule_city_map
+#: model:ir.ui.menu,name:swar_online_appointment.menu_rental_schedule_city_map
+msgid "City / Schedule Mapping"
+msgstr "ربط المدينة بالجدول"
+
+#. module: swar_online_appointment
+#: model:ir.actions.server,name:swar_online_appointment.ir_cron_cancel_unpaid_online_appointment_orders_ir_actions_server
+msgid "Online Appointment: Cancel unpaid orders"
+msgstr "الحجز الإلكتروني: إلغاء الطلبات غير المدفوعة"
+
+#. module: swar_online_appointment
+#: model:ir.actions.server,name:swar_online_appointment.ir_cron_cleanup_online_appointment_slot_holds_ir_actions_server
+msgid "Online Appointment: Cleanup Expired Slot Holds"
+msgstr "الحجز الإلكتروني: تنظيف الحجوزات المؤقتة المنتهية"
+
+#. module: swar_online_appointment
+#: model:ir.actions.server,name:swar_online_appointment.ir_cron_online_appointment_reminders_ir_actions_server
+msgid "Online Appointment Reminders"
+msgstr "تذكيرات الحجز الإلكتروني"
+
+#. module: swar_online_appointment
+#: model:ir.model,name:swar_online_appointment.model_online_appointment_slot_hold
+msgid "Online Appointment Slot Hold"
+msgstr "حجز مؤقت لموعد إلكتروني"
+
+#. module: swar_online_appointment
+#: model:ir.model,name:swar_online_appointment.model_payment_transaction
+msgid "Payment Transaction"
+msgstr "معاملة السداد"
+
+#. module: swar_online_appointment
+#: model:ir.model,name:swar_online_appointment.model_rental_city_area
+#: model:ir.model.fields,field_description:swar_online_appointment.field_rental_city_area__name
+msgid "City / Area"
+msgstr "المدينة / المنطقة"
+
+#. module: swar_online_appointment
+#: model:ir.model,name:swar_online_appointment.model_rental_online_appointment_period
+msgid "Online Appointment Special Period"
+msgstr "فترة خاصة للحجز عبر الإنترنت"
+
+#. module: swar_online_appointment
+#: model:ir.model,name:swar_online_appointment.model_rental_schedule_city_map
+msgid "City/Area to Schedule Mapping"
+msgstr "ربط المدن/المناطق بالجدول"
+
+#. module: swar_online_appointment
+#: model:ir.model,name:swar_online_appointment.model_sale_order
+msgid "Sales Order"
+msgstr "أمر البيع"
+
+#. module: swar_online_appointment
+#: model:ir.model,name:swar_online_appointment.model_sale_rental_order_create_wizard
+msgid "sale.rental.order.create.wizard"
+msgstr ""
+
+#. module: swar_online_appointment
+#: model:ir.model.constraint,message:swar_online_appointment.constraint_online_appointment_slot_hold_check_start_before_end
+msgid "The start datetime must be before the end datetime."
+msgstr "يجب أن يكون تاريخ/وقت البداية قبل تاريخ/وقت النهاية."
+
+#. module: swar_online_appointment
+#: model:ir.model.fields,field_description:swar_online_appointment.field_online_appointment_slot_hold__active
+#: model:ir.model.fields,field_description:swar_online_appointment.field_rental_online_appointment_config__active
+#: model:ir.model.fields,field_description:swar_online_appointment.field_rental_online_appointment_period__active
+#: model:ir.model.fields,field_description:swar_online_appointment.field_rental_schedule_city_map__active
+msgid "Active"
+msgstr "نشط"
+
+#. module: swar_online_appointment
+#: model:ir.model.fields,field_description:swar_online_appointment.field_online_appointment_slot_hold__cleaner_id
+msgid "Cleaner"
+msgstr "العاملة"
+
+#. module: swar_online_appointment
+#: model:ir.model.fields,field_description:swar_online_appointment.field_online_appointment_slot_hold__company_id
+#: model:ir.model.fields,field_description:swar_online_appointment.field_rental_city_area__company_id
+#: model:ir.model.fields,field_description:swar_online_appointment.field_rental_online_appointment_config__company_id
+#: model:ir.model.fields,field_description:swar_online_appointment.field_rental_online_appointment_period__company_id
+#: model:ir.model.fields,field_description:swar_online_appointment.field_rental_schedule_city_map__company_id
+msgid "Company"
+msgstr "الشركة"
+
+#. module: swar_online_appointment
+#: model:ir.model.fields,field_description:swar_online_appointment.field_online_appointment_slot_hold__create_date
+#: model:ir.model.fields,field_description:swar_online_appointment.field_rental_city_area__create_date
+#: model:ir.model.fields,field_description:swar_online_appointment.field_rental_online_appointment_config__create_date
+#: model:ir.model.fields,field_description:swar_online_appointment.field_rental_online_appointment_period__create_date
+#: model:ir.model.fields,field_description:swar_online_appointment.field_rental_schedule_city_map__create_date
+msgid "Created on"
+msgstr "تاريخ الإنشاء"
+
+#. module: swar_online_appointment
+#: model:ir.model.fields,field_description:swar_online_appointment.field_online_appointment_slot_hold__create_uid
+#: model:ir.model.fields,field_description:swar_online_appointment.field_rental_city_area__create_uid
+#: model:ir.model.fields,field_description:swar_online_appointment.field_rental_online_appointment_config__create_uid
+#: model:ir.model.fields,field_description:swar_online_appointment.field_rental_online_appointment_period__create_uid
+#: model:ir.model.fields,field_description:swar_online_appointment.field_rental_schedule_city_map__create_uid
+msgid "Created by"
+msgstr "أنشئ بواسطة"
+
+#. module: swar_online_appointment
+#: model:ir.model.fields,field_description:swar_online_appointment.field_online_appointment_slot_hold__display_name
+#: model:ir.model.fields,field_description:swar_online_appointment.field_rental_city_area__display_name
+#: model:ir.model.fields,field_description:swar_online_appointment.field_rental_online_appointment_config__display_name
+#: model:ir.model.fields,field_description:swar_online_appointment.field_rental_online_appointment_period__display_name
+#: model:ir.model.fields,field_description:swar_online_appointment.field_rental_schedule_city_map__display_name
+msgid "Display Name"
+msgstr "الاسم المعروض"
+
+#. module: swar_online_appointment
+#: model:ir.model.fields,field_description:swar_online_appointment.field_online_appointment_slot_hold__end_local
+msgid "End (Local)"
+msgstr "النهاية (محليًا)"
+
+#. module: swar_online_appointment
+#: model:ir.model.fields,field_description:swar_online_appointment.field_online_appointment_slot_hold__end_utc
+#: model_terms:ir.ui.view,arch_db:swar_online_appointment.view_online_appointment_slot_hold_tree
+msgid "End"
+msgstr "النهاية"
+
+#. module: swar_online_appointment
+#: model:ir.model.fields,field_description:swar_online_appointment.field_online_appointment_slot_hold__expiry_utc
+msgid "Expiry"
+msgstr "انتهاء الصلاحية"
+
+#. module: swar_online_appointment
+#: model:ir.model.fields,field_description:swar_online_appointment.field_online_appointment_slot_hold__id
+#: model:ir.model.fields,field_description:swar_online_appointment.field_rental_city_area__id
+#: model:ir.model.fields,field_description:swar_online_appointment.field_rental_online_appointment_config__id
+#: model:ir.model.fields,field_description:swar_online_appointment.field_rental_online_appointment_period__id
+#: model:ir.model.fields,field_description:swar_online_appointment.field_rental_schedule_city_map__id
+msgid "ID"
+msgstr "المعرّف"
+
+#. module: swar_online_appointment
+#: model:ir.model.fields,field_description:swar_online_appointment.field_online_appointment_slot_hold__sale_order_id
+msgid "Sale Order"
+msgstr "أمر البيع"
+
+#. module: swar_online_appointment
+#: model:ir.model.fields,field_description:swar_online_appointment.field_online_appointment_slot_hold__session_id
+msgid "Session ID"
+msgstr "معرّف الجلسة"
+
+#. module: swar_online_appointment
+#: model:ir.model.fields,field_description:swar_online_appointment.field_online_appointment_slot_hold__start_local
+msgid "Start (Local)"
+msgstr "البداية (محليًا)"
+
+#. module: swar_online_appointment
+#: model:ir.model.fields,field_description:swar_online_appointment.field_online_appointment_slot_hold__start_utc
+#: model_terms:ir.ui.view,arch_db:swar_online_appointment.view_online_appointment_slot_hold_tree
+msgid "Start"
+msgstr "البداية"
+
+#. module: swar_online_appointment
+#: model:ir.model.fields,field_description:swar_online_appointment.field_online_appointment_slot_hold__state
+msgid "State"
+msgstr "الحالة"
+
+#. module: swar_online_appointment
+#: model:ir.model.fields,field_description:swar_online_appointment.field_online_appointment_slot_hold__write_date
+#: model:ir.model.fields,field_description:swar_online_appointment.field_rental_city_area__write_date
+#: model:ir.model.fields,field_description:swar_online_appointment.field_rental_online_appointment_config__write_date
+#: model:ir.model.fields,field_description:swar_online_appointment.field_rental_online_appointment_period__write_date
+#: model:ir.model.fields,field_description:swar_online_appointment.field_rental_schedule_city_map__write_date
+msgid "Last Updated on"
+msgstr "آخر تحديث في"
+
+#. module: swar_online_appointment
+#: model:ir.model.fields,field_description:swar_online_appointment.field_online_appointment_slot_hold__write_uid
+#: model:ir.model.fields,field_description:swar_online_appointment.field_rental_city_area__write_uid
+#: model:ir.model.fields,field_description:swar_online_appointment.field_rental_online_appointment_config__write_uid
+#: model:ir.model.fields,field_description:swar_online_appointment.field_rental_online_appointment_period__write_uid
+#: model:ir.model.fields,field_description:swar_online_appointment.field_rental_schedule_city_map__write_uid
+msgid "Last Updated by"
+msgstr "آخر تحديث بواسطة"
+
+#. module: swar_online_appointment
+#: model:ir.model.fields,field_description:swar_online_appointment.field_rental_online_appointment_config__activity_calendar_event_id
+msgid "Next Activity Calendar Event"
+msgstr "الحدث التالي في التقويم للنشاط"
+
+#. module: swar_online_appointment
+#: model:ir.model.fields,field_description:swar_online_appointment.field_rental_online_appointment_config__activity_date_deadline
+msgid "Next Activity Deadline"
+msgstr "موعد استحقاق النشاط التالي"
+
+#. module: swar_online_appointment
+#: model:ir.model.fields,field_description:swar_online_appointment.field_rental_online_appointment_config__activity_exception_decoration
+msgid "Activity Exception Decoration"
+msgstr "تمييز استثناء النشاط"
+
+#. module: swar_online_appointment
+#: model:ir.model.fields,field_description:swar_online_appointment.field_rental_online_appointment_config__activity_exception_icon
+msgid "Icon"
+msgstr "الأيقونة"
+
+#. module: swar_online_appointment
+#: model:ir.model.fields,field_description:swar_online_appointment.field_rental_online_appointment_config__activity_ids
+msgid "Activities"
+msgstr "الأنشطة"
+
+#. module: swar_online_appointment
+#: model:ir.model.fields,field_description:swar_online_appointment.field_rental_online_appointment_config__activity_state
+msgid "Activity State"
+msgstr "حالة النشاط"
+
+#. module: swar_online_appointment
+#: model:ir.model.fields,field_description:swar_online_appointment.field_rental_online_appointment_config__activity_summary
+msgid "Next Activity Summary"
+msgstr "ملخص النشاط التالي"
+
+#. module: swar_online_appointment
+#: model:ir.model.fields,field_description:swar_online_appointment.field_rental_online_appointment_config__activity_type_icon
+msgid "Activity Type Icon"
+msgstr "أيقونة نوع النشاط"
+
+#. module: swar_online_appointment
+#: model:ir.model.fields,field_description:swar_online_appointment.field_rental_online_appointment_config__activity_type_id
+msgid "Next Activity Type"
+msgstr "نوع النشاط التالي"
+
+#. module: swar_online_appointment
+#: model:ir.model.fields,field_description:swar_online_appointment.field_rental_online_appointment_config__activity_user_id
+msgid "Responsible User"
+msgstr "المستخدم المسؤول"
+
+#. module: swar_online_appointment
+#: model:ir.model.fields,field_description:swar_online_appointment.field_rental_online_appointment_config__arrival_flexibility_minutes
+msgid "Arrival Flexibility (minutes)"
+msgstr "مرونة وقت الوصول (دقائق)"
+
+#. module: swar_online_appointment
+#: model:ir.model.fields,field_description:swar_online_appointment.field_rental_online_appointment_config__cancellation_hours_before
+msgid "Free Cancellation Before (hours)"
+msgstr "إلغاء مجاني قبل (ساعات)"
+
+#. module: swar_online_appointment
+#: model:ir.model.fields,field_description:swar_online_appointment.field_rental_online_appointment_config__change_order_notify_user_ids
+msgid "Users to notify on CHANGED/CANCELLED online orders"
+msgstr "المستخدمون المراد إشعارهم عند تغيير/إلغاء الحجوزات الإلكترونية"
+
+#. module: swar_online_appointment
+#: model:ir.model.fields,field_description:swar_online_appointment.field_rental_online_appointment_config__delivery_product_id
+msgid "Delivery Product"
+msgstr "منتج التوصيل"
+
+#. module: swar_online_appointment
+#: model:ir.model.fields,field_description:swar_online_appointment.field_rental_online_appointment_config__evening_end_hour
+#: model:ir.model.fields,field_description:swar_online_appointment.field_rental_online_appointment_period__evening_end_hour
+msgid "Evening End (hours)"
+msgstr "نهاية الفترة المسائية (ساعات)"
+
+#. module: swar_online_appointment
+#: model:ir.model.fields,field_description:swar_online_appointment.field_rental_online_appointment_config__evening_start_hour
+#: model:ir.model.fields,field_description:swar_online_appointment.field_rental_online_appointment_period__evening_start_hour
+msgid "Evening Start (hours)"
+msgstr "بداية الفترة المسائية (ساعات)"
+
+#. module: swar_online_appointment
+#: model:ir.model.fields,field_description:swar_online_appointment.field_rental_online_appointment_config__has_message
+msgid "Has Message"
+msgstr "يحتوي على رسائل"
+
+#. module: swar_online_appointment
+#: model:ir.model.fields,field_description:swar_online_appointment.field_rental_online_appointment_config__message_attachment_count
+msgid "Attachment Count"
+msgstr "عدد المرفقات"
+
+#. module: swar_online_appointment
+#: model:ir.model.fields,field_description:swar_online_appointment.field_rental_online_appointment_config__message_follower_ids
+msgid "Followers"
+msgstr "المتابعون"
+
+#. module: swar_online_appointment
+#: model:ir.model.fields,field_description:swar_online_appointment.field_rental_online_appointment_config__message_has_error
+msgid "Message Delivery error"
+msgstr "خطأ في تسليم الرسالة"
+
+#. module: swar_online_appointment
+#: model:ir.model.fields,field_description:swar_online_appointment.field_rental_online_appointment_config__message_has_error_counter
+msgid "Number of errors"
+msgstr "عدد الأخطاء"
+
+#. module: swar_online_appointment
+#: model:ir.model.fields,field_description:swar_online_appointment.field_rental_online_appointment_config__message_has_sms_error
+msgid "SMS Delivery error"
+msgstr "خطأ في تسليم رسالة SMS"
+
+#. module: swar_online_appointment
+#: model:ir.model.fields,field_description:swar_online_appointment.field_rental_online_appointment_config__message_ids
+msgid "Messages"
+msgstr "الرسائل"
+
+#. module: swar_online_appointment
+#: model:ir.model.fields,field_description:swar_online_appointment.field_rental_online_appointment_config__message_is_follower
+msgid "Is Follower"
+msgstr "متابع"
+
+#. module: swar_online_appointment
+#: model:ir.model.fields,field_description:swar_online_appointment.field_rental_online_appointment_config__message_needaction
+msgid "Action Needed"
+msgstr "إجراء مطلوب"
+
+#. module: swar_online_appointment
+#: model:ir.model.fields,field_description:swar_online_appointment.field_rental_online_appointment_config__message_needaction_counter
+msgid "Number of Actions"
+msgstr "عدد الإجراءات"
+
+#. module: swar_online_appointment
+#: model:ir.model.fields,field_description:swar_online_appointment.field_rental_online_appointment_config__message_partner_ids
+msgid "Followers (Partners)"
+msgstr "المتابعون (الشركاء)"
+
+#. module: swar_online_appointment
+#: model:ir.model.fields,field_description:swar_online_appointment.field_rental_online_appointment_config__min_hours_before_slot
+msgid "Minimum notice (hours)"
+msgstr "الحد الأدنى للإشعار (ساعات)"
+
+#. module: swar_online_appointment
+#: model:ir.model.fields,field_description:swar_online_appointment.field_rental_online_appointment_config__morning_end_hour
+#: model:ir.model.fields,field_description:swar_online_appointment.field_rental_online_appointment_period__morning_end_hour
+msgid "Morning End (hours)"
+msgstr "نهاية الفترة الصباحية (ساعات)"
+
+#. module: swar_online_appointment
+#: model:ir.model.fields,field_description:swar_online_appointment.field_rental_online_appointment_config__morning_start_hour
+#: model:ir.model.fields,field_description:swar_online_appointment.field_rental_online_appointment_period__morning_start_hour
+msgid "Morning Start (hours)"
+msgstr "بداية الفترة الصباحية (ساعات)"
+
+#. module: swar_online_appointment
+#: model:ir.model.fields,field_description:swar_online_appointment.field_rental_online_appointment_config__my_activity_date_deadline
+msgid "My Activity Deadline"
+msgstr "موعد استحقاق نشاطي"
+
+#. module: swar_online_appointment
+#: model:ir.model.fields,field_description:swar_online_appointment.field_rental_online_appointment_config__new_order_notify_user_ids
+msgid "Users to notify on NEW online orders"
+msgstr "المستخدمون المراد إشعارهم عند وجود حجوزات إلكترونية جديدة"
+
+#. module: swar_online_appointment
+#: model:ir.model.fields,field_description:swar_online_appointment.field_rental_online_appointment_config__online_tax_id
+msgid "Online Order Tax"
+msgstr "ضريبة الطلبات عبر الإنترنت"
+
+#. module: swar_online_appointment
+#: model:ir.model.fields,field_description:swar_online_appointment.field_rental_online_appointment_config__payment_deadline_minutes
+msgid "Payment Deadline (minutes)"
+msgstr "آخر موعد للدفع (دقائق)"
+
+#. module: swar_online_appointment
+#: model:ir.model.fields,field_description:swar_online_appointment.field_rental_online_appointment_config__payment_mode
+msgid "Online Payment Mode"
+msgstr "نمط الدفع الإلكتروني"
+
+#. module: swar_online_appointment
+#: model:ir.model.fields,field_description:swar_online_appointment.field_rental_online_appointment_config__payment_partial_percent
+#: model:ir.model.fields.selection,name:swar_online_appointment.selection__rental_online_appointment_config__payment_mode__partial
+msgid "Partial Payment (%)"
+msgstr "دفع جزئي (%)"
+
+#. module: swar_online_appointment
+#: model:ir.model.fields,field_description:swar_online_appointment.field_rental_online_appointment_config__period_ids
+#: model_terms:ir.ui.view,arch_db:swar_online_appointment.view_rental_online_appointment_config_form
+#: model_terms:ir.ui.view,arch_db:swar_online_appointment.view_rental_online_appointment_period_tree
+msgid "Special Periods"
+msgstr "الفترات الخاصة"
+
+#. module: swar_online_appointment
+#: model:ir.model.fields,field_description:swar_online_appointment.field_rental_online_appointment_config__rating_ids
+msgid "Ratings"
+msgstr "التقييمات"
+
+#. module: swar_online_appointment
+#: model:ir.model.fields,field_description:swar_online_appointment.field_rental_online_appointment_config__reminder_channel
+msgid "Reminder Channel"
+msgstr "قناة التذكير"
+
+#. module: swar_online_appointment
+#: model:ir.model.fields,field_description:swar_online_appointment.field_rental_online_appointment_config__reminder_email_template_id
+msgid "Reminder Email Template"
+msgstr "قالب بريد التذكير"
+
+#. module: swar_online_appointment
+#: model:ir.model.fields,field_description:swar_online_appointment.field_rental_online_appointment_config__reminder_enabled
+msgid "Enable Visit Reminders"
+msgstr "تفعيل تذكير الزيارة"
+
+#. module: swar_online_appointment
+#: model:ir.model.fields,field_description:swar_online_appointment.field_rental_online_appointment_config__reminder_hours_before
+msgid "Hours Before Visit"
+msgstr "عدد الساعات قبل الزيارة"
+
+#. module: swar_online_appointment
+#: model:ir.model.fields,field_description:swar_online_appointment.field_rental_online_appointment_config__reminder_whatsapp_template_id
+msgid "Reminder WhatsApp Template"
+msgstr "قالب واتساب للتذكير"
+
+#. module: swar_online_appointment
+#: model:ir.model.fields,field_description:swar_online_appointment.field_rental_online_appointment_config__reminder_window_minutes
+msgid "Reminder Window (minutes)"
+msgstr "نافذة التذكير (دقائق)"
+
+#. module: swar_online_appointment
+#: model:ir.model.fields,field_description:swar_online_appointment.field_rental_online_appointment_config__slot_hold_minutes
+msgid "Slot Hold (minutes)"
+msgstr "مدة حجز الموعد (دقائق)"
+
+#. module: swar_online_appointment
+#: model:ir.model.fields,field_description:swar_online_appointment.field_rental_online_appointment_config__slot_interval_minutes
+msgid "Slot Interval (minutes)"
+msgstr "فاصل المواعيد (دقائق)"
+
+#. module: swar_online_appointment
+#: model:ir.model.fields,field_description:swar_online_appointment.field_rental_online_appointment_config__slot_order_state_filter
+msgid "Slot availability based on"
+msgstr "توفر المواعيد بناءً على"
+
+#. module: swar_online_appointment
+#: model:ir.model.fields,field_description:swar_online_appointment.field_rental_online_appointment_config__tool_product_id
+msgid "Tools Product"
+msgstr "منتج الأدوات"
+
+#. module: swar_online_appointment
+#: model:ir.model.fields,field_description:swar_online_appointment.field_rental_online_appointment_config__use_location_based_schedule
+msgid "Auto-select Closest Schedule by Customer Location"
+msgstr "اختيار أقرب جدول تلقائيًا حسب موقع العميل"
+
+#. module: swar_online_appointment
+#: model:ir.model.fields,field_description:swar_online_appointment.field_rental_online_appointment_config__website_message_ids
+msgid "Website Messages"
+msgstr "رسائل الموقع"
+
+#. module: swar_online_appointment
+#: model:ir.model.fields,field_description:swar_online_appointment.field_rental_online_appointment_period__config_id
+msgid "Config"
+msgstr "الإعداد"
+
+#. module: swar_online_appointment
+#: model:ir.model.fields,field_description:swar_online_appointment.field_rental_online_appointment_period__date_end
+msgid "Date End"
+msgstr "تاريخ النهاية"
+
+#. module: swar_online_appointment
+#: model:ir.model.fields,field_description:swar_online_appointment.field_rental_online_appointment_period__date_start
+msgid "Date Start"
+msgstr "تاريخ البداية"
+
+#. module: swar_online_appointment
+#: model:ir.model.fields,field_description:swar_online_appointment.field_rental_online_appointment_period__name
+msgid "Name"
+msgstr "الاسم"
+
+#. module: swar_online_appointment
+#: model:ir.model.fields,field_description:swar_online_appointment.field_rental_online_appointment_period__sequence
+#: model:ir.model.fields,field_description:swar_online_appointment.field_rental_schedule_city_map__sequence
+msgid "Sequence"
+msgstr "التسلسل"
+
+#. module: swar_online_appointment
+#: model:ir.model.fields,field_description:swar_online_appointment.field_rental_schedule_city_map__city_ids
+msgid "Cities / Areas"
+msgstr "المدن / المناطق"
+
+#. module: swar_online_appointment
+#: model:ir.model.fields,field_description:swar_online_appointment.field_rental_schedule_city_map__name
+msgid "Label"
+msgstr "التسمية"
+
+#. module: swar_online_appointment
+#: model:ir.model.fields,field_description:swar_online_appointment.field_rental_schedule_city_map__schedule
+msgid "Schedule"
+msgstr "الجدول"
+
+#. module: swar_online_appointment
+#: model:ir.model.fields,field_description:swar_online_appointment.field_rental_schedule_city_map__state_id
+msgid "State/Region"
+msgstr "المحافظة / المنطقة"
+
+#. module: swar_online_appointment
+#: model:ir.model.fields,field_description:swar_online_appointment.field_sale_order__online_appointment_payment_deadline
+msgid "Online Appointment Payment Deadline"
+msgstr "آخر موعد للدفع للحجز الإلكتروني"
+
+#. module: swar_online_appointment
+#: model:ir.model.fields,field_description:swar_online_appointment.field_sale_order__online_appointment_payment_required
+msgid "Online Appointment Payment Required"
+msgstr "الدفع مطلوب للحجز الإلكتروني"
+
+#. module: swar_online_appointment
+#: model:ir.model.fields,field_description:swar_online_appointment.field_sale_order__online_appointment_payment_state
+msgid "Online Appointment Payment State"
+msgstr "حالة الدفع للحجز الإلكتروني"
+
+#. module: swar_online_appointment
+#: model:ir.model.fields,field_description:swar_online_appointment.field_sale_order__online_appointment_reminder_sent
+msgid "Online Appointment Reminder Sent"
+msgstr "تم إرسال تذكير الحجز الإلكتروني"
+
+#. module: swar_online_appointment
+#: model:ir.model.fields,field_description:swar_online_appointment.field_sale_order__online_appointment_session_id
+msgid "Online Appointment Session ID"
+msgstr "معرّف جلسة الحجز الإلكتروني"
+
+#. module: swar_online_appointment
+#: model:ir.model.fields,field_description:swar_online_appointment.field_sale_order__online_can_cancel
+msgid "Can Cancel Online"
+msgstr "يمكن إلغاؤه إلكترونيًا"
+
+#. module: swar_online_appointment
+#: model:ir.model.fields,field_description:swar_online_appointment.field_sale_order__online_can_change_cleaner
+msgid "Can Change Cleaner Online"
+msgstr "يمكن تغيير العاملة إلكترونيًا"
+
+#. module: swar_online_appointment
+#: model:ir.model.fields,field_description:swar_online_appointment.field_sale_order__online_can_reschedule
+msgid "Can Reschedule Online"
+msgstr "يمكن إعادة جدولته إلكترونيًا"
+
+#. module: swar_online_appointment
+#: model:ir.model.fields,field_description:swar_online_appointment.field_sale_order__online_reminder_period_ar
+msgid "Reminder Period (AR)"
+msgstr "فترة التذكير (عربي)"
+
+#. module: swar_online_appointment
+#: model:ir.model.fields,field_description:swar_online_appointment.field_sale_order__online_reminder_period_en
+msgid "Reminder Period (EN)"
+msgstr "فترة التذكير (إنجليزي)"
+
+#. module: swar_online_appointment
+#: model:ir.model.fields,help:swar_online_appointment.field_rental_online_appointment_config__active
+msgid "Only one active configuration per company is allowed."
+msgstr "يسمح بتكوين نشط واحد فقط لكل شركة."
+
+#. module: swar_online_appointment
+#: model:ir.model.fields,help:swar_online_appointment.field_rental_online_appointment_config__activity_exception_decoration
+msgid "Type of the exception activity on record."
+msgstr "نوع نشاط الاستثناء في السجل."
+
+#. module: swar_online_appointment
+#: model:ir.model.fields,help:swar_online_appointment.field_rental_online_appointment_config__activity_exception_icon
+msgid "Icon to indicate an exception activity."
+msgstr "أيقونة تشير إلى نشاط استثنائي."
+
+#. module: swar_online_appointment
+#: model:ir.model.fields,help:swar_online_appointment.field_rental_online_appointment_config__activity_state
+msgid ""
+"Status based on activities\n"
+"Overdue: Due date is already passed\n"
+"Today: Activity date is today\n"
+"Planned: Future activities."
+msgstr ""
+"الحالة بناءً على الأنشطة:\n"
+"متأخر: تاريخ الاستحقاق قد مضى\n"
+"اليوم: نشاط بتاريخ اليوم\n"
+"مخطط: أنشطة مستقبلية."
+
+#. module: swar_online_appointment
+#: model:ir.model.fields,help:swar_online_appointment.field_rental_online_appointment_config__activity_type_icon
+msgid "Font awesome icon e.g. fa-tasks"
+msgstr "أيقونة Font Awesome مثل fa-tasks"
+
+#. module: swar_online_appointment
+#: model:ir.model.fields,help:swar_online_appointment.field_rental_online_appointment_config__arrival_flexibility_minutes
+msgid "Shown to customers as ±X minutes around the selected time."
+msgstr "يظهر للعميل كهامش ±X دقيقة حول الوقت المحدد."
+
+#. module: swar_online_appointment
+#: model:ir.model.fields,help:swar_online_appointment.field_rental_online_appointment_config__cancellation_hours_before
+msgid "Number of hours before the visit where free cancellation is allowed."
+msgstr "عدد الساعات قبل الزيارة التي يُسمح فيها بالإلغاء المجاني."
+
+#. module: swar_online_appointment
+#: model:ir.model.fields,help:swar_online_appointment.field_rental_online_appointment_config__change_order_notify_user_ids
+msgid ""
+"These users will receive a Discuss message whenever an online appointment is"
+" rescheduled, cleaner is changed, or it is cancelled."
+msgstr ""
+"سيستلم هؤلاء المستخدمون رسالة في المحادثات عند إعادة جدولة الحجز الإلكتروني "
+"أو تغيير العاملة أو إلغائها."
+
+#. module: swar_online_appointment
+#: model:ir.model.fields,help:swar_online_appointment.field_rental_online_appointment_config__delivery_product_id
+msgid ""
+"Product used to charge delivery. Its sale price will be added to the "
+"estimated total."
+msgstr ""
+"المنتج المستخدم لاحتساب رسوم التوصيل، وسيُضاف سعر بيعه إلى الإجمالي "
+"التقديري."
+
+#. module: swar_online_appointment
+#: model:ir.model.fields,help:swar_online_appointment.field_rental_online_appointment_config__evening_end_hour
+msgid "End time for evening shift, in hours (e.g. 18.0 = 18:00)."
+msgstr "وقت نهاية الفترة المسائية بالساعات (مثال: 18.0 = 18:00)."
+
+#. module: swar_online_appointment
+#: model:ir.model.fields,help:swar_online_appointment.field_rental_online_appointment_config__evening_start_hour
+msgid "Start time for evening shift, in hours (e.g. 14.0 = 14:00)."
+msgstr "وقت بداية الفترة المسائية بالساعات (مثال: 14.0 = 14:00)."
+
+#. module: swar_online_appointment
+#: model:ir.model.fields,help:swar_online_appointment.field_rental_online_appointment_config__message_has_error
+#: model:ir.model.fields,help:swar_online_appointment.field_rental_online_appointment_config__message_has_sms_error
+msgid "If checked, some messages have a delivery error."
+msgstr "إذا تم التحديد، فهذا يعني وجود خطأ في تسليم بعض الرسائل."
+
+#. module: swar_online_appointment
+#: model:ir.model.fields,help:swar_online_appointment.field_rental_online_appointment_config__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr "عدد الرسائل التي تحتوي على خطأ في التسليم"
+
+#. module: swar_online_appointment
+#: model:ir.model.fields,help:swar_online_appointment.field_rental_online_appointment_config__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr "إذا تم التحديد، فهذا يعني أن هناك رسائل جديدة تتطلب انتباهك."
+
+#. module: swar_online_appointment
+#: model:ir.model.fields,help:swar_online_appointment.field_rental_online_appointment_config__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr "عدد الرسائل التي تتطلب إجراءً"
+
+#. module: swar_online_appointment
+#: model:ir.model.fields,help:swar_online_appointment.field_rental_online_appointment_config__min_hours_before_slot
+msgid "Hide any slots that start sooner than this many hours from now."
+msgstr "إخفاء أي موعد يبدأ قبل هذا العدد من الساعات من الآن."
+
+#. module: swar_online_appointment
+#: model:ir.model.fields,help:swar_online_appointment.field_rental_online_appointment_config__morning_end_hour
+msgid "End time for morning shift, in hours (e.g. 12.0 = 12:00)."
+msgstr "وقت نهاية الفترة الصباحية بالساعات (مثال: 12.0 = 12:00)."
+
+#. module: swar_online_appointment
+#: model:ir.model.fields,help:swar_online_appointment.field_rental_online_appointment_config__morning_start_hour
+msgid "Start time for morning shift, in hours (e.g. 8.0 = 08:00)."
+msgstr "وقت بداية الفترة الصباحية بالساعات (مثال: 8.0 = 08:00)."
+
+#. module: swar_online_appointment
+#: model:ir.model.fields,help:swar_online_appointment.field_rental_online_appointment_config__new_order_notify_user_ids
+msgid ""
+"These users will receive a Discuss message whenever a new online (website) "
+"appointment order is created."
+msgstr ""
+"سيستلم هؤلاء المستخدمون رسالة في المحادثات عند إنشاء حجز جديد عبر الموقع "
+"الإلكتروني."
+
+#. module: swar_online_appointment
+#: model:ir.model.fields,help:swar_online_appointment.field_rental_online_appointment_config__online_tax_id
+msgid ""
+"Tax applied to online appointment order lines and the website price "
+"breakdown. When set, it overrides each product's own tax. This is expected "
+"to be a price-EXCLUDED tax, so the catalog price is treated as the net base "
+"and the tax is added on top. Leave empty to use the product's default tax."
+msgstr ""
+"الضريبة المطبَّقة على بنود طلبات الحجز عبر الإنترنت وعلى تفصيل الأسعار في "
+"الموقع الإلكتروني. عند تحديدها، تحل محل الضريبة الخاصة بكل منتج. ويُفترض أن "
+"تكون هذه ضريبة غير مشمولة في السعر، بحيث يُعامَل سعر الكتالوج كأساس صافٍ "
+"وتُضاف الضريبة فوقه. اتركها فارغة لاستخدام الضريبة الافتراضية للمنتج."
+
+#. module: swar_online_appointment
+#: model:ir.model.fields,help:swar_online_appointment.field_rental_online_appointment_config__payment_deadline_minutes
+msgid ""
+"Number of minutes the customer has to pay before the booking is "
+"automatically cancelled."
+msgstr "عدد الدقائق المتاحة للعميل للدفع قبل إلغاء الحجز تلقائيًا."
+
+#. module: swar_online_appointment
+#: model:ir.model.fields,help:swar_online_appointment.field_rental_online_appointment_config__payment_mode
+msgid ""
+"How much the customer must pay online when confirming an appointment:\n"
+"- No Online Payment: booking is confirmed without payment.\n"
+"- Full Payment: 100% of the order total must be paid online.\n"
+"- Partial Payment: a percentage of the order total must be paid online."
+msgstr ""
+"كم يجب على العميل دفعه إلكترونيًا عند تأكيد الحجز:\n"
+"- بدون دفع إلكتروني: يتم تأكيد الحجز بدون دفع.\n"
+"- دفع كامل: يجب دفع 100٪ من إجمالي الطلب إلكترونيًا.\n"
+"- دفع جزئي: يجب دفع نسبة من إجمالي الطلب إلكترونيًا."
+
+#. module: swar_online_appointment
+#: model:ir.model.fields,help:swar_online_appointment.field_rental_online_appointment_config__payment_partial_percent
+msgid ""
+"Used only when payment mode is 'Partial'. Percentage of the total order "
+"amount that must be paid online."
+msgstr ""
+"تُستخدم فقط عند اختيار نمط الدفع 'جزئي'. النسبة المئوية من إجمالي الطلب "
+"المطلوب دفعها إلكترونيًا."
+
+#. module: swar_online_appointment
+#: model:ir.model.fields,help:swar_online_appointment.field_rental_online_appointment_config__reminder_email_template_id
+msgid "Email template used for online appointment reminders."
+msgstr "قالب البريد الإلكتروني المستخدم لتذكير مواعيد الحجز الإلكتروني."
+
+#. module: swar_online_appointment
+#: model:ir.model.fields,help:swar_online_appointment.field_rental_online_appointment_config__reminder_enabled
+msgid ""
+"If enabled, the system will send reminders before the visit time for online "
+"appointments."
+msgstr ""
+"في حال التفعيل، سيقوم النظام بإرسال تذكيرات قبل وقت الزيارة للحجوزات "
+"الإلكترونية."
+
+#. module: swar_online_appointment
+#: model:ir.model.fields,help:swar_online_appointment.field_rental_online_appointment_config__reminder_hours_before
+msgid "How many hours before the visit start the reminder should be sent."
+msgstr "عدد الساعات قبل موعد الزيارة لإرسال التذكير."
+
+#. module: swar_online_appointment
+#: model:ir.model.fields,help:swar_online_appointment.field_rental_online_appointment_config__reminder_whatsapp_template_id
+msgid "WhatsApp template used for online appointment reminders."
+msgstr "قالب واتساب المستخدم لتذكير مواعيد الحجز الإلكتروني."
+
+#. module: swar_online_appointment
+#: model:ir.model.fields,help:swar_online_appointment.field_rental_online_appointment_config__reminder_window_minutes
+msgid ""
+"Time window used by the cron to match bookings that should get a reminder. "
+"Example: 30 minutes."
+msgstr ""
+"نافذة زمنية يستخدمها الـ Cron لاختيار الحجوزات التي يجب إرسال تذكير لها. "
+"مثال: 30 دقيقة."
+
+#. module: swar_online_appointment
+#: model:ir.model.fields,help:swar_online_appointment.field_rental_online_appointment_config__slot_hold_minutes
+msgid "How long to reserve a slot for a customer before they confirm payment."
+msgstr "مدة حجز الموعد للعميل قبل تأكيد الدفع."
+
+#. module: swar_online_appointment
+#: model:ir.model.fields,help:swar_online_appointment.field_rental_online_appointment_config__slot_interval_minutes
+msgid "Time between two starting slots (e.g. 15 = 08:00, 08:15, 08:30...)."
+msgstr "الفاصل الزمني بين مواعيد البداية (مثال: 15 = 08:00، 08:15، 08:30...)."
+
+#. module: swar_online_appointment
+#: model:ir.model.fields,help:swar_online_appointment.field_rental_online_appointment_config__slot_order_state_filter
+msgid ""
+"Decide which orders will block cleaner availability when generating slots."
+msgstr "حدد أي الطلبات تمنع توفر العاملات عند إنشاء المواعيد."
+
+#. module: swar_online_appointment
+#: model:ir.model.fields,help:swar_online_appointment.field_rental_online_appointment_config__tool_product_id
+msgid ""
+"Product used to charge tools per hour. Its sale price will be shown on the "
+"website."
+msgstr ""
+"المنتج المستخدم لاحتساب تكلفة الأدوات بالساعة، وسيظهر سعر بيعه في الموقع."
+
+#. module: swar_online_appointment
+#: model:ir.model.fields,help:swar_online_appointment.field_rental_online_appointment_config__use_location_based_schedule
+msgid ""
+"If enabled, Step 2 will auto-filter cleaners based on the customer's "
+"city/state using the City / Schedule Mapping."
+msgstr ""
+"في حال التفعيل، ستقوم الخطوة الثانية بتصفية العاملات تلقائيًا حسب "
+"مدينة/محافظة العميل باستخدام ربط المدينة بالجدول."
+
+#. module: swar_online_appointment
+#: model:ir.model.fields,help:swar_online_appointment.field_rental_online_appointment_config__website_message_ids
+msgid "Website communication history"
+msgstr "سجل التواصل من خلال الموقع"
+
+#. module: swar_online_appointment
+#: model:ir.model.fields,help:swar_online_appointment.field_rental_schedule_city_map__city_ids
+msgid "List of cities/areas mapped to this schedule."
+msgstr "قائمة المدن/المناطق المرتبطة بهذا الجدول."
+
+#. module: swar_online_appointment
+#: model:ir.model.fields,help:swar_online_appointment.field_rental_schedule_city_map__name
+msgid "Optional label, e.g. 'Manama areas → Dumistan schedule'."
+msgstr "تسمية اختيارية، مثلاً: 'مناطق المنامة → جدول دمستان'."
+
+#. module: swar_online_appointment
+#: model:ir.model.fields,help:swar_online_appointment.field_rental_schedule_city_map__schedule
+msgid "One of your 4 schedules: dumistan, qalali, jidali, karbabad."
+msgstr "أحد جداولك الأربعة: دمستان، قلالي، جدعلي، كرباباد."
+
+#. module: swar_online_appointment
+#: model:ir.model.fields,help:swar_online_appointment.field_rental_schedule_city_map__state_id
+msgid "Used as a fallback if city match is not found."
+msgstr "تُستخدم كخيار احتياطي عند عدم تطابق المدينة."
+
+#. module: swar_online_appointment
+#: model:ir.model.fields,help:swar_online_appointment.field_sale_order__online_appointment_payment_required
+msgid "Technical flag used by the Online Appointment website flow."
+msgstr "علامة تقنية مستخدمة في تدفق الحجز الإلكتروني على الموقع."
+
+#. module: swar_online_appointment
+#: model:ir.model.fields,help:swar_online_appointment.field_sale_order__online_appointment_session_id
+msgid "Website session ID used to link slot holds to this order."
+msgstr "معرّف جلسة الموقع المستخدم لربط الحجوزات المؤقتة بهذا الطلب."
+
+#. module: swar_online_appointment
+#: model:ir.model.fields.selection,name:swar_online_appointment.selection__online_appointment_slot_hold__state__cancelled
+#: model:ir.model.fields.selection,name:swar_online_appointment.selection__sale_order__online_appointment_payment_state__cancelled
+msgid "Cancelled"
+msgstr "ملغى"
+
+#. module: swar_online_appointment
+#: model:ir.model.fields.selection,name:swar_online_appointment.selection__online_appointment_slot_hold__state__consumed
+msgid "Consumed"
+msgstr "مستخدم"
+
+#. module: swar_online_appointment
+#: model:ir.model.fields.selection,name:swar_online_appointment.selection__online_appointment_slot_hold__state__expired
+msgid "Expired"
+msgstr "منتهي"
+
+#. module: swar_online_appointment
+#: model:ir.model.fields.selection,name:swar_online_appointment.selection__online_appointment_slot_hold__state__on_hold
+msgid "On Hold"
+msgstr "معلّق"
+
+#. module: swar_online_appointment
+#: model:ir.model.fields.selection,name:swar_online_appointment.selection__rental_online_appointment_config__payment_mode__full
+msgid "Full Payment (100%)"
+msgstr "دفع كامل (100%)"
+
+#. module: swar_online_appointment
+#: model:ir.model.fields.selection,name:swar_online_appointment.selection__rental_online_appointment_config__payment_mode__none
+msgid "No Online Payment"
+msgstr "بدون دفع إلكتروني"
+
+#. module: swar_online_appointment
+#: model:ir.model.fields.selection,name:swar_online_appointment.selection__rental_online_appointment_config__reminder_channel__both
+msgid "Email & WhatsApp"
+msgstr "البريد الإلكتروني وواتساب"
+
+#. module: swar_online_appointment
+#: model:ir.model.fields.selection,name:swar_online_appointment.selection__rental_online_appointment_config__reminder_channel__email
+msgid "Email only"
+msgstr "البريد الإلكتروني فقط"
+
+#. module: swar_online_appointment
+#: model:ir.model.fields.selection,name:swar_online_appointment.selection__rental_online_appointment_config__reminder_channel__whatsapp
+msgid "WhatsApp only"
+msgstr "واتساب فقط"
+
+#. module: swar_online_appointment
+#: model:ir.model.fields.selection,name:swar_online_appointment.selection__rental_online_appointment_config__slot_order_state_filter__confirmed_only
+msgid "Only confirmed orders (Sale / Done)"
+msgstr "الطلبات المؤكدة فقط (بيع / منتهية)"
+
+#. module: swar_online_appointment
+#: model:ir.model.fields.selection,name:swar_online_appointment.selection__rental_online_appointment_config__slot_order_state_filter__draft_and_confirmed
+msgid "Draft + confirmed orders"
+msgstr "الطلبات المسودة + المؤكدة"
+
+#. module: swar_online_appointment
+#: model:ir.model.fields.selection,name:swar_online_appointment.selection__sale_order__online_appointment_payment_state__no_payment
+msgid "No Payment"
+msgstr "لا يوجد دفع"
+
+#. module: swar_online_appointment
+#: model:ir.model.fields.selection,name:swar_online_appointment.selection__sale_order__online_appointment_payment_state__paid
+msgid "Paid"
+msgstr "مدفوع"
+
+#. module: swar_online_appointment
+#: model:ir.model.fields.selection,name:swar_online_appointment.selection__sale_order__online_appointment_payment_state__pending
+msgid "Pending"
+msgstr "قيد الانتظار"
+
+#. module: swar_online_appointment
+#: model:ir.ui.menu,name:swar_online_appointment.menu_online_appointment_slot_hold
+msgid "Slot Holds"
+msgstr "الحجوزات المؤقتة"
+
+#. module: swar_online_appointment
+#: model:ir.ui.menu,name:swar_online_appointment.menu_rental_online_appointment_config
+#: model_terms:ir.ui.view,arch_db:swar_online_appointment.view_rental_online_appointment_config_tree
+msgid "Online Appointment"
+msgstr "الحجز الإلكتروني"
+
+#. module: swar_online_appointment
+#: model:res.groups,name:swar_online_appointment.group_online_appointment_configuration
+msgid "Can Access Online Appointment Configuration"
+msgstr "يمكنه الوصول لإعدادات الحجز الإلكتروني"
+
+#. module: swar_online_appointment
+#: model_terms:ir.ui.view,arch_db:swar_online_appointment.online_appointment_cleaners
+msgid "(for"
+msgstr "(لمدة"
+
+#. module: swar_online_appointment
+#: model_terms:ir.ui.view,arch_db:swar_online_appointment.online_appointment_cleaners
+msgid ""
+"<i class=\"fa fa-exclamation-triangle text-warning\"/>\n"
+"                                        <strong>No cleaners available</strong>"
+msgstr ""
+"<i class=\"fa fa-exclamation-triangle text-warning\"/>\n"
+"                                        <strong>لا يوجد عمال متاحون</strong>"
+
+#. module: swar_online_appointment
+#: model_terms:ir.ui.view,arch_db:swar_online_appointment.online_appointment_cleaners
+msgid ""
+"<i class=\"fa fa-whatsapp me-1\"/>\n"
+"                                        Chat on WhatsApp"
+msgstr ""
+"<i class=\"fa fa-whatsapp me-1\"/>\n"
+"                                        تواصل عبر واتساب"
+
+#. module: swar_online_appointment
+#: model_terms:ir.ui.view,arch_db:swar_online_appointment.online_appointment_cleaners
+msgid ""
+"<i class=\"fa fa-whatsapp text-success\"/>\n"
+"                                        <strong>Need help with your booking?</strong>"
+msgstr ""
+"<i class=\"fa fa-whatsapp text-success\"/>\n"
+"                                        <strong>هل تحتاج مساعدة في حجزك؟</strong>"
+
+#. module: swar_online_appointment
+#: model_terms:ir.ui.view,arch_db:swar_online_appointment.online_appointment_cleaners
+msgid "<option value=\"\">All nationalities</option>"
+msgstr "<option value=\"\">كل الجنسيات</option>"
+
+#. module: swar_online_appointment
+#: model_terms:ir.ui.view,arch_db:swar_online_appointment.online_appointment_cleaners
+msgid ""
+"<span class=\"mx-2\">|</span>\n"
+"                                    <strong>Time:</strong>"
+msgstr ""
+"<span class=\"mx-2\">|</span>\n"
+"                                    <strong>الوقت:</strong>"
+
+#. module: swar_online_appointment
+#: model_terms:ir.ui.view,arch_db:swar_online_appointment.online_appointment_cleaners
+#: model_terms:ir.ui.view,arch_db:swar_online_appointment.online_appointment_details
+#: model_terms:ir.ui.view,arch_db:swar_online_appointment.online_appointment_review_placeholder
+#: model_terms:ir.ui.view,arch_db:swar_online_appointment.portal_my_appointment_detail
+msgid "<strong>Date:</strong>"
+msgstr "<strong>التاريخ:</strong>"
+
+#. module: swar_online_appointment
+#: model_terms:ir.ui.view,arch_db:swar_online_appointment.online_appointment_cleaners
+#: model_terms:ir.ui.view,arch_db:swar_online_appointment.online_appointment_details
+#: model_terms:ir.ui.view,arch_db:swar_online_appointment.online_appointment_review_placeholder
+#: model_terms:ir.ui.view,arch_db:swar_online_appointment.portal_my_appointment_cleaner_change
+msgid "Back"
+msgstr "رجوع"
+
+#. module: swar_online_appointment
+#: model_terms:ir.ui.view,arch_db:swar_online_appointment.online_appointment_cleaners
+#: model_terms:ir.ui.view,arch_db:swar_online_appointment.portal_my_appointment_cleaner_change
+msgid "Chat with our team directly on WhatsApp."
+msgstr "تواصل مع فريقنا مباشرة عبر واتساب."
+
+#. module: swar_online_appointment
+#: model_terms:ir.ui.view,arch_db:swar_online_appointment.online_appointment_cleaners
+msgid "Choose your cleaner(s)"
+msgstr "اختر العاملة/العاملات"
+
+#. module: swar_online_appointment
+#: model_terms:ir.ui.view,arch_db:swar_online_appointment.online_appointment_cleaners
+msgid "Filter by nationality"
+msgstr "تصفية حسب الجنسية"
+
+#. module: swar_online_appointment
+#: model_terms:ir.ui.view,arch_db:swar_online_appointment.online_appointment_cleaners
+#: model_terms:ir.ui.view,arch_db:swar_online_appointment.online_appointment_page
+msgid "Next"
+msgstr "التالي"
+
+#. module: swar_online_appointment
+#: model_terms:ir.ui.view,arch_db:swar_online_appointment.online_appointment_cleaners
+#: model_terms:ir.ui.view,arch_db:swar_online_appointment.portal_my_appointment_cleaner_change
+msgid "No cleaners available for the selected date/time and filters."
+msgstr "لا يوجد عاملون متاحون للتاريخ/الوقت والتصفية المحددة."
+
+#. module: swar_online_appointment
+#: model_terms:ir.ui.view,arch_db:swar_online_appointment.online_appointment_cleaners
+msgid "Please adjust your selection."
+msgstr "الرجاء تعديل اختيارك."
+
+#. module: swar_online_appointment
+#: model_terms:ir.ui.view,arch_db:swar_online_appointment.online_appointment_cleaners
+msgid "hour"
+msgstr "ساعة"
+
+#. module: swar_online_appointment
+#: model_terms:ir.ui.view,arch_db:swar_online_appointment.online_appointment_details
+msgid "/ hour"
+msgstr "/ ساعة"
+
+#. module: swar_online_appointment
+#: model_terms:ir.ui.view,arch_db:swar_online_appointment.online_appointment_details
+msgid "/ hour)"
+msgstr "/ ساعة)"
+
+#. module: swar_online_appointment
+#: model_terms:ir.ui.view,arch_db:swar_online_appointment.online_appointment_details
+msgid "<i class=\"fa fa-pencil me-1\"/>Edit"
+msgstr "<i class=\"fa fa-pencil me-1\"/>تعديل"
+
+#. module: swar_online_appointment
+#: model_terms:ir.ui.view,arch_db:swar_online_appointment.online_appointment_details
+msgid "<option value=\"\">Select area</option>"
+msgstr "<option value=\"\">اختر المنطقة</option>"
+
+#. module: swar_online_appointment
+#: model_terms:ir.ui.view,arch_db:swar_online_appointment.online_appointment_details
+msgid ""
+"<small class=\"text-muted\">\n"
+"                                                    At least one of Phone or WhatsApp is required.\n"
+"                                                </small>"
+msgstr ""
+"<small class=\"text-muted\">\n"
+"                                                    يجب تعبئة رقم الهاتف أو رقم الواتساب على الأقل.\n"
+"                                                </small>"
+
+#. module: swar_online_appointment
+#: model_terms:ir.ui.view,arch_db:swar_online_appointment.online_appointment_details
+msgid ""
+"<small class=\"text-muted\">\n"
+"                                                    Paste the Google Maps URL or use the button to share your current location.\n"
+"                                                </small>"
+msgstr ""
+"<small class=\"text-muted\">\n"
+"                                                    الصق رابط خرائط جوجل أو استخدم الزر لمشاركة موقعك الحالي.\n"
+"                                                </small>"
+
+#. module: swar_online_appointment
+#: model_terms:ir.ui.view,arch_db:swar_online_appointment.online_appointment_details
+msgid ""
+"<small class=\"text-muted\">\n"
+"                                                Click one of the cards to choose an address, or “Add address” to enter a\n"
+"                                                new one.\n"
+"                                            </small>"
+msgstr ""
+"<small class=\"text-muted\">\n"
+"                                                اضغط على إحدى البطاقات لاختيار عنوان، أو على «إضافة عنوان» لإدخال عنوان جديد.\n"
+"                                            </small>"
+
+#. module: swar_online_appointment
+#: model_terms:ir.ui.view,arch_db:swar_online_appointment.online_appointment_details
+msgid ""
+"<span class=\"fw-bold\">+ Add address</span>\n"
+"                                                            <span class=\"text-muted small\">\n"
+"                                                                Use another address for this visit\n"
+"                                                            </span>"
+msgstr ""
+"<span class=\"fw-bold\">+ إضافة عنوان</span>\n"
+"                                                            <span class=\"text-muted small\">\n"
+"                                                                استخدم عنوانًا آخر لهذه الزيارة\n"
+"                                                            </span>"
+
+#. module: swar_online_appointment
+#: model_terms:ir.ui.view,arch_db:swar_online_appointment.online_appointment_details
+msgid "<span>Delivery / other</span>"
+msgstr "<span>التوصيل / أخرى</span>"
+
+#. module: swar_online_appointment
+#: model_terms:ir.ui.view,arch_db:swar_online_appointment.online_appointment_details
+msgid "<span>Main address</span>"
+msgstr "<span>العنوان الرئيسي</span>"
+
+#. module: swar_online_appointment
+#: model_terms:ir.ui.view,arch_db:swar_online_appointment.online_appointment_details
+msgid "<strong>Cleaners:</strong>"
+msgstr "<strong>العاملات:</strong>"
+
+#. module: swar_online_appointment
+#: model_terms:ir.ui.view,arch_db:swar_online_appointment.online_appointment_details
+msgid "<strong>Extras preview:</strong>"
+msgstr "<strong>معاينة الإضافات:</strong>"
+
+#. module: swar_online_appointment
+#: model_terms:ir.ui.view,arch_db:swar_online_appointment.online_appointment_details
+#: model_terms:ir.ui.view,arch_db:swar_online_appointment.online_appointment_review_placeholder
+#: model_terms:ir.ui.view,arch_db:swar_online_appointment.portal_my_appointment_detail
+msgid "<strong>Time:</strong>"
+msgstr "<strong>الوقت:</strong>"
+
+#. module: swar_online_appointment
+#: model_terms:ir.ui.view,arch_db:swar_online_appointment.online_appointment_details
+msgid "Address"
+msgstr "العنوان"
+
+#. module: swar_online_appointment
+#: model_terms:ir.ui.view,arch_db:swar_online_appointment.online_appointment_details
+msgid "Block"
+msgstr "المجمع"
+
+#. module: swar_online_appointment
+#: model_terms:ir.ui.view,arch_db:swar_online_appointment.online_appointment_details
+msgid "Building-House"
+msgstr "المبنى - المنزل"
+
+#. module: swar_online_appointment
+#: model_terms:ir.ui.view,arch_db:swar_online_appointment.online_appointment_details
+msgid ""
+"City / Area\n"
+"                                                    <span class=\"text-danger\">*</span>"
+msgstr ""
+"المدينة / المنطقة\n"
+"                                                    <span class=\"text-danger\">*</span>"
+
+#. module: swar_online_appointment
+#: model_terms:ir.ui.view,arch_db:swar_online_appointment.online_appointment_details
+msgid ""
+"Contact name\n"
+"                                                    <span class=\"text-danger\">*</span>"
+msgstr ""
+"اسم جهة الاتصال\n"
+"                                                    <span class=\"text-danger\">*</span>"
+
+#. module: swar_online_appointment
+#: model_terms:ir.ui.view,arch_db:swar_online_appointment.online_appointment_details
+msgid "Continue"
+msgstr "متابعة"
+
+#. module: swar_online_appointment
+#: model_terms:ir.ui.view,arch_db:swar_online_appointment.online_appointment_details
+msgid "Delivery:"
+msgstr "التوصيل:"
+
+#. module: swar_online_appointment
+#: model_terms:ir.ui.view,arch_db:swar_online_appointment.online_appointment_details
+msgid "Details &amp; Address"
+msgstr "التفاصيل والعنوان"
+
+#. module: swar_online_appointment
+#: model_terms:ir.ui.view,arch_db:swar_online_appointment.online_appointment_details
+msgid ""
+"Google Maps link\n"
+"                                                    <span class=\"text-danger\">*</span>"
+msgstr ""
+"رابط خرائط جوجل\n"
+"                                                    <span class=\"text-danger\">*</span>"
+
+#. module: swar_online_appointment
+#: model_terms:ir.ui.view,arch_db:swar_online_appointment.online_appointment_details
+msgid ""
+"If checked, tools will be added to your booking price per hour.\n"
+"                                                    You can describe any special instructions below."
+msgstr ""
+"في حال التحديد، سيتم إضافة تكلفة الأدوات إلى سعر الحجز بالساعة.\n"
+"                                                    يمكنك كتابة أي ملاحظات خاصة في الأسفل."
+
+#. module: swar_online_appointment
+#: model_terms:ir.ui.view,arch_db:swar_online_appointment.online_appointment_details
+msgid ""
+"Mobile\n"
+"                                                    <span class=\"text-danger\">*</span>"
+msgstr ""
+"الهاتف المحمول\n"
+"                                                    <span class=\"text-danger\">*</span>"
+
+#. module: swar_online_appointment
+#: model_terms:ir.ui.view,arch_db:swar_online_appointment.online_appointment_details
+msgid "Notes / special instructions"
+msgstr "ملاحظات / تعليمات خاصة"
+
+#. module: swar_online_appointment
+#: model_terms:ir.ui.view,arch_db:swar_online_appointment.online_appointment_details
+msgid ""
+"Road\n"
+"                                                    <span class=\"text-danger\">*</span>"
+msgstr ""
+"الطريق\n"
+"                                                    <span class=\"text-danger\">*</span>"
+
+#. module: swar_online_appointment
+#: model_terms:ir.ui.view,arch_db:swar_online_appointment.online_appointment_details
+msgid "Share my location"
+msgstr "مشاركة موقعي"
+
+#. module: swar_online_appointment
+#: model_terms:ir.ui.view,arch_db:swar_online_appointment.online_appointment_details
+msgid "Summary"
+msgstr "الملخص"
+
+#. module: swar_online_appointment
+#: model_terms:ir.ui.view,arch_db:swar_online_appointment.online_appointment_details
+msgid "Tools:"
+msgstr "الأدوات:"
+
+#. module: swar_online_appointment
+#: model_terms:ir.ui.view,arch_db:swar_online_appointment.online_appointment_details
+msgid "Use our tools"
+msgstr "استخدم أدواتنا"
+
+#. module: swar_online_appointment
+#: model_terms:ir.ui.view,arch_db:swar_online_appointment.online_appointment_details
+msgid ""
+"WhatsApp\n"
+"                                                    <span class=\"text-danger\">*</span>"
+msgstr ""
+"واتساب\n"
+"                                                    <span class=\"text-danger\">*</span>"
+
+#. module: swar_online_appointment
+#: model_terms:ir.ui.view,arch_db:swar_online_appointment.online_appointment_page
+msgid ""
+"<i class=\"fa fa-whatsapp me-1\"/>\n"
+"                                                        Chat on WhatsApp"
+msgstr ""
+"<i class=\"fa fa-whatsapp me-1\"/>\n"
+"                                                        تواصل عبر واتساب"
+
+#. module: swar_online_appointment
+#: model_terms:ir.ui.view,arch_db:swar_online_appointment.online_appointment_page
+msgid ""
+"<i class=\"fa fa-whatsapp text-success\"/>\n"
+"                                                        <strong>Recurring visits</strong>"
+msgstr ""
+"<i class=\"fa fa-whatsapp text-success\"/>\n"
+"                                                        <strong>زيارات متكررة</strong>"
+
+#. module: swar_online_appointment
+#: model_terms:ir.ui.view,arch_db:swar_online_appointment.online_appointment_page
+msgid "Available start times"
+msgstr "أوقات البداية المتاحة"
+
+#. module: swar_online_appointment
+#: model_terms:ir.ui.view,arch_db:swar_online_appointment.online_appointment_page
+msgid "Duration"
+msgstr "المدة"
+
+#. module: swar_online_appointment
+#: model_terms:ir.ui.view,arch_db:swar_online_appointment.online_appointment_page
+msgid "Evening (PM)"
+msgstr "مساءً"
+
+#. module: swar_online_appointment
+#: model_terms:ir.ui.view,arch_db:swar_online_appointment.online_appointment_page
+msgid "For recurring visits, please contact us on WhatsApp."
+msgstr "للزيارات المتكررة، الرجاء التواصل معنا عبر واتساب."
+
+#. module: swar_online_appointment
+#: model_terms:ir.ui.view,arch_db:swar_online_appointment.online_appointment_page
+msgid "Morning (AM)"
+msgstr "صباحًا"
+
+#. module: swar_online_appointment
+#: model_terms:ir.ui.view,arch_db:swar_online_appointment.online_appointment_page
+msgid ""
+"No valid slots for this date, duration and shift.\n"
+"                                                        Please adjust your selection or check configuration."
+msgstr ""
+"لا توجد مواعيد متاحة لهذا التاريخ والمدة والفترة.\n"
+"                                                        يرجى تعديل اختيارك أو مراجعة الإعدادات."
+
+#. module: swar_online_appointment
+#: model_terms:ir.ui.view,arch_db:swar_online_appointment.online_appointment_page
+msgid "Online Cleaning Appointment"
+msgstr "حجز تنظيف إلكتروني"
+
+#. module: swar_online_appointment
+#: model_terms:ir.ui.view,arch_db:swar_online_appointment.online_appointment_page
+msgid "Shift"
+msgstr "الفترة"
+
+#. module: swar_online_appointment
+#: model_terms:ir.ui.view,arch_db:swar_online_appointment.online_appointment_review_placeholder
+msgid ", Bldg"
+msgstr "، مبنى"
+
+#. module: swar_online_appointment
+#: model_terms:ir.ui.view,arch_db:swar_online_appointment.online_appointment_review_placeholder
+msgid ", Block"
+msgstr "، مجمع"
+
+#. module: swar_online_appointment
+#: model_terms:ir.ui.view,arch_db:swar_online_appointment.online_appointment_review_placeholder
+msgid ""
+"<i class=\"fa fa-check me-1\"/>\n"
+"                                                <span>Confirm Booking</span>"
+msgstr ""
+"<i class=\"fa fa-check me-1\"/>\n"
+"                                                <span>تأكيد الحجز</span>"
+
+#. module: swar_online_appointment
+#: model_terms:ir.ui.view,arch_db:swar_online_appointment.online_appointment_review_placeholder
+#: model_terms:ir.ui.view,arch_db:swar_online_appointment.portal_my_appointment_detail
+msgid "<strong>Address:</strong>"
+msgstr "<strong>العنوان:</strong>"
+
+#. module: swar_online_appointment
+#: model_terms:ir.ui.view,arch_db:swar_online_appointment.online_appointment_review_placeholder
+#: model_terms:ir.ui.view,arch_db:swar_online_appointment.portal_my_appointment_detail
+msgid "<strong>Area:</strong>"
+msgstr "<strong>المنطقة:</strong>"
+
+#. module: swar_online_appointment
+#: model_terms:ir.ui.view,arch_db:swar_online_appointment.online_appointment_review_placeholder
+#: model_terms:ir.ui.view,arch_db:swar_online_appointment.portal_my_appointment_detail
+msgid "<strong>Cleaner(s):</strong>"
+msgstr "<strong>العاملة/العاملات:</strong>"
+
+#. module: swar_online_appointment
+#: model_terms:ir.ui.view,arch_db:swar_online_appointment.online_appointment_review_placeholder
+msgid "<strong>Location:</strong>"
+msgstr "<strong>الموقع:</strong>"
+
+#. module: swar_online_appointment
+#: model_terms:ir.ui.view,arch_db:swar_online_appointment.online_appointment_review_placeholder
+#: model_terms:ir.ui.view,arch_db:swar_online_appointment.portal_my_appointment_detail
+msgid "<strong>Notes:</strong>"
+msgstr "<strong>ملاحظات:</strong>"
+
+#. module: swar_online_appointment
+#: model_terms:ir.ui.view,arch_db:swar_online_appointment.online_appointment_review_placeholder
+msgid ""
+"<strong>Visit type:</strong>\n"
+"                                            One-time"
+msgstr ""
+"<strong>نوع الزيارة:</strong>\n"
+"                                            مرة واحدة"
+
+#. module: swar_online_appointment
+#: model_terms:ir.ui.view,arch_db:swar_online_appointment.online_appointment_review_placeholder
+msgid "Delivery"
+msgstr "التوصيل"
+
+#. module: swar_online_appointment
+#: model_terms:ir.ui.view,arch_db:swar_online_appointment.online_appointment_review_placeholder
+#: model_terms:ir.ui.view,arch_db:swar_online_appointment.portal_my_appointment_detail
+msgid "Description"
+msgstr "الوصف"
+
+#. module: swar_online_appointment
+#: model_terms:ir.ui.view,arch_db:swar_online_appointment.online_appointment_review_placeholder
+msgid "Grand total"
+msgstr "الإجمالي الكلي"
+
+#. module: swar_online_appointment
+#: model_terms:ir.ui.view,arch_db:swar_online_appointment.online_appointment_review_placeholder
+msgid "Price distribution"
+msgstr "توزيع السعر"
+
+#. module: swar_online_appointment
+#: model_terms:ir.ui.view,arch_db:swar_online_appointment.online_appointment_review_placeholder
+#: model_terms:ir.ui.view,arch_db:swar_online_appointment.portal_my_appointment_detail
+msgid "Qty"
+msgstr "الكمية"
+
+#. module: swar_online_appointment
+#: model_terms:ir.ui.view,arch_db:swar_online_appointment.online_appointment_review_placeholder
+msgid "Review your booking"
+msgstr "راجع حجزك"
+
+#. module: swar_online_appointment
+#: model_terms:ir.ui.view,arch_db:swar_online_appointment.online_appointment_review_placeholder
+#: model_terms:ir.ui.view,arch_db:swar_online_appointment.portal_my_appointment_detail
+msgid "Subtotal"
+msgstr "الإجمالي الفرعي"
+
+#. module: swar_online_appointment
+#: model_terms:ir.ui.view,arch_db:swar_online_appointment.online_appointment_review_placeholder
+msgid ""
+"This is an estimated total based on the selected duration,\n"
+"                                            number of cleaners, tools, and delivery. The final invoice\n"
+"                                            will follow this distribution."
+msgstr ""
+"هذا إجمالي تقديري بناءً على المدة المحددة،\n"
+"                                            وعدد العاملات، والأدوات، ورسوم التوصيل. الفاتورة النهائية\n"
+"                                            ستتبع هذا التوزيع."
+
+#. module: swar_online_appointment
+#: model_terms:ir.ui.view,arch_db:swar_online_appointment.online_appointment_review_placeholder
+msgid "Tools"
+msgstr "الأدوات"
+
+#. module: swar_online_appointment
+#: model_terms:ir.ui.view,arch_db:swar_online_appointment.online_appointment_review_placeholder
+#: model_terms:ir.ui.view,arch_db:swar_online_appointment.portal_my_appointment_detail
+msgid "Total"
+msgstr "الإجمالي"
+
+#. module: swar_online_appointment
+#: model_terms:ir.ui.view,arch_db:swar_online_appointment.online_appointment_review_placeholder
+#: model_terms:ir.ui.view,arch_db:swar_online_appointment.portal_my_appointment_detail
+msgid "Unit"
+msgstr "الوحدة"
+
+#. module: swar_online_appointment
+#: model_terms:ir.ui.view,arch_db:swar_online_appointment.online_appointment_review_placeholder
+#: model_terms:ir.ui.view,arch_db:swar_online_appointment.portal_my_appointment_detail
+msgid "VAT"
+msgstr "ضريبة القيمة المضافة"
+
+#. module: swar_online_appointment
+#: model_terms:ir.ui.view,arch_db:swar_online_appointment.online_appointment_review_placeholder
+msgid "View on Google Maps"
+msgstr "عرض على خرائط جوجل"
+
+#. module: swar_online_appointment
+#: model_terms:ir.ui.view,arch_db:swar_online_appointment.online_appointment_thank_you
+msgid "Please allow a flexibility of"
+msgstr "يرجى السماح بهامش قدره"
+
+#. module: swar_online_appointment
+#: model_terms:ir.ui.view,arch_db:swar_online_appointment.online_appointment_thank_you
+msgid "Thank you for your booking!"
+msgstr "شكرًا لحجزك!"
+
+#. module: swar_online_appointment
+#: model_terms:ir.ui.view,arch_db:swar_online_appointment.online_appointment_thank_you
+msgid "Your booking has been created successfully."
+msgstr "تم إنشاء حجزك بنجاح."
+
+#. module: swar_online_appointment
+#: model_terms:ir.ui.view,arch_db:swar_online_appointment.online_appointment_thank_you
+msgid "Your booking has been created with reference:"
+msgstr "تم إنشاء حجزك بالمرجع:"
+
+#. module: swar_online_appointment
+#: model_terms:ir.ui.view,arch_db:swar_online_appointment.online_appointment_thank_you
+msgid ""
+"around your selected time\n"
+"                                    for the cleaner's arrival."
+msgstr ""
+"حوالي الوقت الذي اخترته\n"
+"                                    لوصول العاملة."
+
+#. module: swar_online_appointment
+#: model_terms:ir.ui.view,arch_db:swar_online_appointment.online_appointment_thank_you
+msgid "minutes"
+msgstr "دقائق"
+
+#. module: swar_online_appointment
+#: model_terms:ir.ui.view,arch_db:swar_online_appointment.portal_my_appointment_cleaner_change
+msgid ""
+"<i class=\"fa fa-arrow-left me-1\"/>\n"
+"                                        Back to list"
+msgstr ""
+"<i class=\"fa fa-arrow-left me-1\"/>\n"
+"                                        الرجوع إلى القائمة"
+
+#. module: swar_online_appointment
+#: model_terms:ir.ui.view,arch_db:swar_online_appointment.portal_my_appointment_cleaner_change
+msgid ""
+"<i class=\"fa fa-arrow-right me-1\"/>\n"
+"                                        Continue"
+msgstr ""
+"<i class=\"fa fa-arrow-right me-1\"/>\n"
+"                                        متابعة"
+
+#. module: swar_online_appointment
+#: model_terms:ir.ui.view,arch_db:swar_online_appointment.portal_my_appointment_cleaner_change
+msgid ""
+"<i class=\"fa fa-whatsapp me-2\"/>\n"
+"                                                        Need help with your booking?"
+msgstr ""
+"<i class=\"fa fa-whatsapp me-2\"/>\n"
+"                                                        تحتاج مساعدة في حجزك؟"
+
+#. module: swar_online_appointment
+#: model_terms:ir.ui.view,arch_db:swar_online_appointment.portal_my_appointment_cleaner_change
+msgid ""
+"<i class=\"fa fa-whatsapp\"/>\n"
+"                                                    <span>Chat on WhatsApp</span>"
+msgstr ""
+"<i class=\"fa fa-whatsapp\"/>\n"
+"                                                    <span>الدردشة عبر واتساب</span>"
+
+#. module: swar_online_appointment
+#: model_terms:ir.ui.view,arch_db:swar_online_appointment.portal_my_appointment_cleaner_change
+msgid "<span>Change cleaner</span>"
+msgstr "<span>تغيير العاملة</span>"
+
+#. module: swar_online_appointment
+#: model_terms:ir.ui.view,arch_db:swar_online_appointment.portal_my_appointment_cleaner_change
+msgid "<span>Select a cleaner to change:</span>"
+msgstr "<span>اختر العاملة المراد استبدالها:</span>"
+
+#. module: swar_online_appointment
+#: model_terms:ir.ui.view,arch_db:swar_online_appointment.portal_my_appointment_cleaner_change
+msgid "<strong>Appointment:</strong>"
+msgstr "<strong>الحجز:</strong>"
+
+#. module: swar_online_appointment
+#: model_terms:ir.ui.view,arch_db:swar_online_appointment.portal_my_appointment_cleaner_change
+msgid "<strong>Cleaner to change:</strong>"
+msgstr "<strong>العاملة المراد تغييرها:</strong>"
+
+#. module: swar_online_appointment
+#: model_terms:ir.ui.view,arch_db:swar_online_appointment.portal_my_appointment_cleaner_change
+msgid "<strong>Current cleaner(s):</strong>"
+msgstr "<strong>العاملة/العاملات الحاليات:</strong>"
+
+#. module: swar_online_appointment
+#: model_terms:ir.ui.view,arch_db:swar_online_appointment.portal_my_appointment_cleaner_change
+msgid "Change cleaner"
+msgstr "تغيير العاملة"
+
+#. module: swar_online_appointment
+#: model_terms:ir.ui.view,arch_db:swar_online_appointment.portal_my_appointment_cleaner_change
+msgid "Confirm change"
+msgstr "تأكيد التغيير"
+
+#. module: swar_online_appointment
+#: model_terms:ir.ui.view,arch_db:swar_online_appointment.portal_my_appointment_cleaner_change
+#: model_terms:ir.ui.view,arch_db:swar_online_appointment.portal_my_appointment_detail
+#: model_terms:ir.ui.view,arch_db:swar_online_appointment.portal_my_appointment_reschedule
+#: model_terms:ir.ui.view,arch_db:swar_online_appointment.portal_my_appointments
+msgid "My Account"
+msgstr "حسابي"
+
+#. module: swar_online_appointment
+#: model_terms:ir.ui.view,arch_db:swar_online_appointment.portal_my_appointment_cleaner_change
+#: model_terms:ir.ui.view,arch_db:swar_online_appointment.portal_my_appointment_detail
+#: model_terms:ir.ui.view,arch_db:swar_online_appointment.portal_my_appointment_reschedule
+#: model_terms:ir.ui.view,arch_db:swar_online_appointment.portal_my_appointments
+msgid "My Appointments"
+msgstr "مواعيدي"
+
+#. module: swar_online_appointment
+#: model_terms:ir.ui.view,arch_db:swar_online_appointment.portal_my_appointment_cleaner_change
+msgid "No available cleaners for the selected date and time."
+msgstr "لا يوجد عاملون متاحون للتاريخ والوقت المحددين."
+
+#. module: swar_online_appointment
+#: model_terms:ir.ui.view,arch_db:swar_online_appointment.portal_my_appointment_detail
+msgid ""
+"<i class=\"fa fa-arrow-left me-1\"/>\n"
+"                            Back to list"
+msgstr ""
+"<i class=\"fa fa-arrow-left me-1\"/>\n"
+"                            الرجوع إلى القائمة"
+
+#. module: swar_online_appointment
+#: model_terms:ir.ui.view,arch_db:swar_online_appointment.portal_my_appointment_detail
+msgid ""
+"<i class=\"fa fa-calendar me-1\"/>\n"
+"                                Reschedule"
+msgstr ""
+"<i class=\"fa fa-calendar me-1\"/>\n"
+"                                إعادة جدولة"
+
+#. module: swar_online_appointment
+#: model_terms:ir.ui.view,arch_db:swar_online_appointment.portal_my_appointment_detail
+msgid ""
+"<i class=\"fa fa-map me-1\"/>\n"
+"                                            Open in Maps"
+msgstr ""
+"<i class=\"fa fa-map me-1\"/>\n"
+"                                            فتح في الخرائط"
+
+#. module: swar_online_appointment
+#: model_terms:ir.ui.view,arch_db:swar_online_appointment.portal_my_appointment_detail
+msgid ""
+"<i class=\"fa fa-money me-1\"/>\n"
+"                        Price distribution"
+msgstr ""
+"<i class=\"fa fa-money me-1\"/>\n"
+"                        توزيع السعر"
+
+#. module: swar_online_appointment
+#: model_terms:ir.ui.view,arch_db:swar_online_appointment.portal_my_appointment_detail
+msgid ""
+"<i class=\"fa fa-times\"/>\n"
+"                                Cancel"
+msgstr ""
+"<i class=\"fa fa-times\"/>\n"
+"                                إلغاء"
+
+#. module: swar_online_appointment
+#: model_terms:ir.ui.view,arch_db:swar_online_appointment.portal_my_appointment_detail
+msgid ""
+"<i class=\"fa fa-users me-1\"/>\n"
+"                                Change cleaner"
+msgstr ""
+"<i class=\"fa fa-users me-1\"/>\n"
+"                                تغيير العاملة"
+
+#. module: swar_online_appointment
+#: model_terms:ir.ui.view,arch_db:swar_online_appointment.portal_my_appointment_detail
+msgid "<strong>Subtotal</strong>"
+msgstr "<strong>الإجمالي الفرعي</strong>"
+
+#. module: swar_online_appointment
+#: model_terms:ir.ui.view,arch_db:swar_online_appointment.portal_my_appointment_detail
+msgid "<strong>Visit type:</strong>"
+msgstr "<strong>نوع الزيارة:</strong>"
+
+#. module: swar_online_appointment
+#: model_terms:ir.ui.view,arch_db:swar_online_appointment.portal_my_appointment_detail
+msgid "Assigned team will be notified."
+msgstr "سيتم إشعار الفريق المكلّف."
+
+#. module: swar_online_appointment
+#: model_terms:ir.ui.view,arch_db:swar_online_appointment.portal_my_appointment_detail
+msgid "Booking summary"
+msgstr "ملخص الحجز"
+
+#. module: swar_online_appointment
+#: model_terms:ir.ui.view,arch_db:swar_online_appointment.portal_my_appointment_detail
+msgid "One-time"
+msgstr "مرة واحدة"
+
+#. module: swar_online_appointment
+#: model_terms:ir.ui.view,arch_db:swar_online_appointment.portal_my_appointment_detail
+msgid "Recurring"
+msgstr "متكرّر"
+
+#. module: swar_online_appointment
+#: model_terms:ir.ui.view,arch_db:swar_online_appointment.portal_my_appointment_detail
+msgid "– Appointment"
+msgstr "– الحجز"
+
+#. module: swar_online_appointment
+#: model_terms:ir.ui.view,arch_db:swar_online_appointment.portal_my_appointment_reschedule
+msgid ""
+".\n"
+"                                            Cleaner(s) will not change."
+msgstr ""
+".\n"
+"                                            لن يتم تغيير العاملة/العاملات."
+
+#. module: swar_online_appointment
+#: model_terms:ir.ui.view,arch_db:swar_online_appointment.portal_my_appointment_reschedule
+msgid ""
+"<i class=\"fa fa-arrow-left me-1\"/>\n"
+"                                                        Back to list"
+msgstr ""
+"<i class=\"fa fa-arrow-left me-1\"/>\n"
+"                                                        الرجوع إلى القائمة"
+
+#. module: swar_online_appointment
+#: model_terms:ir.ui.view,arch_db:swar_online_appointment.portal_my_appointment_reschedule
+msgid ""
+"<i class=\"fa fa-calendar me-1\"/>\n"
+"                                                        Confirm reschedule"
+msgstr ""
+"<i class=\"fa fa-calendar me-1\"/>\n"
+"                                                        تأكيد إعادة الجدولة"
+
+#. module: swar_online_appointment
+#: model_terms:ir.ui.view,arch_db:swar_online_appointment.portal_my_appointment_reschedule
+msgid "<span class=\"mx-1\">·</span>"
+msgstr "<span class=\"mx-1\">·</span>"
+
+#. module: swar_online_appointment
+#: model_terms:ir.ui.view,arch_db:swar_online_appointment.portal_my_appointment_reschedule
+msgid "<span>Reschedule</span>"
+msgstr "<span>إعادة جدولة</span>"
+
+#. module: swar_online_appointment
+#: model_terms:ir.ui.view,arch_db:swar_online_appointment.portal_my_appointment_reschedule
+msgid "<strong>Current:</strong>"
+msgstr "<strong>الحالي:</strong>"
+
+#. module: swar_online_appointment
+#: model_terms:ir.ui.view,arch_db:swar_online_appointment.portal_my_appointment_reschedule
+msgid "Available start times on"
+msgstr "أوقات البداية المتاحة بتاريخ"
+
+#. module: swar_online_appointment
+#: model_terms:ir.ui.view,arch_db:swar_online_appointment.portal_my_appointment_reschedule
+msgid "Cleaner(s) for this booking"
+msgstr "العاملة/العاملات لهذا الحجز"
+
+#. module: swar_online_appointment
+#: model_terms:ir.ui.view,arch_db:swar_online_appointment.portal_my_appointment_reschedule
+msgid "Duration will remain"
+msgstr "ستبقى المدة"
+
+#. module: swar_online_appointment
+#: model_terms:ir.ui.view,arch_db:swar_online_appointment.portal_my_appointment_reschedule
+msgid "New date"
+msgstr "تاريخ جديد"
+
+#. module: swar_online_appointment
+#: model_terms:ir.ui.view,arch_db:swar_online_appointment.portal_my_appointment_reschedule
+msgid "No cleaner is assigned yet to this booking."
+msgstr "لم يتم تعيين أي عامل لهذا الحجز بعد."
+
+#. module: swar_online_appointment
+#: model_terms:ir.ui.view,arch_db:swar_online_appointment.portal_my_appointment_reschedule
+msgid ""
+"No valid slots for this date.\n"
+"                                                            Please choose another date."
+msgstr ""
+"لا توجد مواعيد صالحة لهذا التاريخ.\n"
+"                                                            يرجى اختيار تاريخ آخر."
+
+#. module: swar_online_appointment
+#: model_terms:ir.ui.view,arch_db:swar_online_appointment.portal_my_appointment_reschedule
+msgid "Reschedule Appointment"
+msgstr "إعادة جدولة الحجز"
+
+#. module: swar_online_appointment
+#: model_terms:ir.ui.view,arch_db:swar_online_appointment.portal_my_appointments
+msgid "/my/appointments-booking"
+msgstr ""
+
+#. module: swar_online_appointment
+#: model_terms:ir.ui.view,arch_db:swar_online_appointment.portal_my_appointments
+msgid ""
+"<i class=\"fa fa-eye me-1\"/>\n"
+"                                                View"
+msgstr ""
+"<i class=\"fa fa-eye me-1\"/>\n"
+"                                                عرض"
+
+#. module: swar_online_appointment
+#: model_terms:ir.ui.view,arch_db:swar_online_appointment.portal_my_appointments
+msgid "<span>My Appointments</span>"
+msgstr "<span>مواعيدي</span>"
+
+#. module: swar_online_appointment
+#: model_terms:ir.ui.view,arch_db:swar_online_appointment.portal_my_appointments
+msgid "Actions"
+msgstr "الإجراءات"
+
+#. module: swar_online_appointment
+#: model_terms:ir.ui.view,arch_db:swar_online_appointment.portal_my_appointments
+msgid "Amount"
+msgstr "المبلغ"
+
+#. module: swar_online_appointment
+#: model_terms:ir.ui.view,arch_db:swar_online_appointment.portal_my_appointments
+msgid "Search..."
+msgstr "بحث..."
+
+#. module: swar_online_appointment
+#: model_terms:ir.ui.view,arch_db:swar_online_appointment.portal_my_appointments
+msgid "Status"
+msgstr "الحالة"
+
+#. module: swar_online_appointment
+#: model_terms:ir.ui.view,arch_db:swar_online_appointment.portal_my_appointments
+msgid "Time"
+msgstr "الوقت"
+
+#. module: swar_online_appointment
+#: model_terms:ir.ui.view,arch_db:swar_online_appointment.portal_my_appointments
+msgid "You have no appointments yet."
+msgstr "لا توجد لديك أي مواعيد حتى الآن."
+
+#. module: swar_online_appointment
+#: model_terms:ir.ui.view,arch_db:swar_online_appointment.portal_my_home_online_appointment
+msgid "Appointments"
+msgstr "المواعيد"
+
+#. module: swar_online_appointment
+#: model_terms:ir.ui.view,arch_db:swar_online_appointment.portal_my_home_online_appointment
+msgid "Follow, reschedule or cancel your home cleaning appointments"
+msgstr "تابع، أعد جدولة أو ألغِ مواعيد التنظيف المنزلي الخاصة بك"
+
+#. module: swar_online_appointment
+#: model_terms:ir.ui.view,arch_db:swar_online_appointment.view_online_appointment_slot_hold_form
+msgid "Appointment Slot Hold"
+msgstr "حجز مؤقت للموعد"
+
+#. module: swar_online_appointment
+#: model_terms:ir.ui.view,arch_db:swar_online_appointment.view_online_appointment_slot_hold_form
+msgid "Technical"
+msgstr "بيانات تقنية"
+
+#. module: swar_online_appointment
+#: model_terms:ir.ui.view,arch_db:swar_online_appointment.view_rental_online_appointment_config_form
+msgid ""
+"<small colspan=\"2\">If enabled, the system will use the City / Schedule Mapping to auto-pick the\n"
+"                            cleaners'\n"
+"                            schedule based on the customer's city/state.\n"
+"                        </small>"
+msgstr ""
+"<small colspan=\"2\">في حال التفعيل، سيستخدم النظام ربط المدينة/الجدول لاختيار\n"
+"                            جدول العاملات تلقائيًا\n"
+"                            بناءً على مدينة/محافظة العميل.\n"
+"                        </small>"
+
+#. module: swar_online_appointment
+#: model_terms:ir.ui.view,arch_db:swar_online_appointment.view_rental_online_appointment_config_form
+msgid "Extras"
+msgstr "إضافات"
+
+#. module: swar_online_appointment
+#: model_terms:ir.ui.view,arch_db:swar_online_appointment.view_rental_online_appointment_config_form
+msgid "Location"
+msgstr "الموقع"
+
+#. module: swar_online_appointment
+#: model_terms:ir.ui.view,arch_db:swar_online_appointment.view_rental_online_appointment_config_form
+msgid "Notification"
+msgstr "الإشعارات"
+
+#. module: swar_online_appointment
+#: model_terms:ir.ui.view,arch_db:swar_online_appointment.view_rental_online_appointment_config_form
+msgid "Online Payment"
+msgstr "الدفع الإلكتروني"
+
+#. module: swar_online_appointment
+#: model_terms:ir.ui.view,arch_db:swar_online_appointment.view_rental_online_appointment_config_form
+msgid "Policies"
+msgstr "السياسات"
+
+#. module: swar_online_appointment
+#: model_terms:ir.ui.view,arch_db:swar_online_appointment.view_rental_online_appointment_config_form
+msgid "Visit Reminders"
+msgstr "تذكيرات الزيارة"
+
+#. module: swar_online_appointment
+#: model_terms:ir.ui.view,arch_db:swar_online_appointment.view_rental_online_appointment_config_form
+#: model_terms:ir.ui.view,arch_db:swar_online_appointment.view_rental_online_appointment_period_form
+msgid "Working Shifts"
+msgstr "الورديات"
+
+#. module: swar_online_appointment
+#: model_terms:ir.ui.view,arch_db:swar_online_appointment.view_rental_online_appointment_period_form
+msgid "Dates"
+msgstr "التواريخ"
+
+#. module: swar_online_appointment
+#: model_terms:ir.ui.view,arch_db:swar_online_appointment.view_rental_online_appointment_period_form
+msgid "Special Period"
+msgstr "فترة خاصة"
+
+#. module: swar_online_appointment
+#: model_terms:ir.ui.view,arch_db:swar_online_appointment.view_rental_schedule_city_map_form
+msgid "Add cities/areas for this schedule..."
+msgstr "أضف المدن/المناطق لهذا الجدول..."
+
+#. module: swar_online_appointment
+#: model_terms:ir.ui.view,arch_db:swar_online_appointment.view_rental_schedule_city_map_form
+#: model_terms:ir.ui.view,arch_db:swar_online_appointment.view_rental_schedule_city_map_tree
+msgid "City / Area to Schedule Mapping"
+msgstr "ربط المدينة / المنطقة بالجدول"
+
+#. module: swar_online_appointment
+#: model_terms:ir.ui.view,arch_db:swar_online_appointment.view_sale_order_search_online_appointments
+#: model_terms:ir.ui.view,arch_db:swar_online_appointment.view_sale_rental_schedule_search_online_appointments
+msgid "Online Appointments"
+msgstr "الحجوزات الإلكترونية"
+
+#. module: swar_online_appointment
+#: model_terms:ir.ui.view,arch_db:swar_online_appointment.view_sale_rental_schedule_search_online_appointments
+msgid "Offline / Manual"
+msgstr "يدوي / غير إلكتروني"
+
+#. module: swar_online_appointment
+#: model_terms:ir.ui.view,arch_db:swar_online_appointment.online_appointment_review_placeholder
+msgid "Please note: the service time is counted from the cleaner's arrival."
+msgstr "ملاحظة: يُحتسب وقت الخدمة من لحظة وصول العاملة."

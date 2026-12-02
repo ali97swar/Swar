@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+    <record id="sale_rental_order_create_wizard_form" model="ir.ui.view">
+        <field name="name">sale.rental.order.create.wizard.form</field>
+        <field name="model">sale.rental.order.create.wizard</field>
+        <field name="arch" type="xml">
+            <form>
+                <div invisible="not repeat_related_order_ids" class="alert alert-info">
+                    <p>You can update the order only after today's date and order state is 'Quotation' or 'Quotation
+                        Sent'.
+                    </p>
+                </div>
+                <sheet>
+                    <field name="order_id" invisible="1"/>
+                    <group>
+                        <group>
+                            <field name="partner_id"/>
+                            <field name="schedule" required="1"/>
+                            <field name="product_nationality_ids" widget="many2many_tags" options="{'no_create': True}"
+                                   string="Nationality"/>
+                            <field name="nationality_ids" widget="many2many_tags" invisible="1"/>
+                            <field name="product_ids" widget="many2many_tags" context="{'wizard_show_nationality': 1}"/>
+                            <field name="nationality_id" options="{'no_create': True}" invisible="1"/>
+                        </group>
+
+                        <group>
+                            <label for="date_start"/>
+                            <div id="date_end_and_rental_period" class="d-inline-flex w-100">
+                                <field name="date_end" invisible="1"/>
+                                <field string="Rental period" name="date_start" widget="daterange"
+                                       options="{'end_date_field': 'date_end'}"/>
+
+                            </div>
+                            <label for="quantity"/>
+                            <div id="quantity" class="d-inline-flex w-100">
+                                <field name="quantity" readonly="1"/>
+                            </div>
+                            <span>From:</span>
+                            <div id="from_div" class="d-inline-flex w-100">
+                                <field name="from_hour_12" class="oe_inline me-1" nolabel="1"/>
+                                <span class="mx-1">:</span>
+                                <field name="from_minute" class="oe_inline mx-1" nolabel="1"/>
+                                <field name="from_ampm" class="oe_inline ms-1" nolabel="1"/>
+                            </div>
+
+                            <span>To:</span>
+                            <div id="to_div" class="d-inline-flex w-100">
+                                <field name="to_hour_12" class="oe_inline me-1" nolabel="1"/>
+                                <span class="mx-1">:</span>
+                                <field name="to_minute" class="oe_inline mx-1" nolabel="1"/>
+                                <field name="to_ampm" class="oe_inline ms-1" nolabel="1"/>
+                            </div>
+                        </group>
+
+                        <!-- OLD float_time fields removed from the view to avoid duplication
+                        <field name="from_hour" class="oe_inline" string="From" widget="float_time"/>
+                        <field name="to_hour" class="oe_inline" string="To" widget="float_time"/>
+                        -->
+                    </group>
+
+                    <group>
+                        <group>
+                            <field name="is_delivery"/>
+                            <field name="delivery_product_id" invisible="not is_delivery" required="is_delivery"/>
+                            <field name="contract_type"/>
+                        </group>
+                        <group>
+                            <field name="is_tool"/>
+                            <field name="tool_product_id" invisible="not is_tool" required="is_tool"/>
+                        </group>
+                    </group>
+
+                    <div class="">
+                        <div class="d-block d-md-flex">
+                            <label class="me-2" for="repeat"/>
+                            <field name="repeat"/>
+                            <div class="o_checkbox_optional_field">
+                                <div invisible="not repeat" class="d-flex">
+                                    <field name="repeat_unit" invisible="1"/>
+                                    <label for="repeat_interval" string="Every"/>
+                                    <field name="repeat_interval" class="ms-2" style="max-width: 4rem;"
+                                           invisible="repeat_unit == 'week_day'"/>
+                                    <field name="repeat_interval_day_ids" widget="many2many_tags" class="ms-2"
+                                           style="max-width: 20rem;" invisible="repeat_unit != 'week_day'"
+                                           required="repeat_unit == 'week_day'"/>
+                                    <field name="repeat_unit" class="ms-2" required="repeat"/>
+                                    <field name="repeat_type" nolabel="1" class="ms-2" required="repeat"/>
+                                    <field name="repeat_until" class="ms-2" nolabel="1"
+                                           invisible="repeat_type != 'until'"
+                                           required="repeat_type == 'until' and repeat"/>
+                                    <field name="repeat_number" class="ms-2" invisible="repeat_type != 'x_times'"
+                                           required="repeat_type == 'x_times' and repeat" style="max-width: 4rem;"/>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <group class="mt8" invisible="not repeat_related_order_ids">
+                        <field name="repeat_related_order_ids" string="Repeat Related Orders" widget="many2many_tags"
+                               readonly="1"/>
+                    </group>
+                </sheet>
+                <footer>
+                    <button type="object" string="Confirm" name="action_confirm" class="btn btn-primary"/>
+                    <button special="cancel" string="Discard" class="btn btn-secondary" data-hotkey="x"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+</odoo>

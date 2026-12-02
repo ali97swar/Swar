@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="payment_provider_benefitpay_form" model="ir.ui.view">
+        <field name="name">payment.provider.benefitpay.form</field>
+        <field name="model">payment.provider</field>
+        <field name="inherit_id" ref="payment.payment_provider_form"/>
+        <field name="arch" type="xml">
+
+            <xpath expr="//notebook" position="inside">
+                <!-- Odoo 17: use inline `invisible` instead of attrs -->
+                <page string="BenefitPay"
+                      name="benefitpay_config"
+                      invisible="code != 'benefitpay'">
+
+                    <group>
+                        <group string="API Credentials">
+                            <field name="benefitpay_merchant_id"
+                                   password="True"
+                                   required="code == 'benefitpay'"/>
+                            <field name="benefitpay_app_id"
+                                   password="True"
+                                   required="code == 'benefitpay'"/>
+                            <field name="benefitpay_secret_key"
+                                   password="True"
+                                   required="code == 'benefitpay'"/>
+                            <field name="benefitpay_client_id"
+                                   password="True"
+                                   required="code == 'benefitpay'"/>
+                        </group>
+                        <group string="Checkout Behaviour">
+                            <field name="benefitpay_show_result"/>
+                            <field name="benefitpay_hide_mobile_qr"/>
+                            <field name="benefitpay_qr_timeout"/>
+                        </group>
+                    </group>
+
+                    <group string="Active Endpoint">
+                        <field name="benefitpay_endpoint" readonly="1"/>
+                    </group>
+
+                    <div class="alert alert-info" role="alert">
+                        <strong>Sandbox mode:</strong> set Provider State to
+                        <em>Test</em> to use
+                        <code>benefit-checkout.test-benefitpay.bh</code>.
+                        Switch to <em>Enabled</em> for production.
+                        <br/>
+                        <strong>Currency:</strong> BenefitPay only processes
+                        <strong>BHD</strong>. Ensure your journal is BHD-only.
+                    </div>
+
+                </page>
+            </xpath>
+
+        </field>
+    </record>
+
+</odoo>

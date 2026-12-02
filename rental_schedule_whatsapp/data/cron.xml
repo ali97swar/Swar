@@ -1,0 +1,33 @@
+<odoo>
+    <data noupdate="1">
+
+        <!-- Morning Slot (8:00–12:00) – Runs at 07:00 -->
+        <record id="cron_send_driver_schedules_morning" model="ir.cron">
+            <field name="name">Send Morning Rental Schedules to Drivers</field>
+            <field name="model_id" ref="model_send_rental_schedule_wizard"/>
+            <field name="state">code</field>
+            <field name="code">model.with_context(from_cron=True).cron_send_driver_schedules('morning')</field>
+            <field name="interval_number">1</field>
+            <field name="interval_type">days</field>
+            <field name="numbercall">-1</field>
+            <field name="active">True</field>
+            <field name="nextcall"
+                   eval="(datetime.now().replace(hour=7, minute=0, second=0, microsecond=0) + timedelta(days=1)).strftime('%Y-%m-%d %H:%M:%S')"/>
+        </record>
+
+        <!-- Afternoon Slot (14:00–18:00) – Runs at 13:00 -->
+        <record id="cron_send_driver_schedules_afternoon" model="ir.cron">
+            <field name="name">Send Afternoon Rental Schedules to Drivers</field>
+            <field name="model_id" ref="model_send_rental_schedule_wizard"/>
+            <field name="state">code</field>
+            <field name="code">model.with_context(from_cron=True).cron_send_driver_schedules('afternoon')</field>
+            <field name="interval_number">1</field>
+            <field name="interval_type">days</field>
+            <field name="numbercall">-1</field>
+            <field name="active">True</field>
+            <field name="nextcall"
+                   eval="(datetime.now().replace(hour=11, minute=0, second=0, microsecond=0) + timedelta(days=1)).strftime('%Y-%m-%d %H:%M:%S')"/>
+        </record>
+
+    </data>
+</odoo>

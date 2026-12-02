@@ -1,0 +1,857 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+    <template id="portal_my_home_online_appointment"
+              name="Show Online Appointments"
+              inherit_id="portal.portal_my_home">
+
+        <xpath expr="//div[hasclass('o_portal_docs')]" position="inside">
+            <t t-call="portal.portal_docs_entry">
+                <t t-set="icon" t-value="'/swar_online_appointment/static/src/img/calendar.svg'"/>
+                <t t-set="text">Follow, reschedule or cancel your home cleaning appointments</t>
+                <t t-set="title">Appointments</t>
+                <t t-set="url" t-value="'/my/appointments-booking'"/>
+                <t t-set="placeholder_count" t-value="'appointment_count'"/>
+            </t>
+        </xpath>
+    </template>
+
+    <template id="portal_my_appointments" name="My Appointments">
+        <t t-call="portal.portal_layout">
+            <t t-set="breadcrumbs">
+                <li>
+                    <a href="/my">My Account</a>
+                </li>
+                <li class="active">
+                    <span>My Appointments</span>
+                </li>
+            </t>
+
+            <div class="o_portal_wrap">
+                <div class="o_portal_heading d-flex justify-content-between align-items-center mb-3">
+                    <h2 class="mb-0">My Appointments</h2>
+                </div>
+
+                <ul class="nav nav-pills gap-2 mb-3">
+                    <li class="nav-item">
+                        <a t-attf-href="/my/appointments-booking?status=upcoming"
+                           t-att-class="'nav-link ' + ('active' if (status or 'upcoming') == 'upcoming' else '')">
+                            Upcoming
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a t-attf-href="/my/appointments-booking?status=all"
+                           t-att-class="'nav-link ' + ('active' if status == 'all' else '')">
+                            All
+                        </a>
+                    </li>
+                </ul>
+
+                <!-- Search + Sort -->
+                <form method="get" class="o_portal_searchbar mb-3">
+                    <!-- preserve status in search -->
+                    <input type="hidden" name="status" t-att-value="status or 'upcoming'"/>
+
+                    <div class="row g-2 align-items-center">
+
+                        <!-- Search input -->
+                        <div class="col-md-4">
+                            <div class="input-group">
+                                <input type="text" name="search" class="form-control"
+                                       t-att-value="search or ''"
+                                       placeholder="Search..."/>
+                                <button class="btn btn-primary" type="submit">
+                                    <i class="fa fa-search"/>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Search in -->
+                        <div class="col-md-3">
+                            <select name="search_in" class="form-select">
+                                <t t-foreach="searchbar_inputs.items()" t-as="input">
+                                    <option t-att-value="input[0]"
+                                            t-att-selected="search_in == input[0] and 'selected' or None">
+                                        <t t-esc="input[1]['label']"/>
+                                    </option>
+                                </t>
+                            </select>
+                        </div>
+
+                        <!-- Sort -->
+                        <div class="col-md-3">
+                            <select name="sortby" class="form-select">
+                                <t t-foreach="searchbar_sortings.items()" t-as="s">
+                                    <option t-att-value="s[0]"
+                                            t-att-selected="sortby == s[0] and 'selected' or None">
+                                        <t t-esc="s[1]['label']"/>
+                                    </option>
+                                </t>
+                            </select>
+                        </div>
+                    </div>
+                </form>
+
+                <!-- Table -->
+                <t t-if="appointments">
+                    <div class="table-responsive o_portal_table mb-3">
+                        <table class="table table-hover align-middle">
+                            <thead>
+                                <tr>
+                                    <th>Reference</th>
+                                    <th>Date</th>
+                                    <th>Time</th>
+                                    <th>Status</th>
+                                    <th>Amount</th>
+                                    <th class="text-end">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <t t-foreach="appointments" t-as="appt">
+                                    <tr>
+                                        <td>
+                                            <a t-att-href="'/my/appointments-booking/%s' % appt.id">
+                                                <t t-esc="appt.name"/>
+                                            </a>
+                                        </td>
+                                        <td>
+                                            <t t-if="appt.booking_date">
+                                                <t t-esc="appt.booking_date"/>
+                                            </t>
+                                        </td>
+                                        <td>
+                                            <t t-esc="time_display_map.get(appt.id) or ''"/>
+                                            <t t-if="duration_display_map.get(appt.id)">
+                                                <strong class="badge pill bg-warning text-dark">
+                                                    <t t-esc="duration_display_map.get(appt.id)"/>
+                                                </strong>
+                                            </t>
+                                        </td>
+                                        <td>
+                                            <span t-attf-class="badge rounded-pill
+                                                #{appt.state == 'sale' and 'bg-success' or ''}
+                                                #{appt.state in ['draft','sent'] and 'bg-warning text-dark' or ''}
+                                                #{appt.state == 'cancel' and 'bg-secondary' or ''}">
+                                                <t t-esc="appt.state"/>
+                                            </span>
+                                        </td>
+                                        <td>
+                                            <t t-esc="appt.currency_id and ('%s %.3f' % (appt.currency_id.symbol, appt.amount_total)) or appt.amount_total"/>
+                                        </td>
+                                        <td class="text-end">
+                                            <a class="btn btn-sm btn-outline-secondary"
+                                               t-att-href="'/my/appointments-booking/%s' % appt.id">
+                                                <i class="fa fa-eye me-1"/>
+                                                View
+                                            </a>
+                                        </td>
+                                    </tr>
+                                </t>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- Pager -->
+                    <t t-call="portal.pager">
+                        <t t-set="url">/my/appointments-booking</t>
+                        <t t-set="url_args"
+                           t-value="{
+                               'sortby': sortby,
+                               'filterby': filterby,
+                               'status': status or filterby or 'upcoming',
+                               'search_in': search_in,
+                               'search': search,
+                               'date_begin': date_begin,
+                               'date_end': date_end
+                           }"/>
+                        <t t-set="pager" t-value="pager"/>
+                    </t>
+
+                </t>
+                <t t-else="">
+                    <p class="alert alert-info">
+                        You have no appointments yet.
+                    </p>
+                </t>
+            </div>
+        </t>
+    </template>
+
+    <template id="portal_my_appointment_detail"
+              name="Appointment Detail">
+        <t t-call="portal.portal_layout">
+            <t t-set="breadcrumbs">
+                <li>
+                    <a href="/my">My Account</a>
+                </li>
+                <li>
+                    <a href="/my/appointments-booking">My Appointments</a>
+                </li>
+                <li class="active">
+                    <span t-esc="appointment.name"/>
+                </li>
+            </t>
+
+            <div class="o_portal_wrap">
+
+                <!-- Flash message if any (?message=...) -->
+                <t t-if="request.params.get('message')">
+                    <div class="alert alert-info">
+                        <t t-esc="request.params.get('message')"/>
+                    </div>
+                </t>
+
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h2 class="mb-0">
+                        <t t-esc="appointment.name"/>
+                        – Appointment
+                    </h2>
+                    <span t-attf-class="badge rounded-pill
+                        #{appointment.state == 'sale' and 'bg-success' or ''}
+                        #{appointment.state in ['draft','sent'] and 'bg-warning text-dark' or ''}
+                        #{appointment.state == 'cancel' and 'bg-secondary' or ''}">
+                        <t t-esc="appointment.state"/>
+                    </span>
+                </div>
+
+                <!-- Booking summary (similar to Review step) -->
+                <div class="card shadow-sm mb-4">
+                    <div class="card-body">
+                        <h4 class="mb-3">Booking summary</h4>
+
+                        <div class="row">
+                            <!-- Left side: visit info -->
+                            <div class="col-md-6">
+                                <p class="mb-1">
+                                    <strong>Visit type:</strong>
+                                    <t t-if="'repeat' in appointment._fields and appointment.repeat">
+                                        Recurring
+                                    </t>
+                                    <t t-else="">
+                                        One-time
+                                    </t>
+                                </p>
+                                <p class="mb-1">
+                                    <strong>Date:</strong>
+                                    <t t-if="appointment.booking_date">
+                                        <t t-esc="appointment.booking_date"/>
+                                    </t>
+                                </p>
+                                <p class="mb-1">
+                                    <strong>Time:</strong>
+                                    <!-- ✅ AM/PM + duration -->
+                                    <t t-esc="booking_time_display or ''"/>
+                                    <t t-if="duration_display">
+                                        <span class="text-muted">
+                                            (
+                                            <t t-esc="duration_display"/>
+                                            )
+                                        </span>
+                                    </t>
+                                </p>
+                                <p class="mb-0">
+                                    <strong>Notes:</strong>
+                                    <t t-esc="appointment.note or appointment.client_order_ref or ''"/>
+                                </p>
+                            </div>
+
+                            <!-- Right side: address + cleaners -->
+                            <div class="col-md-6">
+                                <t t-set="addr" t-value="appointment.partner_shipping_id or appointment.partner_id"/>
+
+                                <p class="mb-1">
+                                    <strong>Address:</strong>
+                                    <t t-esc="addr.street or ''"/>
+                                    <t t-if="addr.street2">
+                                        ,
+                                        <t t-esc="addr.street2"/>
+                                    </t>
+                                </p>
+                                <p class="mb-1">
+                                    <strong>Area:</strong>
+                                    <t t-esc="addr.city or ''"/>
+                                </p>
+                                <p class="mb-1">
+                                    <strong>Cleaner(s):</strong>
+                                </p>
+                                <ul class="mb-1">
+                                    <t t-set="cleaners"
+                                       t-value="appointment.order_line.mapped('product_id.product_tmpl_id.employee_id')"/>
+                                    <t t-if="cleaners">
+                                        <t t-foreach="cleaners" t-as="c">
+                                            <li>
+                                                <t t-esc="c.name"/>
+                                            </li>
+                                        </t>
+                                    </t>
+                                    <t t-else="">
+                                        <li class="text-muted">
+                                            Assigned team will be notified.
+                                        </li>
+                                    </t>
+                                </ul>
+                                <p class="mb-0">
+                                    <t t-if="'map_location' in addr._fields and addr.map_location">
+                                        <a t-att-href="addr.map_location" target="_blank">
+                                            <i class="fa fa-map me-1"/>
+                                            Open in Maps
+                                        </a>
+                                    </t>
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Price distribution (rich table like review) -->
+                <div class="card shadow-sm mb-4">
+                    <div class="card-header fw-bold">
+                        <i class="fa fa-money me-1"/>
+                        Price distribution
+                    </div>
+                    <div class="card-body p-0">
+                        <div class="table-responsive mb-0">
+                            <table class="table table-sm mb-0 align-middle">
+                                <thead>
+                                    <tr>
+                                        <th>Description</th>
+                                        <th class="text-end">Qty</th>
+                                        <th class="text-end">Unit</th>
+                                        <th class="text-end">Subtotal</th>
+                                        <th class="text-end">VAT</th>
+                                        <th class="text-end">Total</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <t t-foreach="appointment.order_line" t-as="line">
+                                        <t t-if="not line.display_type">
+                                            <tr>
+                                                <td>
+                                                    <t t-esc="line.name"/>
+                                                </td>
+                                                <td class="text-end">
+                                                    <t t-esc="line.product_uom_qty"/>
+                                                </td>
+                                                <td class="text-end">
+                                                    <t t-esc="line.currency_id and ('%s %.3f' % (line.currency_id.symbol, line.price_unit)) or line.price_unit"/>
+                                                </td>
+                                                <td class="text-end">
+                                                    <t t-esc="line.currency_id and ('%s %.3f' % (line.currency_id.symbol, line.price_subtotal)) or line.price_subtotal"/>
+                                                </td>
+                                                <td class="text-end">
+                                                    <t t-set="vat_line"
+                                                       t-value="(line.price_total or 0.0) - (line.price_subtotal or 0.0)"/>
+                                                    <t t-esc="line.currency_id and ('%s %.3f' % (line.currency_id.symbol, vat_line)) or vat_line"/>
+                                                </td>
+                                                <td class="text-end">
+                                                    <t t-esc="line.currency_id and ('%s %.3f' % (line.currency_id.symbol, line.price_total)) or line.price_total"/>
+                                                </td>
+                                            </tr>
+                                        </t>
+                                    </t>
+
+                                    <!-- Summary row -->
+                                    <tr class="fw-semibold border-top">
+                                        <td colspan="3" class="text-end">
+                                            <strong>Subtotal</strong>
+                                        </td>
+                                        <td class="text-end">
+                                            <strong t-esc="appointment.currency_id and ('%s %.3f' % (appointment.currency_id.symbol, appointment.amount_untaxed)) or appointment.amount_untaxed"/>
+                                        </td>
+                                        <td class="text-end">
+                                            <strong t-esc="appointment.currency_id and ('%s %.3f' % (appointment.currency_id.symbol, appointment.amount_tax)) or appointment.amount_tax"/>
+                                        </td>
+                                        <td class="text-end">
+                                            <strong t-esc="appointment.currency_id and ('%s %.3f' % (appointment.currency_id.symbol, appointment.amount_total)) or appointment.amount_total"/>
+                                        </td>
+                                    </tr>
+
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Actions -->
+                <div class="d-flex flex-column flex-md-row justify-content-between align-items-start align-items-md-center gap-2 mb-4">
+                    <div/>
+
+                    <div class="text-md-end">
+                        <!-- ✅ Back URL -->
+                        <a href="/my/appointments-booking" class="btn btn-outline-secondary me-2">
+                            <i class="fa fa-arrow-left me-1"/>
+                            Back to list
+                        </a>
+
+                        <!-- ✅ Reschedule button -->
+                        <t t-if="appointment._online_appointment_can_reschedule()">
+                            <a t-att-href="'/my/appointments-booking/%s/reschedule' % appointment.id"
+                               class="btn btn-outline-primary me-2">
+                                <i class="fa fa-calendar me-1"/>
+                                Reschedule
+                            </a>
+                        </t>
+
+                        <!-- ✅ Change cleaner button -->
+                        <t t-if="appointment._online_appointment_can_change_cleaner()">
+                            <a t-att-href="'/my/appointments-booking/%s/change-cleaner' % appointment.id"
+                               class="btn btn-outline-info me-2">
+                                <i class="fa fa-users me-1"/>
+                                Change cleaner
+                            </a>
+                        </t>
+
+                        <!-- ✅ Cancel button (with confirm, **NO** _() call) -->
+                        <t t-if="appointment._online_appointment_can_cancel()">
+                            <a t-att-href="'/my/appointments-booking/%s/cancel' % appointment.id"
+                               class="btn btn-outline-danger"
+                               onclick="return confirm('Are you sure you want to cancel this booking?');">
+                                <i class="fa fa-times"/>
+                                Cancel
+                            </a>
+                        </t>
+
+                    </div>
+                </div>
+
+            </div>
+        </t>
+    </template>
+
+    <template id="portal_my_appointment_reschedule"
+              name="Appointment Reschedule">
+        <t t-call="portal.portal_layout">
+            <t t-set="breadcrumbs">
+                <li>
+                    <a href="/my">My Account</a>
+                </li>
+                <li>
+                    <a href="/my/appointments-booking">My Appointments</a>
+                </li>
+                <li class="active">
+                    <span>Reschedule</span>
+                </li>
+            </t>
+
+            <div class="o_portal_wrap portal-reschedule-page">
+                <section class="swar-appt-section py-4">
+                    <div class="container">
+
+                        <t t-if="request.params.get('message')">
+                            <div class="alert alert-info mb-3">
+                                <t t-esc="request.params.get('message')"/>
+                            </div>
+                        </t>
+
+                        <div class="row justify-content-center">
+                            <div class="col-lg-8 col-md-10">
+                                <div class="card swar-appt-card border-0">
+                                    <div class="card-body p-4 p-md-5">
+
+                                        <h2 class="h4 mb-3 text-center swar-appt-title">
+                                            Reschedule Appointment
+                                        </h2>
+
+                                        <!-- Current slot -->
+                                        <div class="mb-3">
+                                            <p class="mb-1">
+                                                <strong>Current:</strong>
+                                                <t t-esc="appointment.booking_date or ''"/>
+                                                –
+                                                <t t-esc="booking_time_display or ''"/>
+                                            </p>
+                                        </div>
+
+                                        <!-- ✅ Cleaners card (improved) -->
+                                        <t t-if="current_cleaners">
+                                            <div class="swar-appt-card bg-light border-0 rounded-3 mb-3 p-3">
+                                                <h3 class="h6 fw-semibold mb-2">
+                                                    Cleaner(s) for this booking
+                                                </h3>
+                                                <div class="row g-2">
+                                                    <t t-foreach="current_cleaners" t-as="emp" t-key="emp.id">
+                                                        <div class="col-12 col-sm-6">
+                                                            <div class="d-flex align-items-center swar-cleaner-mini-card p-2 border rounded-3 h-100">
+<!--                                                                <img t-att-src="'/web/image/hr.employee/%s/image_1920' % emp.id"-->
+<!--                                                                     alt="Cleaner photo"-->
+<!--                                                                     class="rounded-circle me-2"-->
+<!--                                                                     style="width:48px;height:48px;object-fit:cover;"/>-->
+
+                                                                <div class="flex-grow-1">
+                                                                    <div class="fw-semibold small mb-1">
+                                                                        <t t-esc="emp.name"/>
+                                                                    </div>
+                                                                    <div class="small text-muted">
+                                                                        <t t-if="emp.country_id">
+                                                                            <t t-set="flag"
+                                                                               t-value="country_flags.get(emp.country_id.id)"/>
+                                                                            <t t-if="flag">
+                                                                                <span class="me-1" t-esc="flag"/>
+                                                                            </t>
+                                                                            <t t-esc="emp.country_id.name"/>
+                                                                        </t>
+                                                                        <t t-if="emp.schedule">
+                                                                            <span class="mx-1">·</span>
+                                                                            <span>
+                                                                                <t t-esc="emp.schedule"/>
+                                                                            </span>
+                                                                        </t>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </t>
+                                                </div>
+                                            </div>
+                                        </t>
+                                        <t t-else="">
+                                            <p class="text-muted small mb-3">
+                                                No cleaner is assigned yet to this booking.
+                                            </p>
+                                        </t>
+
+                                        <p class="text-muted small mb-3">
+                                            Duration will remain
+                                            <t t-esc="duration_display or ''"/>.
+                                            Cleaner(s) will not change.
+                                        </p>
+
+                                        <!-- 1) DATE SELECTION (GET form) -->
+                                        <div class="mt-3 mb-3">
+                                            <form t-att-action="'/my/appointments-booking/%s/reschedule' % appointment.id"
+                                                  method="get">
+                                                <div class="row g-3 align-items-end">
+                                                    <div class="col-12 col-md-6">
+                                                        <label class="form-label swar-appt-label">
+                                                            New date
+                                                        </label>
+                                                        <input type="date"
+                                                               name="new_date"
+                                                               class="form-control"
+                                                               t-att-value="selected_date"
+                                                               t-att-min="today"
+                                                               onchange="this.form.submit()"/>
+                                                    </div>
+                                                </div>
+                                            </form>
+                                        </div>
+
+                                        <!-- 2) SLOTS + CONFIRM (POST form) -->
+                                        <form t-att-action="'/my/appointments-booking/%s/reschedule' % appointment.id"
+                                              method="post" class="mt-2">
+                                            <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                                            <!-- keep selected date for POST -->
+                                            <input type="hidden" name="new_date" t-att-value="selected_date"/>
+                                            <!-- value will be set by JS when slot clicked -->
+                                            <input type="hidden" name="new_from_hour" t-att-value="''"/>
+
+                                            <div class="mt-3">
+                                                <h3 class="h6 fw-semibold mb-2">
+                                                    Available start times on
+                                                    <t t-esc="selected_date"/>
+                                                </h3>
+
+                                                <div id="swar-reschedule-slots-wrap">
+                                                    <t t-if="slots">
+                                                        <div class="d-flex flex-wrap gap-2">
+                                                            <t t-foreach="slots" t-as="slot" t-key="slot['value']">
+                                                                <button type="button"
+                                                                        t-attf-class="swar-slot-chip sw-reschedule-slot #{'active' if slot.get('is_current') else ''}"
+                                                                        t-att-data-value="slot['value']">
+                                                                    <t t-esc="slot['label']"/>
+                                                                </button>
+                                                            </t>
+                                                        </div>
+                                                    </t>
+                                                    <t t-else="">
+                                                        <div class="alert alert-warning mb-0 mt-2 py-2 small">
+                                                            No valid slots for this date.
+                                                            Please choose another date.
+                                                        </div>
+                                                    </t>
+                                                </div>
+
+                                                <div class="mt-4 d-flex justify-content-between step-actions">
+                                                    <a href="/my/appointments-booking"
+                                                       class="btn btn-outline-secondary">
+                                                        <i class="fa fa-arrow-left me-1"/>
+                                                        Back to list
+                                                    </a>
+                                                    <button type="submit"
+                                                            class="btn btn-swar-primary px-4"
+                                                            t-att-disabled="'disabled' if not slots else None">
+                                                        <i class="fa fa-calendar me-1"/>
+                                                        Confirm reschedule
+                                                    </button>
+                                                </div>
+                                            </div>
+
+                                        </form>
+
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </section>
+            </div>
+        </t>
+    </template>
+
+    <template id="portal_my_appointment_cleaner_change"
+              name="Appointment Cleaner Change">
+        <t t-call="portal.portal_layout">
+            <t t-set="breadcrumbs">
+                <li>
+                    <a href="/my">My Account</a>
+                </li>
+                <li>
+                    <a href="/my/appointments-booking">My Appointments</a>
+                </li>
+                <li class="active">
+                    <span>Change cleaner</span>
+                </li>
+            </t>
+
+            <div class="o_portal_wrap portal-change-cleaner-page">
+
+                <t t-if="request.params.get('message')">
+                    <div class="alert alert-info">
+                        <t t-esc="request.params.get('message')"/>
+                    </div>
+                </t>
+
+                <div class="card shadow-sm mb-4">
+                    <div class="card-body">
+                        <h3 class="mb-3">Change cleaner</h3>
+
+                        <p class="mb-2">
+                            <strong>Appointment:</strong>
+                            <t t-esc="appointment.name"/>
+                            –
+                            <t t-esc="appointment.booking_date or ''"/>
+                            –
+                            <t t-esc="booking_time_display or ''"/>
+                        </p>
+
+                        <!-- STEP 1: select which cleaner to change -->
+                        <t t-if="step == 'select_current'">
+                            <p class="mb-3">
+                                <strong>Current cleaner(s):</strong>
+                            </p>
+                            <p class="mb-3">
+                                <span>Select a cleaner to change:</span>
+                            </p>
+
+                            <form t-att-action="'/my/appointments-booking/%s/change-cleaner' % appointment.id"
+                                  method="get" class="mt-3">
+                                <div class="row g-3">
+                                    <t t-foreach="current_cleaners" t-as="emp" t-key="emp.id">
+                                        <div class="col-12 col-sm-6 col-md-4">
+                                            <label class="portal-change-cleaner-card swar-cleaner-card h-100 p-0 border rounded-3 w-100">
+                                                <!-- INPUT FIRST so :checked CSS works -->
+                                                <input type="radio"
+                                                       name="current_cleaner_id"
+                                                       t-att-value="emp.id"
+                                                       class="portal-current-cleaner-radio d-none"/>
+                                                <div class="portal-cleaner-card-inner p-3">
+                                                    <div class="d-flex align-items-center mb-2">
+<!--                                                        <img t-att-src="'/web/image/hr.employee/%s/image_1920' % emp.id"-->
+<!--                                                             alt="Cleaner photo"-->
+<!--                                                             class="me-2 rounded-circle swar-cleaner-avatar"-->
+<!--                                                             style="width:56px;height:56px;object-fit:cover;"/>-->
+                                                        <div>
+                                                            <div class="fw-semibold">
+                                                                <t t-esc="emp.name"/>
+                                                            </div>
+                                                            <div class="small text-muted">
+                                                                <t t-if="emp.country_id">
+                                                                    <t t-set="flag"
+                                                                       t-value="country_flags.get(emp.country_id.id)"/>
+                                                                    <t t-if="flag">
+                                                                        <span class="me-1" t-esc="flag"/>
+                                                                    </t>
+                                                                    <t t-esc="emp.country_id.name"/>
+                                                                </t>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </label>
+                                        </div>
+                                    </t>
+                                </div>
+
+                                <div class="mt-4 d-flex justify-content-between">
+                                    <a href="/my/appointments-booking"
+                                       class="btn btn-outline-secondary">
+                                        <i class="fa fa-arrow-left me-1"/>
+                                        Back to list
+                                    </a>
+                                    <button type="submit" class="btn btn-info">
+                                        <i class="fa fa-arrow-right me-1"/>
+                                        Continue
+                                    </button>
+                                </div>
+                            </form>
+                        </t>
+
+                        <!-- STEP 2: select new cleaner -->
+                        <t t-if="step == 'select_new'">
+                            <p class="mb-2">
+                                <strong>Current cleaner(s):</strong>
+                                <t t-if="current_cleaners">
+                                    <t t-foreach="current_cleaners" t-as="emp" t-key="emp.id">
+                                        <span class="badge bg-light text-dark me-1 d-inline-flex align-items-center">
+<!--                                            <img t-att-src="'/web/image/hr.employee/%s/image_1920' % emp.id"-->
+<!--                                                 class="rounded-circle me-1"-->
+<!--                                                 style="width:24px;height:24px;object-fit:cover;"/>-->
+                                            <t t-if="emp.country_id">
+                                                <t t-set="flag"
+                                                   t-value="country_flags.get(emp.country_id.id)"/>
+                                                <t t-if="flag">
+                                                    <span class="me-1" t-esc="flag"/>
+                                                </t>
+                                            </t>
+                                            <t t-esc="emp.name"/>
+                                        </span>
+                                    </t>
+                                </t>
+                                <!-- NO 'Not yet assigned' text anymore -->
+                            </p>
+
+                            <t t-if="selected_current_cleaner">
+                                <p class="mb-3">
+                                    <strong>Cleaner to change:</strong>
+                                    <span class="badge bg-primary d-inline-flex align-items-center">
+<!--                                        <img t-att-src="'/web/image/hr.employee/%s/image_1920' % selected_current_cleaner.id"-->
+<!--                                             class="rounded-circle me-1"-->
+<!--                                             style="width:24px;height:24px;object-fit:cover;"/>-->
+                                        <t t-if="selected_current_cleaner.country_id">
+                                            <t t-set="flag"
+                                               t-value="country_flags.get(selected_current_cleaner.country_id.id)"/>
+                                            <t t-if="flag">
+                                                <span class="me-1" t-esc="flag"/>
+                                            </t>
+                                        </t>
+                                        <t t-esc="selected_current_cleaner.name"/>
+                                    </span>
+                                </p>
+                            </t>
+
+                            <t t-if="not cleaners">
+                                <div class="alert alert-warning mt-3">
+                                    No available cleaners for the selected date and time.
+                                </div>
+                            </t>
+                            <t t-else="">
+                                <form t-att-action="'/my/appointments-booking/%s/change-cleaner' % appointment.id"
+                                      method="post" class="mt-3">
+                                    <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                                    <input t-if="selected_current_cleaner"
+                                           type="hidden"
+                                           name="current_cleaner_id"
+                                           t-att-value="selected_current_cleaner.id"/>
+
+                                    <div class="swar-appt-card p-3 p-md-4">
+                                        <t t-if="cleaners">
+                                            <div class="row g-3">
+                                                <t t-foreach="cleaners" t-as="emp" t-key="emp.id">
+                                                    <div class="col-12 col-sm-6 col-md-4 col-lg-3">
+                                                        <label class="portal-change-cleaner-card swar-cleaner-card h-100 p-0 border rounded-3 w-100"
+                                                               t-att-data-cleaner-id="emp.id"
+                                                               t-att-data-cleaner-name="emp.name"
+                                                               t-att-data-cleaner-country="emp.country_id and emp.country_id.name or ''"
+                                                                        t-att-data-cleaner-schedule="''">
+
+                                                            <!-- INPUT FIRST -->
+                                                            <input type="radio"
+                                                                   class="portal-new-cleaner-radio d-none"
+                                                                   name="new_cleaner_id"
+                                                                   t-att-value="emp.id"/>
+
+                                                            <div class="portal-cleaner-card-inner p-3">
+                                                                <div class="d-flex align-items-center mb-2">
+<!--                                                                    <img t-att-src="'/web/image/hr.employee/%s/image_1920' % emp.id"-->
+<!--                                                                         alt="Cleaner photo"-->
+<!--                                                                         class="me-2 rounded-circle swar-cleaner-avatar"-->
+<!--                                                                         style="width:56px;height:56px;object-fit:cover;"/>-->
+
+                                                                    <div>
+                                                                        <div class="fw-semibold">
+                                                                            <t t-esc="emp.name"/>
+                                                                        </div>
+                                                                        <div class="small text-muted">
+                                                                            <t t-if="emp.country_id">
+                                                                                <t t-set="flag"
+                                                                                   t-value="country_flags.get(emp.country_id.id)"/>
+                                                                                <t t-if="flag">
+                                                                                    <span class="me-1" t-esc="flag"/>
+                                                                                </t>
+                                                                                <t t-esc="emp.country_id.name"/>
+                                                                            </t>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                                <div class="small">
+                                                                        <!--
+                                                                        <t t-if="emp.schedule">
+                                                                            <strong>Schedule:</strong>
+                                                                            <t t-esc="schedule_labels.get(emp.schedule) or emp.schedule"/>
+                                                                        </t>
+                                                                        -->
+                                                                </div>
+                                                            </div>
+                                                        </label>
+                                                    </div>
+                                                </t>
+                                            </div>
+                                        </t>
+                                        <t t-if="not cleaners">
+                                            <p class="text-muted mb-0">
+                                                No cleaners available for the selected date/time and filters.
+                                            </p>
+                                            <div class="alert alert-success d-flex flex-column flex-md-row align-items-md-center justify-content-between"
+                                                 style="background:linear-gradient(135deg,#25D366,#128C7E);color:#fff;border:none;border-radius:0.75rem;">
+                                                <div class="mb-2 mb-md-0">
+                                                    <h5 class="mb-1">
+                                                        <i class="fa fa-whatsapp me-2"/>
+                                                        Need help with your booking?
+                                                    </h5>
+                                                    <p class="mb-0">Chat with our team directly on WhatsApp.</p>
+                                                </div>
+                                                <a t-att-href="'https://wa.me/message/XA5CCSPT5BIRN1'"
+                                                   target="_blank"
+                                                   class="btn btn-light fw-bold d-inline-flex align-items-center gap-2"
+                                                   style="border-radius:999px;">
+                                                    <i class="fa fa-whatsapp"/>
+                                                    <span>Chat on WhatsApp</span>
+                                                </a>
+                                            </div>
+
+                                        </t>
+
+                                        <div class="d-flex justify-content-between mt-4">
+                                            <a href="/my/appointments-booking"
+                                               class="btn btn-outline-secondary">
+                                                Back
+                                            </a>
+                                            <button type="submit"
+                                                    class="btn btn-primary">
+                                                Confirm change
+                                            </button>
+                                        </div>
+                                    </div>
+                                </form>
+                            </t>
+                        </t>
+
+                    </div>
+                </div>
+
+            </div>
+        </t>
+    </template>
+
+</odoo>

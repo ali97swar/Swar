@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+
+    <record id="payment_provider_cod" model="payment.provider">
+        <field name="name">Cash on Delivery (cod)</field>
+        <field name="code">cod</field>
+        <field name="state">test</field>
+        <field name="image_128" type="base64" file="az_cod_payment17/static/description/icon.png"/>
+        <field name="is_published">True</field>
+        <field name="inline_form_view_id" ref="inline_form"/>
+        <field name="token_inline_form_view_id" ref="cod_token_inline_form"/>
+        <field name="express_checkout_form_view_id" ref="cod_express_checkout_form"/>
+        <field name="allow_tokenization">False</field>
+        <field name="allow_express_checkout">False</field>
+        <field name="payment_method_ids"
+               eval="[Command.set([
+                         ref('az_cod_payment17.payment_method_cod'),
+                     ])]"
+        />
+    </record>
+
+</odoo>

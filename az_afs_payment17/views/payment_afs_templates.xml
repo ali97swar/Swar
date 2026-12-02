@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="afs_redirect_form">
+        <form t-att-action="api_url" method="post">
+            <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+            <input type="hidden" name="afs_data" t-att-value="afs_data"/>
+        </form>
+    </template>
+</odoo>

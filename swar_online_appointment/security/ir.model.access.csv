@@ -1,0 +1,6 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_rental_online_appointment_config,rental.online.appointment.config,model_rental_online_appointment_config,group_online_appointment_configuration,1,1,1,1
+access_rental_schedule_city_map,rental.schedule.city.map,model_rental_schedule_city_map,group_online_appointment_configuration,1,1,1,1
+access_rental_city_area,rental.city.area,model_rental_city_area,group_online_appointment_configuration,1,1,1,1
+access_online_appointment_slot_hold,online.appointment.slot.hold,model_online_appointment_slot_hold,group_online_appointment_configuration,1,1,1,1
+access_rental_online_appointment_period,rental.online.appointment.period,model_rental_online_appointment_period,group_online_appointment_configuration,1,1,1,1

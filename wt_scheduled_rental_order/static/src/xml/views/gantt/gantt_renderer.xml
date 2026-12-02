@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+	<t t-inherit="web_gantt.GanttRenderer" t-inherit-mode="extension">
+		<xpath expr="//div[@t-ref='root']" position="attributes">
+			<attribute name="t-att-class">{ o_no_groups: !model.metaData.groupedBy.length, wt_gant_main_renderer: model.metaData.resModel == 'sale.rental.schedule' and model.metaData.scale.id == 'month' and model.metaData.groupedBy.length }</attribute>
+		</xpath>
+	</t>
+
+	<t t-inherit="web_gantt.GanttRenderer.Header" t-inherit-mode="extension">
+		<xpath expr="//div[hasclass('o_gantt_header_slots')]/t[@t-foreach='columns']//t[@t-esc='column.start.toFormat(formats[model.metaData.scale.id])']" position="replace">
+			<t t-if="model.metaData.scale.id in formats">
+				<t t-if="model.metaData.scale.id == 'month' and model.metaData.resModel == 'sale.rental.schedule'">
+	                <small>
+		                <t t-esc="column.start.toFormat(formats[model.metaData.scale.id])"/><br/>
+		                <t t-esc="column.start.toFormat(getFormatDayName())"/>
+	            	</small>
+	            </t>
+	            <t t-else="">
+	            	<t t-esc="column.start.toFormat(formats[model.metaData.scale.id])"/>
+	            </t>
+            </t>
+		</xpath>
+
+		<xpath expr="//b[@t-esc='getFormattedFocusDate()']" position="after">
+			<div t-if="model.metaData.resModel == 'sale.rental.schedule' and model.metaData.scale.id == 'month'" class="gap-2 wt_gantt_view_size">
+				<span class="py-2">View Size:</span>
+				<input type="number" id="gant_view_size" name="gant_view_size" min="100" value="100" t-on-change="onViewSizeChange"/>
+				<span class="py-2">%</span>
+			</div>
+		</xpath>
+	</t>
+
+	<t t-inherit="web_gantt.GanttRenderer.Pill" t-inherit-mode="extension">
+		<xpath expr="//div[@t-att-class='pill.className']" position="attributes">
+			<attribute name="class" add="" remove="align-items-center" separator=" "/>
+		</xpath>
+		<xpath expr="//span[@t-esc='pill.displayName']" position="replace">
+			<t t-if="pill.record">
+				<span class="mx-1" style="font-size: 11px;">
+					<t t-esc="pill.record.cutomer_name"/>,
+					<t t-esc="pill.record.cutomer_zip"/>,
+					<t t-esc="pill.record.rental_start_time"/>,
+					<t t-esc="pill.record.cutomer_city"/>,
+					<t t-esc="pill.record.cutomer_phone"/>,
+					<t t-esc="pill.record.cutomer_mobile"/>,
+					<t t-esc="pill.record.rental_payment_state"/>
+					<t t-esc="pill.record.rental_hours"/>
+				</span>
+			</t>
+			<t t-else="">
+				<span class="o_gantt_pill_title text-truncate mx-1" t-esc="pill.displayName" />
+			</t>
+		</xpath>
+	</t>
+
+
+
+</templates>

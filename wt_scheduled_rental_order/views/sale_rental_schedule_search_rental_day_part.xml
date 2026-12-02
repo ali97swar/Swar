@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+    <record id="view_sale_rental_schedule_search_rental_day_part" model="ir.ui.view">
+        <field name="name">sale.rental.schedule.search.rental_day_part</field>
+        <field name="model">sale.rental.schedule</field>
+        <field name="inherit_id" ref="sale_renting.rental_schedule_view_search"/>
+        <field name="arch" type="xml">
+
+            <xpath expr="//filter[@name='filter_today']" position="before">
+                <separator/>
+                <filter string="AM Schedules"
+                        name="am_rental_schedules"
+                        domain="[('rental_day_part', '=', 'am')]"/>
+                <filter string="PM Schedules"
+                        name="pm_rental_schedules"
+                        domain="[('rental_day_part', '=', 'pm')]"/>
+            </xpath>
+
+            <xpath expr="//group" position="inside">
+                <filter string="AM / PM"
+                        name="group_by_rental_day_part"
+                        context="{'group_by': 'rental_day_part'}"/>
+
+                <filter string="Hide empty cleaners"
+                        name="hide_empty_cleaners"
+                        context="{'hide_empty_cleaners': True}"/>
+            </xpath>
+            <xpath expr="//search" position="inside">
+                <field name="partner_name_nospace"/>
+                <field name="partner_id" string="Phone/Mobile (No Spaces)"
+                       filter_domain="['|', ('partner_id.phone', 'ilike', self), ('partner_id.mobile', 'ilike', self)]"/>
+            </xpath>
+
+        </field>
+    </record>
+
+</odoo>

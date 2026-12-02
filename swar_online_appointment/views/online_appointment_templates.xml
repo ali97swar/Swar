@@ -1,0 +1,1029 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Stepper -->
+    <template id="appointment_stepper" name="Online Appointment Stepper">
+        <t t-set="config" t-value="request.env['rental.online.appointment.config'].sudo().get_config()"/>
+        <div class="appt-stepper my-4">
+            <div class="container">
+                <ul class="appt-steps">
+                    <t t-set="steps"
+                       t-value="[
+                        (1, 'Date &amp; Time', '/online-appointment'),
+                        (2, 'Details &amp; Address', '/online-appointment/details'),
+                        (3, 'Cleaners', '/online-appointment/cleaners'),
+                        (4, 'Review &amp; Payment', '/online-appointment/review'),
+                    ] if (config and config.use_location_based_schedule) else [
+                        (1, 'Date &amp; Time', '/online-appointment'),
+                        (2, 'Cleaners', '/online-appointment/cleaners'),
+                        (3, 'Details &amp; Address', '/online-appointment/details'),
+                        (4, 'Review &amp; Payment', '/online-appointment/review'),
+                    ]"/>
+
+                    <t t-foreach="steps" t-as="s">
+                        <t t-set="num" t-value="s[0]"/>
+                        <t t-set="label" t-value="s[1]"/>
+                        <t t-set="href" t-value="s[2]"/>
+                        <li t-attf-class="appt-step #{'active' if num == current_step else ''} #{'done' if num &lt; current_step else ''}">
+                            <t t-if="num &lt;= current_step">
+                                <a t-att-href="href" class="appt-step__link">
+                                    <span class="appt-step__bullet">
+                                        <t t-esc="num"/>
+                                    </span>
+                                    <span class="appt-step__label">
+                                        <t t-esc="label"/>
+                                    </span>
+                                </a>
+                            </t>
+                            <t t-else="">
+                                <span class="appt-step__bullet">
+                                    <t t-esc="num"/>
+                                </span>
+                                <span class="appt-step__label">
+                                    <t t-esc="label"/>
+                                </span>
+                            </t>
+                        </li>
+                    </t>
+                </ul>
+            </div>
+        </div>
+    </template>
+
+    <!-- =========================================================
+         STEP 1: Date & Time + Recurrence
+         URL: /online-appointment
+         ========================================================= -->
+    <template id="online_appointment_page"
+              name="Online Appointment Page"
+              inherit_id="website.layout">
+        <xpath expr="//main" position="inside">
+            <!-- Render only on /online-appointment -->
+            <t t-if="request.httprequest.path == '/online-appointment'">
+                <section id="swar-online-appointment"
+                         class="o_online_appointment py-5 swar-appt-shell"
+                         data-debug="0">
+                    <div class="container">
+
+                        <!-- Stepper -->
+                        <t t-call="swar_online_appointment.appointment_stepper">
+                            <t t-set="current_step" t-value="1"/>
+                        </t>
+
+                        <div class="row justify-content-center">
+                            <div class="col-lg-8 col-md-10">
+                                <div class="card swar-appt-card border-0">
+                                    <div class="card-body p-4 p-md-5">
+
+                                        <h2 class="h4 mb-3 text-center swar-appt-title">
+                                            Online Cleaning Appointment
+                                        </h2>
+
+                                        <form onsubmit="return false;">
+                                            <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+
+                                            <!-- Recurring visits message -->
+                                            <div class="mb-4">
+                                                <div class="border rounded-3 p-3 bg-light">
+                                                    <div class="d-flex align-items-center gap-2 mb-2">
+                                                        <i class="fa fa-whatsapp text-success"/>
+                                                        <strong>Recurring visits</strong>
+                                                    </div>
+                                                    <p class="mb-2">For recurring visits, please contact us on WhatsApp.</p>
+                                                    <a t-att-href="'https://wa.me/message/XA5CCSPT5BIRN1'"
+                                                       target="_blank"
+                                                       class="btn btn-sm btn-success">
+                                                        <i class="fa fa-whatsapp me-1"/>
+                                                        Chat on WhatsApp
+                                                    </a>
+                                                </div>
+                                            </div>
+
+                                            <!-- Date / duration / shift -->
+                                            <div class="row g-3">
+                                                <div class="col-md-4">
+                                                    <label class="form-label swar-appt-label">
+                                                        Date
+                                                    </label>
+                                                    <input type="date"
+                                                           name="date"
+                                                           class="form-control"
+                                                           t-att-value="date_str"
+                                                           t-att-min="today_str"/>
+                                                </div>
+                                                <div class="col-md-4">
+                                                    <label class="form-label swar-appt-label">
+                                                        Duration
+                                                    </label>
+                                                    <select name="duration_hours" class="form-select">
+                                                        <t t-foreach="duration_options" t-as="dur">
+                                                            <option t-att-value="dur"
+                                                                    t-att-selected="'selected' if dur == duration_str else None">
+                                                                <t t-esc="'%s hour%s' % (dur, 's' if dur != '4' else '')"/>
+                                                            </option>
+                                                        </t>
+                                                    </select>
+                                                </div>
+                                                <div class="col-md-4">
+                                                    <label class="form-label swar-appt-label">
+                                                        Shift
+                                                    </label>
+                                                    <div class="d-flex flex-column mt-1">
+                                                        <div class="form-check">
+                                                            <input class="form-check-input"
+                                                                   type="radio"
+                                                                   name="day_part"
+                                                                   id="day_part_am"
+                                                                   value="am"
+                                                                   t-att-checked="'checked' if day_part == 'am' else None"/>
+                                                            <label class="form-check-label" for="day_part_am">
+                                                                Morning (AM)
+                                                            </label>
+                                                        </div>
+                                                        <div class="form-check">
+                                                            <input class="form-check-input"
+                                                                   type="radio"
+                                                                   name="day_part"
+                                                                   id="day_part_pm"
+                                                                   value="pm"
+                                                                   t-att-checked="'checked' if day_part == 'pm' else None"/>
+                                                            <label class="form-check-label" for="day_part_pm">
+                                                                Evening (PM)
+                                                            </label>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+
+                                            <input type="hidden" name="selected_time" value=""/>
+                                        </form>
+
+                                        <!-- Slots -->
+                                        <div class="mt-4">
+                                            <h3 class="h6 fw-semibold mb-2">
+                                                Available start times
+                                            </h3>
+
+                                            <div id="swar-slots-wrap">
+                                                <t t-if="slots">
+                                                    <div class="d-flex flex-wrap gap-2">
+                                                        <t t-foreach="slots" t-as="slot" t-key="slot['value']">
+                                                            <button type="button"
+                                                                    class="swar-slot-chip"
+                                                                    t-att-data-time="slot['value']">
+                                                                <t t-esc="slot['label']"/>
+                                                            </button>
+                                                        </t>
+                                                    </div>
+                                                </t>
+                                                <t t-else="">
+                                                    <div class="alert alert-warning mb-0 mt-2 py-2">
+                                                        No valid slots for this date, duration and shift.
+                                                        Please adjust your selection or check configuration.
+                                                    </div>
+                                                </t>
+                                            </div>
+
+                                            <div class="mt-4 d-flex justify-content-end step-actions">
+                                                <button type="button"
+                                                        id="swar-next-step"
+                                                        class="btn btn-swar-primary px-4"
+                                                        disabled="disabled">
+                                                    Next
+                                                </button>
+                                            </div>
+                                        </div>
+
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </t>
+        </xpath>
+    </template>
+
+    <!-- =========================================================
+         STEP 2: Cleaners
+         URL: /online-appointment/cleaners
+         ========================================================= -->
+    <template id="online_appointment_cleaners"
+              name="Online Cleaning Appointment - Cleaners"
+              inherit_id="website.layout">
+        <xpath expr="//main" position="inside">
+            <t t-if="request.httprequest.path == '/online-appointment/cleaners'">
+                <section id="swar-online-appointment-cleaners" class="swar-appt-section py-5">
+                    <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                    <div class="container">
+
+                        <!-- Stepper -->
+                        <t t-call="swar_online_appointment.appointment_stepper">
+                            <t t-set="current_step"
+                               t-value="3 if config and config.use_location_based_schedule else 2"/>
+                        </t>
+
+                        <!-- Summary -->
+                        <div class="swar-appt-card mb-4 p-3 p-md-4">
+                            <h2 class="h4 mb-3">Choose your cleaner(s)</h2>
+                            <p class="mb-2 small text-muted">
+                                <t t-if="date_str">
+                                    <strong>Date:</strong>
+                                    <t t-esc="date_str"/>
+                                </t>
+                                <t t-if="time_str">
+                                    <span class="mx-2">|</span>
+                                    <strong>Time:</strong>
+                                    <t t-esc="time_str"/>
+                                    (for
+                                    <t t-esc="duration_hours"/>
+                                    hour<t t-if="duration_hours != 1">s</t>)
+                                </t>
+                                <!--
+                                <t t-if="preferred_schedule_label">
+                                    <span class="mx-2">|</span>
+                                    <strong>Schedule:</strong>
+                                    <t t-esc="preferred_schedule_label"/>
+                                </t>
+                                -->
+                            </p>
+
+                            <div id="swar-selected-cleaners-summary" class="mt-1 small"></div>
+                        </div>
+
+                        <!-- Nationality filter -->
+                        <form method="get"
+                              t-att-action="request.httprequest.path"
+                              class="row g-2 align-items-end mb-3">
+                            <div class="col-12 col-md-4">
+                                <label class="form-label">Filter by nationality</label>
+                                <select name="country_id"
+                                        class="form-select"
+                                        onchange="this.form.submit()">
+                                    <option value="">All nationalities</option>
+                                    <t t-foreach="nationality_options" t-as="c">
+                                        <option t-att-value="c.id"
+                                                t-att-selected="'selected' if c.id == selected_country_id else None">
+                                            <t t-esc="c.name"/>
+                                        </option>
+                                    </t>
+                                </select>
+                            </div>
+                        </form>
+
+                        <!-- Cleaners grid -->
+                        <div class="swar-appt-card p-3 p-md-4">
+                            <t t-if="cleaners">
+                                <div class="row g-3">
+                                    <t t-foreach="cleaners" t-as="emp">
+                                        <div class="col-12 col-sm-6 col-md-4 col-lg-3">
+                                            <div class="swar-cleaner-card h-100 p-3 border rounded-3"
+                                                 t-att-data-cleaner-id="emp.id"
+                                                 t-att-data-cleaner-name="emp.name"
+                                                 t-att-data-cleaner-country="emp.country_id and emp.country_id.name or ''"
+                                                 t-att-data-cleaner-schedule="''">
+
+                                                <input type="checkbox"
+                                                       class="d-none"
+                                                       name="cleaner_ids"
+                                                       t-att-value="emp.id"/>
+
+                                                <div class="d-flex align-items-center mb-2">
+<!--                                                    <img t-att-src="'/web/image/hr.employee/%s/image_1920' % emp.id"-->
+<!--                                                         alt="Cleaner photo"-->
+<!--                                                         class="me-2 rounded-circle swar-cleaner-avatar"-->
+<!--                                                         style="width:56px;height:56px;object-fit:cover;"/>-->
+
+                                                    <div>
+                                                        <div class="fw-semibold">
+                                                            <t t-esc="emp.name"/>
+                                                        </div>
+                                                        <div class="small text-muted">
+                                                            <t t-if="emp.country_id">
+                                                                <t t-set="flag"
+                                                                   t-value="country_flags.get(emp.country_id.id)"/>
+                                                                <t t-if="flag">
+                                                                    <span class="me-1" t-esc="flag"/>
+                                                                </t>
+                                                                <t t-esc="emp.country_id.name"/>
+                                                            </t>
+                                                        </div>
+
+                                                    </div>
+                                                </div>
+                                                <!--
+                                                <div class="small">
+                                                    <t t-if="emp.schedule">
+                                                        <strong>Schedule:</strong>
+                                                        <t t-esc="schedule_labels.get(emp.schedule) or emp.schedule"/>
+                                                    </t>
+                                                </div>
+                                                -->
+                                            </div>
+                                        </div>
+                                    </t>
+                                </div>
+                            </t>
+                            <t t-if="not cleaners">
+                                <div class="border rounded-3 p-3 bg-light mb-3">
+                                    <div class="d-flex align-items-center gap-2 mb-2">
+                                        <i class="fa fa-exclamation-triangle text-warning"/>
+                                        <strong>No cleaners available</strong>
+                                    </div>
+                                    <p class="mb-2">No cleaners available for the selected date/time and filters.</p>
+                                    <p class="mb-0">Please adjust your selection.</p>
+                                </div>
+                                <div class="border rounded-3 p-3 bg-light">
+                                    <div class="d-flex align-items-center gap-2 mb-2">
+                                        <i class="fa fa-whatsapp text-success"/>
+                                        <strong>Need help with your booking?</strong>
+                                    </div>
+                                    <p class="mb-2">Chat with our team directly on WhatsApp.</p>
+                                    <a t-att-href="'https://wa.me/message/XA5CCSPT5BIRN1'"
+                                       target="_blank"
+                                       class="btn btn-sm btn-success">
+                                        <i class="fa fa-whatsapp me-1"/>
+                                        Chat on WhatsApp
+                                    </a>
+                                </div>
+                            </t>
+
+                            <div class="d-flex justify-content-between mt-4">
+                                <a t-att-href="'/online-appointment/details' if config and config.use_location_based_schedule else '/online-appointment'"
+                                   class="btn btn-outline-secondary">
+                                    Back
+                                </a>
+                                <button id="swar-step2-next"
+                                        class="btn btn-primary"
+                                        t-att-disabled="'disabled' if not cleaners else None">
+                                    Next
+                                </button>
+                            </div>
+
+                        </div>
+                    </div>
+                </section>
+            </t>
+        </xpath>
+    </template>
+
+    <!-- =========================================================
+         STEP 3: Details & Address
+         URL: /online-appointment/details
+         ========================================================= -->
+    <template id="online_appointment_details"
+              name="Online Cleaning Appointment - Details &amp; Address"
+              inherit_id="website.layout">
+        <xpath expr="//main" position="inside">
+            <t t-if="request.httprequest.path == '/online-appointment/details'">
+                <section id="swar-online-appointment-details" class="swar-appt-section py-5">
+                    <div class="container">
+
+                        <!-- Stepper -->
+                        <t t-call="swar_online_appointment.appointment_stepper">
+                            <t t-set="current_step"
+                               t-value="2 if config and config.use_location_based_schedule else 3"/>
+                        </t>
+
+                        <div class="row g-4">
+                            <div class="col-12 col-lg-8">
+                                <div class="swar-appt-card p-4">
+                                    <h2 class="h4 mb-3">Details &amp; Address</h2>
+
+                                    <form id="swar-step3-form" novalidate="novalidate">
+                                        <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+
+
+                                        <!-- Address cards -->
+                                        <div class="mb-3">
+                                            <label class="form-label">Address</label>
+                                            <input type="hidden"
+                                                   name="partner_shipping_id"
+                                                   id="swar-partner-shipping-id"
+                                                   t-att-value="partner_shipping_id or default_shipping_id or ''"/>
+
+                                            <div class="row g-3" id="swar-address-cards">
+                                                <!-- Main address -->
+                                                <t t-if="partner">
+                                                    <div class="col-12 col-md-6">
+                                                        <div t-attf-class="card swar-address-card #{'swar-address-card--selected' if (partner_shipping_id or default_shipping_id) == partner.id else ''}"
+                                                             t-att-data-id="partner.id"
+                                                             t-att-data-contact-name="partner.name or ''"
+                                                             t-att-data-phone="partner.phone or ''"
+                                                             t-att-data-whatsapp="partner.mobile or ''"
+                                                             t-att-data-street="partner.street or ''"
+                                                             t-att-data-building="(request.env['res.partner']._fields.get('building') and partner.building) or ''"
+                                                             t-att-data-block="(request.env['res.partner']._fields.get('zip') and partner.zip) or ''"
+                                                             t-att-data-map-location="partner.map_location or ''"
+                                                             t-att-data-city-area-id="request.env['rental.city.area'].sudo().search([('name', 'ilike', partner.city or '')], limit=1).id or ''">
+                                                            <span class="swar-address-card__check">
+                                                                <i class="fa fa-check"/>
+                                                            </span>
+                                                            <div class="card-body">
+                                                                <strong>
+                                                                    <t t-esc="partner.name"/>
+                                                                </strong>
+                                                                <br/>
+                                                                <span t-esc="partner.contact_address"/>
+                                                            </div>
+                                                            <div class="card-footer d-flex justify-content-between align-items-center small text-muted">
+                                                                <span>Main address</span>
+                                                                <t t-if="not request.env.user._is_public()">
+                                                                    <a href="#"
+                                                                       class="text-decoration-none swar-address-card-edit">
+                                                                        <i class="fa fa-pencil me-1"/>Edit
+                                                                    </a>
+                                                                </t>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </t>
+
+                                                <!-- Delivery / other addresses -->
+                                                <t t-foreach="addresses" t-as="addr">
+                                                    <div class="col-12 col-md-6">
+                                                        <div t-attf-class="card swar-address-card #{'swar-address-card--selected' if partner_shipping_id == addr.id else ''}"
+                                                             t-att-data-id="addr.id"
+                                                             t-att-data-contact-name="(addr.name or addr.parent_name) or ''"
+                                                             t-att-data-phone="addr.phone or ''"
+                                                             t-att-data-whatsapp="addr.mobile or ''"
+                                                             t-att-data-street="addr.street or addr.contact_address or ''"
+                                                             t-att-data-building="(request.env['res.partner']._fields.get('building') and addr.building) or ''"
+                                                             t-att-data-block="(request.env['res.partner']._fields.get('zip') and addr.zip) or ''"
+                                                             t-att-data-map-location="addr.map_location or ''"
+                                                             t-att-data-city-area-id="request.env['rental.city.area'].sudo().search([('name', 'ilike', addr.city or '')], limit=1).id or ''">
+                                                            <span class="swar-address-card__check">
+                                                                <i class="fa fa-check"/>
+                                                            </span>
+                                                            <div class="card-body">
+                                                                <strong>
+                                                                    <t t-esc="addr.name or addr.parent_name"/>
+                                                                </strong>
+                                                                <br/>
+                                                                <span t-esc="addr.contact_address"/>
+                                                            </div>
+                                                            <div class="card-footer d-flex justify-content-between align-items-center small text-muted">
+                                                                <span>Delivery / other</span>
+                                                                <t t-if="not request.env.user._is_public()">
+                                                                    <a href="#"
+                                                                       class="text-decoration-none swar-address-card-edit">
+                                                                        <i class="fa fa-pencil me-1"/>Edit
+                                                                    </a>
+                                                                </t>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </t>
+
+                                                <!-- Add new address card (optional selection) -->
+                                                <div class="col-12 col-md-6">
+                                                    <div class="card swar-address-card swar-address-card--add"
+                                                         data-id="new">
+                                                        <span class="swar-address-card__check">
+                                                            <i class="fa fa-check"/>
+                                                        </span>
+                                                        <div class="card-body d-flex flex-column justify-content-center align-items-center">
+                                                            <span class="fw-bold">+ Add address</span>
+                                                            <span class="text-muted small">
+                                                                Use another address for this visit
+                                                            </span>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <small class="text-muted">
+                                                Click one of the cards to choose an address, or “Add address” to enter a
+                                                new one.
+                                            </small>
+                                        </div>
+
+                                        <!-- Contact info -->
+                                        <div class="row g-3">
+                                            <div class="col-12 col-md-6">
+                                                <label class="form-label">
+                                                    Contact name
+                                                    <span class="text-danger">*</span>
+                                                </label>
+                                                <input type="text"
+                                                       name="contact_name"
+                                                       class="form-control"
+                                                       required="required"
+                                                       t-att-value="defaults.get('contact_name')"/>
+                                            </div>
+                                            <!-- Phone -->
+                                            <div class="col-12 col-md-6">
+                                                <label class="form-label">
+                                                    Mobile
+                                                    <span class="text-danger">*</span>
+                                                </label>
+                                                <input type="tel"
+                                                       name="phone"
+                                                       class="form-control"
+                                                       inputmode="tel"
+                                                       t-att-value="defaults.get('phone')"/>
+                                            </div>
+
+                                            <!-- WhatsApp -->
+                                            <div class="col-12 col-md-6">
+                                                <label class="form-label">
+                                                    WhatsApp
+                                                    <span class="text-danger">*</span>
+                                                </label>
+                                                <input type="tel"
+                                                       name="whatsapp"
+                                                       class="form-control"
+                                                       inputmode="tel"
+                                                       t-att-value="defaults.get('whatsapp')"/>
+                                                <small class="text-muted">
+                                                    At least one of Phone or WhatsApp is required.
+                                                </small>
+                                            </div>
+
+
+                                        </div>
+
+                                        <hr class="my-4"/>
+
+                                        <!-- New address fields -->
+                                        <div class="row g-3 mt-3" id="swar-new-address-fields">
+                                            <div class="col-12 col-md-6">
+                                                <label class="form-label">
+                                                    Road
+                                                    <span class="text-danger">*</span>
+                                                </label>
+                                                <input type="text"
+                                                       name="street"
+                                                       class="form-control"
+                                                       required="required"
+                                                       t-att-value="defaults.get('street')"/>
+                                            </div>
+                                            <div class="col-12 col-md-6">
+                                                <label class="form-label">Building-House</label>
+                                                <input type="text"
+                                                       name="building"
+                                                       class="form-control"
+                                                       t-att-value="defaults.get('building')"/>
+                                            </div>
+                                            <div class="col-12 col-md-6">
+                                                <label class="form-label">
+                                                    City / Area
+                                                    <span class="text-danger">*</span>
+                                                </label>
+                                                <select name="city_area_id"
+                                                        class="form-select"
+                                                        required="required">
+                                                    <option value="">Select area</option>
+                                                    <t t-foreach="areas" t-as="area">
+                                                        <option t-att-value="area.id"
+                                                                t-att-selected="'selected' if city_area_id == area.id else None">
+                                                            <t t-esc="area.name"/>
+                                                        </option>
+                                                    </t>
+                                                </select>
+                                            </div>
+                                            <div class="col-12 col-md-6">
+                                                <label class="form-label">Block</label>
+                                                <input type="text"
+                                                       name="block"
+                                                       class="form-control"
+                                                       t-att-value="defaults.get('block')"/>
+                                            </div>
+                                            <div class="col-12">
+                                                <label class="form-label">
+                                                    Google Maps link
+                                                    <span class="text-danger">*</span>
+                                                </label>
+                                                <div class="input-group">
+                                                    <input type="text"
+                                                           name="map_location"
+                                                           class="form-control"
+                                                           required="required"
+                                                           t-att-value="defaults.get('map_location')"/>
+                                                    <button type="button"
+                                                            id="swar-share-location"
+                                                            class="btn btn-outline-secondary">
+                                                        Share my location
+                                                    </button>
+                                                </div>
+                                                <small class="text-muted">
+                                                    Paste the Google Maps URL or use the button to share your current location.
+                                                </small>
+                                            </div>
+                                        </div>
+
+
+                                        <hr class="my-4"/>
+
+                                        <!-- Tools + notes -->
+                                        <div class="row g-3">
+                                            <div class="col-12">
+                                                <div class="form-check">
+                                                    <input type="checkbox"
+                                                           class="form-check-input"
+                                                           name="is_tool"
+                                                           id="swar-is-tool"
+                                                           t-att-checked="'checked' if flow.get('is_tool') else None"/>
+                                                    <label class="form-check-label" for="swar-is-tool">
+                                                        Use our tools
+                                                        <t t-if="tool_price_per_hour">
+                                                            (+
+                                                            <t t-esc="tool_price_per_hour"/>
+                                                            <t t-esc="currency.symbol or currency.name"/>
+                                                            / hour)
+                                                        </t>
+                                                    </label>
+                                                </div>
+                                                <div class="form-text">
+                                                    If checked, tools will be added to your booking price per hour.
+                                                    You can describe any special instructions below.
+                                                </div>
+                                            </div>
+                                            <div class="col-12">
+                                                <label class="form-label">Notes / special instructions</label>
+                                                <textarea name="notes" class="form-control" rows="3">
+                                                    <t t-esc="defaults.get('notes') or ''"/>
+                                                </textarea>
+
+                                            </div>
+                                        </div>
+
+                                        <div class="d-flex justify-content-between mt-4">
+                                            <a t-att-href="'/online-appointment' if config and config.use_location_based_schedule else '/online-appointment/cleaners'"
+                                               id="swar-step3-back"
+                                               class="btn btn-outline-secondary">
+                                                Back
+                                            </a>
+
+                                            <button type="submit"
+                                                    id="swar-step3-next"
+                                                    class="btn btn-primary">
+                                                Continue
+                                            </button>
+                                        </div>
+                                    </form>
+                                </div>
+                            </div>
+
+                            <!-- RIGHT: Summary -->
+                            <div class="col-12 col-lg-4">
+                                <div class="swar-appt-card p-3">
+                                    <h3 class="h6 mb-3">Summary</h3>
+
+                                    <p class="mb-1">
+                                        <strong>Date:</strong>
+                                        <t t-esc="flow.get('date')"/>
+                                    </p>
+                                    <p class="mb-1">
+                                        <strong>Time:</strong>
+                                        <t t-esc="start_label"/>
+                                        –
+                                        <t t-esc="end_label"/>
+                                        (
+                                        <t t-esc="flow.get('duration_hours')"/>
+                                        h)
+                                    </p>
+
+                                    <t t-if="cleaners">
+                                        <p class="mt-3 mb-1">
+                                            <strong>Cleaners:</strong>
+                                        </p>
+                                        <ul class="mb-0 ps-3">
+                                            <t t-foreach="cleaners" t-as="c">
+                                                <li>
+                                                    <t t-esc="c.name"/>
+                                                </li>
+                                            </t>
+                                        </ul>
+                                    </t>
+
+                                    <t t-if="tool_price_per_hour or delivery_amount">
+                                        <hr class="my-3"/>
+                                        <p class="small mb-1">
+                                            <strong>Extras preview:</strong>
+                                        </p>
+                                        <ul class="small mb-0 ps-3">
+                                            <t t-if="tool_price_per_hour">
+                                                <li>
+                                                    Tools:
+                                                    <t t-esc="tool_price_per_hour"/>
+                                                    <t t-esc="currency.symbol or currency.name"/>
+                                                    / hour
+                                                </li>
+                                            </t>
+                                            <t t-if="delivery_amount">
+                                                <li>
+                                                    Delivery:
+                                                    <t t-esc="delivery_amount"/>
+                                                    <t t-esc="currency.symbol or currency.name"/>
+                                                </li>
+                                            </t>
+                                        </ul>
+                                    </t>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </t>
+        </xpath>
+    </template>
+
+    <!-- =========================================================
+         STEP 4: Review & Payment (preview only)
+         URL: /online-appointment/review
+         ========================================================= -->
+    <template id="online_appointment_review_placeholder"
+              name="Online Cleaning Appointment - Review &amp; Payment"
+              inherit_id="website.layout">
+        <xpath expr="//main" position="inside">
+            <t t-if="request.httprequest.path == '/online-appointment/review'">
+                <section id="swar-online-appointment-review" class="swar-appt-section py-5">
+                    <div class="container">
+
+                        <t t-call="swar_online_appointment.appointment_stepper">
+                            <t t-set="current_step" t-value="4"/>
+                        </t>
+
+                        <div class="row justify-content-center">
+                            <div class="col-12 col-lg-8">
+                                <div class="swar-appt-card p-4">
+                                    <!-- Make the whole review a form that posts to confirm-booking -->
+                                    <form action="/online-appointment/confirm-booking" method="post">
+                                        <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+
+                                        <h2 class="h4 mb-3">Review your booking</h2>
+
+                                        <!-- Visit type + basic info -->
+                                        <p class="mb-1">
+                                            <strong>Visit type:</strong>
+                                            One-time
+                                        </p>
+
+                                        <p class="mb-1">
+                                            <strong>Date:</strong>
+                                            <t t-esc="flow.get('date')"/>
+                                        </p>
+                                        <p class="mb-1">
+                                            <strong>Time:</strong>
+                                            <t t-esc="start_label"/>
+                                            –
+                                            <t t-esc="end_label"/>
+                                            (
+                                            <t t-esc="duration_hours"/>
+                                            h)
+                                        </p>
+
+
+                                        <!-- Address from flow (what user typed in step 3) -->
+                                        <t t-if="flow.get('street')">
+                                            <p class="mb-1">
+                                                <strong>Address:</strong>
+                                                <t t-esc="flow.get('street')"/>
+                                                <t t-if="flow.get('building')">
+                                                    , Bldg
+                                                    <t t-esc="flow.get('building')"/>
+                                                </t>
+                                                <t t-if="flow.get('block')">
+                                                    , Block
+                                                    <t t-esc="flow.get('block')"/>
+                                                </t>
+                                            </p>
+                                        </t>
+
+                                        <t t-if="area">
+                                            <p class="mb-1">
+                                                <strong>Area:</strong>
+                                                <t t-esc="area.name"/>
+                                            </p>
+                                        </t>
+
+                                        <t t-if="flow.get('map_location')">
+                                            <p class="mb-1">
+                                                <strong>Location:</strong>
+                                                <a t-att-href="flow.get('map_location')" target="_blank">
+                                                    View on Google Maps
+                                                </a>
+                                            </p>
+                                        </t>
+
+                                        <t t-if="cleaners">
+                                            <p class="mt-3 mb-1">
+                                                <strong>Cleaner(s):</strong>
+                                            </p>
+                                            <ul class="mb-0 ps-3">
+                                                <t t-foreach="cleaners" t-as="c">
+                                                    <li>
+                                                        <t t-esc="c.name"/>
+                                                    </li>
+                                                </t>
+                                            </ul>
+                                        </t>
+
+                                        <t t-if="flow.get('notes')">
+                                            <p class="mt-3 mb-1">
+                                                <strong>Notes:</strong>
+                                            </p>
+                                            <p class="mb-0">
+                                                <t t-esc="flow.get('notes')"/>
+                                            </p>
+                                        </t>
+
+
+                                        <hr class="my-4"/>
+
+                                        <!-- Price distribution -->
+                                        <h3 class="h6 mb-3">Price distribution</h3>
+
+                                        <div class="table-responsive mb-3">
+                                            <table class="table table-sm align-middle mb-0">
+                                                <thead>
+                                                    <tr>
+                                                        <th>Description</th>
+                                                        <th class="text-end">Qty</th>
+                                                        <th class="text-end">Unit</th>
+                                                        <th class="text-end">Subtotal</th>
+                                                        <th class="text-end">VAT</th>
+                                                        <th class="text-end">Total</th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody>
+                                                    <!-- Cleaner lines -->
+                                                    <t t-foreach="cleaner_lines" t-as="line">
+                                                        <tr>
+                                                            <td>
+                                                                <t t-esc="line['cleaner'].name"/>
+                                                                <t t-if="line['product'] and line['product'].display_name and line['product'].display_name != line['cleaner'].name">
+                                                                    (<t t-esc="line['product'].display_name"/>)
+                                                                </t>
+                                                            </td>
+                                                            <td class="text-end">
+                                                                <t t-esc="line['qty']"/>
+                                                            </td>
+                                                            <td class="text-end">
+                                                                <t t-esc="'%.3f' % line['price_unit']"/>
+                                                                <t t-esc="currency.symbol or currency.name"/>
+                                                            </td>
+                                                            <td class="text-end">
+                                                                <t t-esc="'%.3f' % line['subtotal_excl']"/>
+                                                                <t t-esc="currency.symbol or currency.name"/>
+                                                            </td>
+                                                            <td class="text-end">
+                                                                <t t-esc="'%.3f' % line['vat']"/>
+                                                                <t t-esc="currency.symbol or currency.name"/>
+                                                            </td>
+                                                            <td class="text-end">
+                                                                <t t-esc="'%.3f' % line['total_incl']"/>
+                                                                <t t-esc="currency.symbol or currency.name"/>
+                                                            </td>
+                                                        </tr>
+                                                    </t>
+
+                                                    <!-- Tools line -->
+                                                    <t t-if="tools_line">
+                                                        <tr>
+                                                            <td>Tools</td>
+                                                            <td class="text-end">
+                                                                <t t-esc="tools_line['qty']"/>
+                                                            </td>
+                                                            <td class="text-end">
+                                                                <t t-esc="'%.3f' % tools_line['price_unit']"/>
+                                                                <t t-esc="currency.symbol or currency.name"/>
+                                                            </td>
+                                                            <td class="text-end">
+                                                                <t t-esc="'%.3f' % tools_line['subtotal_excl']"/>
+                                                                <t t-esc="currency.symbol or currency.name"/>
+                                                            </td>
+                                                            <td class="text-end">
+                                                                <t t-esc="'%.3f' % tools_line['vat']"/>
+                                                                <t t-esc="currency.symbol or currency.name"/>
+                                                            </td>
+                                                            <td class="text-end">
+                                                                <t t-esc="'%.3f' % tools_line['total_incl']"/>
+                                                                <t t-esc="currency.symbol or currency.name"/>
+                                                            </td>
+                                                        </tr>
+                                                    </t>
+
+                                                    <!-- Delivery line -->
+                                                    <t t-if="delivery_line">
+                                                        <tr>
+                                                            <td>Delivery</td>
+                                                            <td class="text-end">
+                                                                <t t-esc="'%.0f' % delivery_line['qty']"/>
+                                                            </td>
+                                                            <td class="text-end">
+                                                                <t t-esc="'%.3f' % delivery_line['price_unit']"/>
+                                                                <t t-esc="currency.symbol or currency.name"/>
+                                                            </td>
+                                                            <td class="text-end">
+                                                                <t t-esc="'%.3f' % delivery_line['subtotal_excl']"/>
+                                                                <t t-esc="currency.symbol or currency.name"/>
+                                                            </td>
+                                                            <td class="text-end">
+                                                                <t t-esc="'%.3f' % delivery_line['vat']"/>
+                                                                <t t-esc="currency.symbol or currency.name"/>
+                                                            </td>
+                                                            <td class="text-end">
+                                                                <t t-esc="'%.3f' % delivery_line['total_incl']"/>
+                                                                <t t-esc="currency.symbol or currency.name"/>
+                                                            </td>
+                                                        </tr>
+                                                    </t>
+
+                                                    <!-- Grand total row inside the same table -->
+                                                    <tr class="table-light fw-bold">
+                                                        <td>Grand total</td>
+                                                        <td/>
+                                                        <td/>
+                                                        <td class="text-end">
+                                                            <t t-esc="'%.3f' % total_excl"/>
+                                                            <t t-esc="currency.symbol or currency.name"/>
+                                                        </td>
+                                                        <td class="text-end">
+                                                            <t t-esc="'%.3f' % total_vat"/>
+                                                            <t t-esc="currency.symbol or currency.name"/>
+                                                        </td>
+                                                        <td class="text-end">
+                                                            <t t-esc="'%.3f' % total_incl"/>
+                                                            <t t-esc="currency.symbol or currency.name"/>
+                                                        </td>
+                                                    </tr>
+                                                </tbody>
+                                            </table>
+                                        </div>
+
+                                        <div class="alert alert-info mt-3" role="alert">
+                                            Please note: the service time is counted from the cleaner's arrival.
+                                        </div>
+
+                                        <p class="text-muted small">
+                                            This is an estimated total based on the selected duration,
+                                            number of cleaners, tools, and delivery. The final invoice
+                                            will follow this distribution.
+                                        </p>
+
+                                        <div class="d-flex justify-content-between mt-3">
+                                            <a t-att-href="back_url or '/online-appointment/details'"
+                                               class="btn btn-outline-secondary">
+                                                Back
+                                            </a>
+                                            <button type="submit" class="btn btn-primary">
+                                                <i class="fa fa-check me-1"/>
+                                                <span>Confirm Booking</span>
+                                            </button>
+                                        </div>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </section>
+            </t>
+        </xpath>
+    </template>
+
+    <template id="online_appointment_thank_you" inherit_id="website.layout">
+        <xpath expr="//main" position="inside">
+            <t t-if="request.httprequest.path == '/online-appointment/thank-you'">
+                <section class="container py-5">
+                    <div class="text-center">
+                        <h1 class="mb-3">Thank you for your booking!</h1>
+
+                        <t t-if="order">
+                            <p class="lead">
+                                Your booking has been created with reference:
+                                <strong t-esc="order.name"/>
+                            </p>
+                            <t t-if="flex_minutes">
+                                <p class="text-muted small mb-0">
+                                    Please allow a flexibility of
+                                    <strong style="color: black;">
+                                        ±
+                                        <span t-esc="flex_minutes"/>
+                                        minutes
+                                    </strong>
+                                    around your selected time
+                                    for the cleaner's arrival.
+                                </p>
+                            </t>
+
+                        </t>
+                        <t t-else="">
+                            <p class="lead">
+                                Your booking has been created successfully.
+                            </p>
+                        </t>
+
+                        <!--                        <a href="/" class="btn btn-primary mt-4">-->
+                        <!--                            Back to Home-->
+                        <!--                        </a>-->
+                    </div>
+                </section>
+            </t>
+        </xpath>
+    </template>
+
+</odoo>

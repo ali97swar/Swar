@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates id="template" xml:space="preserve">
+    <t t-name="wt_scheduled_rental_order.GanttPopover" t-inherit="web_gantt.GanttPopover" t-inherit-mode="primary">
+        <xpath expr="//div[hasclass('popover-footer')]/button" position="after">
+            <button class="btn btn-primary btn-sm ms-1 me-1" t-on-click="onClickViewRental">View</button>
+        </xpath>
+    </t>
+
+    <t t-inherit="web_gantt.GanttController" t-inherit-mode="extension">
+        <xpath expr="//button[hasclass('o_gantt_button_add')]" position="after">
+                            <button class="o_gantt_button_add btn btn-primary"
+                                    t-on-click="() => this.openBookingWizard()">
+                                Book
+                            </button>
+
+        </xpath>
+     </t>
+</templates>

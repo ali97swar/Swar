@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_swar_cleaner_change_wizard" model="ir.actions.act_window">
+        <field name="name">Change Cleaner</field>
+        <field name="res_model">swar.cleaner.change.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <menuitem id="menu_swar_cleaner_change_wizard"
+              name="Change Cleaner"
+              parent="sale_renting.rental_order_menu"
+              action="action_swar_cleaner_change_wizard"
+              sequence="80"/>
+</odoo>

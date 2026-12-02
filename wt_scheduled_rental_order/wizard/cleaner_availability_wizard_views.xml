@@ -1,0 +1,98 @@
+<odoo>
+    <data>
+
+        <!-- Wizard Form View -->
+        <record id="view_rental_cleaner_availability_wizard" model="ir.ui.view">
+            <field name="name">rental.cleaner.availability.wizard.form</field>
+            <field name="model">rental.cleaner.availability.wizard</field>
+            <field name="arch" type="xml">
+                <form string="Cleaners Availability" create="false" edit="false">
+                    <sheet>
+
+                        <!-- Filters -->
+                        <group>
+                            <field name="date"/>
+                            <field name="company_id" readonly="1"/>
+                        </group>
+
+                        <!-- Overall Totals -->
+                        <group string="Totals (All Cleaners)">
+                            <field name="total_cleaners"/>
+                            <field name="on_leave_cleaners"/>
+                            <field name="available_cleaners"/>
+                            <field name="booked_cleaners"/>
+                            <field name="free_cleaners"/>
+                        </group>
+
+                        <!-- AM / PM Totals -->
+                        <group string="Availability Breakdown">
+                            <group>
+                                <field name="available_cleaners_am"/>
+                           <!--     <field name="free_cleaners_am"/>
+                                <field name="booked_cleaners_am"/>-->
+                            </group>
+                            <group>
+                                <field name="available_cleaners_pm"/>
+                            <!--    <field name="free_cleaners_pm"/>
+                                <field name="booked_cleaners_pm"/>-->
+                            </group>
+                        </group>
+
+                        <notebook>
+
+                            <!-- By Schedule Page -->
+                            <page string="By Schedule">
+                                <field name="schedule_stat_ids" create="false" edit="false" readonly="1">
+                                    <tree>
+
+                                        <field name="schedule_label" string="Schedule"  />
+                                       <field name="available_count"/>
+                                        <field name="free_count"/>
+                                        <field name="booked_count"/>
+                                        <field name="free_am"/>
+                                        <field name="free_pm"/>
+
+
+                                      <!--  <field name="booked_am"/>
+                                        <field name="booked_pm"/>-->
+                                    </tree>
+                                </field>
+                            </page>
+
+                            <!-- Cleaners Page -->
+                            <page string="Cleaners">
+                                <field name="line_ids" create="false" edit="false" readonly="1">
+                                    <tree editable="bottom">
+                                        <field name="employee_id"/>
+                                        <field name="schedule"/>
+                                        <field name="status"/>
+                                        <field name="booking_status"/>
+                                        <field name="booking_refs"/>
+                                        <field name="leave_type_id"/>
+                                        <field name="date_from"/>
+                                        <field name="date_to"/>
+                                    </tree>
+                                </field>
+                            </page>
+
+                        </notebook>
+                    </sheet>
+
+                    <footer>
+                        <button string="Close" class="btn-secondary" special="cancel"/>
+                    </footer>
+                </form>
+            </field>
+        </record>
+
+        <!-- Wizard Action -->
+        <record id="action_rental_cleaner_availability_wizard" model="ir.actions.act_window">
+            <field name="name">Cleaners Availability</field>
+            <field name="res_model">rental.cleaner.availability.wizard</field>
+            <field name="view_mode">form</field>
+            <field name="view_id" ref="view_rental_cleaner_availability_wizard"/>
+            <field name="target">new</field>
+        </record>
+
+    </data>
+</odoo>

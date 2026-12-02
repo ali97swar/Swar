@@ -1,0 +1,378 @@
+/* Brand palette for Swar Manpower */
+:root {
+  --swar-primary: #71749c;
+  --swar-primary-600: #5f638a;
+  --swar-accent: #e0cce9;
+  --swar-bg: #f7f7fb;
+  --swar-border: #e3e5f3;
+  --swar-text: #111111;
+  --swar-muted: #6b7280;
+}
+
+/* Page shell */
+.swar-appt-shell {
+  background: var(--swar-bg);
+}
+
+/* Main card */
+.swar-appt-card {
+  border: 1px solid var(--swar-border);
+  border-radius: 18px;
+  background: #ffffff;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.06);
+}
+
+/* Title */
+.swar-appt-title {
+  color: var(--swar-primary);
+  font-weight: 700;
+}
+
+/* Section labels */
+.swar-appt-label {
+  color: var(--swar-primary);
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+/* Primary button */
+.btn-swar-primary {
+  background: var(--swar-primary);
+  border-color: var(--swar-primary);
+  color: #ffffff;
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.btn-swar-primary:hover {
+  background: var(--swar-primary-600);
+  border-color: var(--swar-primary-600);
+  color: #ffffff;
+}
+
+/* Helper text */
+.swar-appt-helper {
+  color: var(--swar-muted);
+  font-size: 0.84rem;
+}
+
+/* Stepper (same structure as multi_service_appointment, Swar colors) */
+.appt-stepper .appt-steps {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+
+.appt-step {
+  text-align: center;
+  padding: 0.4rem 0.25rem;
+}
+
+.appt-step__bullet {
+  display: inline-flex;
+  width: 32px;
+  height: 32px;
+  border-radius: 9999px;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--swar-border);
+  font-size: 0.9rem;
+}
+
+.appt-step__label {
+  display: block;
+  font-size: 0.82rem;
+  margin-top: 0.25rem;
+  color: var(--swar-muted);
+}
+
+.appt-step.active .appt-step__bullet {
+  background: var(--swar-primary);
+  border-color: var(--swar-primary);
+  color: #ffffff;
+}
+
+.appt-step.active .appt-step__label {
+  color: var(--swar-primary);
+  font-weight: 600;
+}
+
+.appt-step.done .appt-step__bullet {
+  border-color: var(--swar-primary);
+  color: var(--swar-primary);
+}
+
+.appt-step.done .appt-step__label {
+  color: var(--swar-primary-600);
+}
+
+.swar-slot-chip {
+  border-radius: 9999px;
+  border: 1px solid var(--swar-border);
+  padding: 0.25rem 0.9rem;
+  background: #ffffff;
+  font-size: 0.86rem;
+  color: var(--swar-text);
+  cursor: pointer;
+  transition: box-shadow 0.18s, border-color 0.18s, background-color 0.18s, transform 0.12s;
+}
+
+.swar-slot-chip:hover {
+  border-color: var(--swar-primary);
+  box-shadow: 0 8px 20px rgba(113, 116, 156, 0.2);
+  transform: translateY(-1px);
+}
+
+.swar-slot-chip--selected {
+  border-color: var(--swar-primary);
+  background: var(--swar-primary);
+  color: #ffffff;
+  box-shadow: 0 10px 28px rgba(113, 116, 156, 0.3);
+}
+
+.swar-recurring-block {
+  border-radius: 14px;
+  border: 1px dashed var(--swar-border);
+  background: #fbfbff;
+  padding: 1rem 1.1rem;
+}
+
+.swar-lang-switcher .btn {
+  font-size: 0.78rem;
+  padding: 0.25rem 0.85rem;
+}
+
+#swar-online-appointment-cleaners .swar-cleaner-card {
+    cursor: pointer;
+    transition: box-shadow 0.2s ease, transform 0.1s ease;
+}
+
+#swar-online-appointment-cleaners .swar-cleaner-card--selected {
+    box-shadow: 0 0 0 2px rgba(123, 97, 255, 0.6);
+    transform: translateY(-1px);
+}
+
+.swar-cleaner-avatar {
+    border: 2px solid #e4d4ff;
+}
+.swar-cleaner-card--selected .swar-cleaner-avatar {
+    border-color: #b88bff;
+}
+
+/* Address cards */
+.swar-address-card {
+    border: 1px solid #dee2e6;
+    border-radius: 0.5rem;
+    cursor: pointer;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
+    position: relative;
+}
+
+.swar-address-card:hover {
+    box-shadow: 0 0.25rem 0.75rem rgba(0, 0, 0, 0.06);
+}
+
+.swar-address-card--selected {
+    border-color: var(--o-brand-primary, #0d6efd);
+    box-shadow: 0 0 0 2px rgba(13, 110, 253, 0.25);
+    transform: translateY(-1px);
+}
+
+.swar-address-card--add {
+    border-style: dashed;
+}
+
+.swar-address-card__check {
+    position: absolute;
+    top: 0.5rem;
+    right: 0.5rem;
+    display: none;
+    font-size: 0.9rem;
+    color: var(--o-brand-primary, #0d6efd);
+}
+
+.swar-address-card--selected .swar-address-card__check {
+    display: inline-flex;
+}
+
+.portal-change-cleaner-card .portal-cleaner-card-inner {
+    transition: box-shadow 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.portal-change-cleaner-card input.portal-current-cleaner-radio:checked + .portal-cleaner-card-inner,
+.portal-change-cleaner-card input.portal-new-cleaner-radio:checked + .portal-cleaner-card-inner {
+    border-radius: 0.75rem;
+    border: 2px solid var(--bs-primary);
+    box-shadow: 0 0 0 0.12rem rgba(13, 110, 253, 0.3);
+    background-color: rgba(13, 110, 253, 0.04);
+}
+
+
+/* ============================
+   RESPONSIVE TWEAKS
+   ============================ */
+
+/* Small phones */
+@media (max-width: 575.98px) {
+
+  /* General spacing */
+  .swar-appt-section,
+  .swar-appt-shell {
+    padding-top: 2rem !important;
+    padding-bottom: 2rem !important;
+  }
+
+  .swar-appt-card {
+    border-radius: 14px;
+    padding: 1rem !important;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.05);
+  }
+
+  .swar-appt-title {
+    font-size: 1.2rem;
+  }
+
+  .swar-appt-label {
+    font-size: 0.85rem;
+  }
+
+  .appt-step {
+    padding: 0.25rem 0.1rem;
+  }
+
+  .appt-step__bullet {
+    width: 28px;
+    height: 28px;
+    font-size: 0.8rem;
+  }
+
+  .appt-step__label {
+    font-size: 0.75rem;
+  }
+
+  /* Step 1: slots + actions */
+  #swar-slots-wrap .d-flex.flex-wrap.gap-2 {
+    gap: 0.4rem !important;
+  }
+
+  .swar-slot-chip {
+    padding: 0.25rem 0.7rem;
+    font-size: 0.8rem;
+  }
+
+  .step-actions {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.5rem;
+  }
+
+  .step-actions #swar-next-step {
+    width: 100%;
+  }
+
+  /* Step 2: cleaners grid */
+  #swar-online-appointment-cleaners .row.g-3 > [class*="col-"] {
+    /* 2 per row on small phones */
+    flex: 0 0 50%;
+    max-width: 50%;
+  }
+
+  /* If you prefer 1 per row, replace above block with:
+    flex: 0 0 100%;
+    max-width: 100%;
+  */
+
+  #swar-online-appointment-cleaners .swar-cleaner-card {
+    padding: 0.75rem;
+  }
+
+  .swar-cleaner-avatar {
+    width: 48px !important;
+    height: 48px !important;
+  }
+
+  /* Bottom buttons (Back / Next) on cleaners step */
+  #swar-online-appointment-cleaners .d-flex.justify-content-between.mt-4 {
+    flex-direction: column-reverse;
+    gap: 0.75rem;
+  }
+
+  #swar-online-appointment-cleaners .d-flex.justify-content-between.mt-4 .btn {
+    width: 100%;
+  }
+
+  /* Step 3: details & address layout */
+  #swar-online-appointment-details .row.g-4 {
+    row-gap: 1.5rem;
+  }
+
+  #swar-online-appointment-details .swar-appt-card {
+    margin-bottom: 1rem;
+  }
+
+  #swar-online-appointment-details .d-flex.justify-content-between.mt-4 {
+    flex-direction: column-reverse;
+    gap: 0.75rem;
+  }
+
+  #swar-online-appointment-details .d-flex.justify-content-between.mt-4 .btn {
+    width: 100%;
+  }
+
+  #swar-step3-form .row.g-3 > [class*="col-"] {
+    margin-bottom: 0.5rem;
+  }
+
+  /* Address cards stack nicely */
+  #swar-address-cards .col-12.col-md-6 {
+    flex: 0 0 100%;
+    max-width: 100%;
+  }
+
+  .swar-address-card {
+    min-height: 0;
+  }
+
+  /* Step 4: review & payment */
+  #swar-online-appointment-review .swar-appt-card {
+    padding: 1.25rem !important;
+  }
+
+  #swar-online-appointment-review h2.h4 {
+    font-size: 1.15rem;
+  }
+
+  #swar-online-appointment-review .table-responsive {
+    margin-bottom: 1rem;
+  }
+
+  #swar-online-appointment-review table.table-sm th,
+  #swar-online-appointment-review table.table-sm td {
+    font-size: 0.78rem;
+    white-space: nowrap;
+  }
+
+  #swar-online-appointment-review .d-flex.justify-content-between.mt-3 {
+    flex-direction: column-reverse;
+    gap: 0.75rem;
+  }
+
+  #swar-online-appointment-review .d-flex.justify-content-between.mt-3 .btn {
+    width: 100%;
+  }
+}
+
+/* Medium screens (tablets) */
+@media (min-width: 576px) and (max-width: 991.98px) {
+  .swar-appt-card {
+    padding: 1.5rem !important;
+  }
+
+  #swar-online-appointment-cleaners .row.g-3 > [class*="col-"] {
+    flex: 0 0 33.3333%;
+    max-width: 33.3333%;
+  }
+}

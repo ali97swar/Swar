@@ -1,0 +1,34 @@
+<odoo>
+    <record id="ir_cron_cleanup_online_appointment_slot_holds" model="ir.cron">
+        <field name="name">Online Appointment: Cleanup Expired Slot Holds</field>
+        <field name="model_id" ref="model_online_appointment_slot_hold"/>
+        <field name="state">code</field>
+        <field name="code">model._cron_cleanup_expired()</field>
+        <field name="interval_type">minutes</field>
+        <field name="interval_number">15</field>
+        <field name="numbercall">-1</field>
+        <field name="active">True</field>
+    </record>
+
+    <record id="ir_cron_cancel_unpaid_online_appointment_orders" model="ir.cron">
+        <field name="name">Online Appointment: Cancel unpaid orders</field>
+        <field name="model_id" ref="sale.model_sale_order"/>
+        <field name="state">code</field>
+        <field name="code">model._cron_cancel_unpaid_online_appointment_orders()</field>
+        <field name="interval_number">5</field>
+        <field name="interval_type">minutes</field>
+        <field name="numbercall">-1</field>
+        <field name="active">True</field>
+    </record>
+
+    <record id="ir_cron_online_appointment_reminders" model="ir.cron">
+        <field name="name">Online Appointment Reminders</field>
+        <field name="model_id" ref="sale.model_sale_order"/>
+        <field name="state">code</field>
+        <field name="code">model._cron_send_online_appointment_reminders()</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">hours</field>
+        <field name="numbercall">-1</field>
+        <field name="active">True</field>
+    </record>
+</odoo>

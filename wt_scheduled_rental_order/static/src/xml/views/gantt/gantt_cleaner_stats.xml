@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <!-- Extend the standard Gantt header to add the "Cleaners" button
+         right after the focus date (b[@t-esc='getFormattedFocusDate()']). -->
+    <t t-inherit="web_gantt.GanttRenderer.Header" t-inherit-mode="extension">
+        <xpath expr="//b[@t-esc='getFormattedFocusDate()']" position="after">
+            <t t-if="model.metaData.resModel == 'sale.rental.schedule'">
+                <button type="button"
+                        class="btn btn-link btn-sm ms-3 o_cleaner_availability_button"
+                        aria-label="Cleaners availability"
+                        t-on-click="onClickCleanerAvailability">
+                    <i class="fa fa-users me-1"/>
+                    <span t-translation="off">Cleaners availability</span>
+                </button>
+            </t>
+        </xpath>
+    </t>
+
+</templates>

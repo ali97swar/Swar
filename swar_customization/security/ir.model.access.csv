@@ -1,0 +1,4 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_employee_user_login,employee.user.login,model_employee_user_login,,1,1,1,1
+access_rental_employee_wizard,rental.employee.wizard,model_rental_employee_wizard,,1,1,1,1
+access_sale_rental_advance_payment_wizard,sale.rental.advance.payment.wizard,model_sale_rental_advance_payment_wizard,,1,1,1,1

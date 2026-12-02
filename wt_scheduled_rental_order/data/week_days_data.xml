@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+
+        <record id="week_day_sunday" model="week.days">
+            <field name="name">Sunday</field>
+            <field name="day_name">sunday</field>
+        </record>
+
+        <record id="week_day_monday" model="week.days">
+            <field name="name">monday</field>
+            <field name="day_name">monday</field>
+        </record>
+
+        <record id="week_day_tuesday" model="week.days">
+            <field name="name">Tuesday</field>
+            <field name="day_name">tuesday</field>
+        </record>
+
+        <record id="week_day_wednesday" model="week.days">
+            <field name="name">Wednesday</field>
+            <field name="day_name">wednesday</field>
+        </record>
+
+        <record id="week_day_thursday" model="week.days">
+            <field name="name">Thursday</field>
+            <field name="day_name">thursday</field>
+        </record>
+
+        <record id="week_day_friday" model="week.days">
+            <field name="name">Friday</field>
+            <field name="day_name">friday</field>
+        </record>
+
+        <record id="week_day_saturday" model="week.days">
+            <field name="name">Saturday</field>
+            <field name="day_name">saturday</field>
+        </record>
+
+    </data>
+</odoo>

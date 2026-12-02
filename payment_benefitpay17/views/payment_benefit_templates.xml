@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <template id="benefit_redirect_form">
+        <form t-att-action="api_url" method="post"/>
+    </template>
+
+    <template id="benefitpay_acquirer_button">
+        <input type="hidden" name="data_set" t-att-data-action-url="from_url" data-remove-me=""/>
+    </template>
+
+</odoo>

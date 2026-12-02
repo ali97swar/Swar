@@ -1,0 +1,164 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* touch_payroll_report
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 17.0+e\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2024-12-25 14:25+0000\n"
+"PO-Revision-Date: 2024-12-25 14:25+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: touch_payroll_report
+#: model_terms:ir.ui.view,arch_db:touch_payroll_report.report_payroll_pdf
+msgid "0.00"
+msgstr ""
+
+#. module: touch_payroll_report
+#: model_terms:ir.ui.view,arch_db:touch_payroll_report.payroll_report_wizard_form
+msgid "Cancel"
+msgstr "الغاء"
+
+#. module: touch_payroll_report
+#: model:ir.model.fields,field_description:touch_payroll_report.field_payroll_report_wizard__category_ids
+msgid "Category"
+msgstr ""
+
+#. module: touch_payroll_report
+#: model:ir.model.fields,field_description:touch_payroll_report.field_payroll_report_wizard__create_uid
+msgid "Created by"
+msgstr ""
+
+#. module: touch_payroll_report
+#: model:ir.model.fields,field_description:touch_payroll_report.field_payroll_report_wizard__create_date
+msgid "Created on"
+msgstr ""
+
+#. module: touch_payroll_report
+#: model:ir.model.fields,field_description:touch_payroll_report.field_payroll_report_wizard__date_from
+msgid "Date From"
+msgstr "من"
+
+#. module: touch_payroll_report
+#: model:ir.model.fields,field_description:touch_payroll_report.field_payroll_report_wizard__date_to
+msgid "Date To"
+msgstr "الى"
+
+#. module: touch_payroll_report
+#: model_terms:ir.ui.view,arch_db:touch_payroll_report.payroll_report_wizard_form
+msgid "Date from"
+msgstr "من"
+
+#. module: touch_payroll_report
+#: model_terms:ir.ui.view,arch_db:touch_payroll_report.payroll_report_wizard_form
+msgid "Date to"
+msgstr "الى"
+
+#. module: touch_payroll_report
+#: model_terms:ir.ui.view,arch_db:touch_payroll_report.report_payroll_pdf
+msgid "Designation"
+msgstr "الوظيفة"
+
+#. module: touch_payroll_report
+#: model:ir.model.fields,field_description:touch_payroll_report.field_payroll_report_wizard__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: touch_payroll_report
+#: model_terms:ir.ui.view,arch_db:touch_payroll_report.report_payroll_pdf
+msgid "Employee"
+msgstr "الموظف"
+
+#. module: touch_payroll_report
+#: model:ir.model.fields,field_description:touch_payroll_report.field_payroll_report_wizard__id
+msgid "ID"
+msgstr ""
+
+#. module: touch_payroll_report
+#: model:ir.model.fields,field_description:touch_payroll_report.field_payroll_report_wizard__write_uid
+msgid "Last Updated by"
+msgstr ""
+
+#. module: touch_payroll_report
+#: model:ir.model.fields,field_description:touch_payroll_report.field_payroll_report_wizard__write_date
+msgid "Last Updated on"
+msgstr ""
+
+#. module: touch_payroll_report
+#: model_terms:ir.ui.view,arch_db:touch_payroll_report.report_payroll_pdf
+msgid "No"
+msgstr "الرقم"
+
+#. module: touch_payroll_report
+#: model:ir.model.fields,field_description:touch_payroll_report.field_payroll_report_wizard__payroll_ids
+msgid "Payroll"
+msgstr ""
+
+#. module: touch_payroll_report
+#: model:ir.actions.act_window,name:touch_payroll_report.action_payroll_report_action
+#: model:ir.ui.menu,name:touch_payroll_report.payroll_report_menu_wizard
+#: model_terms:ir.ui.view,arch_db:touch_payroll_report.payroll_report_wizard_form
+msgid "Payroll Report"
+msgstr "تقرير المرتبات"
+
+#. module: touch_payroll_report
+#: model:ir.actions.report,name:touch_payroll_report.xlsx_payroll_report
+msgid "Payroll XLSX"
+msgstr ""
+
+#. module: touch_payroll_report
+#: model_terms:ir.ui.view,arch_db:touch_payroll_report.report_payroll_pdf
+msgid "Payslip Ref"
+msgstr "كشف الراتب"
+
+#. module: touch_payroll_report
+#: model:ir.actions.report,name:touch_payroll_report.action_report_payroll_pdf
+msgid "Payslip Report"
+msgstr "تقرير المرتبات"
+
+#. module: touch_payroll_report
+#: model:ir.model.fields,field_description:touch_payroll_report.field_payroll_report_wizard__period
+#: model_terms:ir.ui.view,arch_db:touch_payroll_report.report_payroll_pdf
+msgid "Period"
+msgstr "الفترة"
+
+#. module: touch_payroll_report
+#: model_terms:ir.ui.view,arch_db:touch_payroll_report.payroll_report_wizard_form
+msgid "Print Excel"
+msgstr "اكسل"
+
+#. module: touch_payroll_report
+#: model_terms:ir.ui.view,arch_db:touch_payroll_report.payroll_report_wizard_form
+msgid "Print Pdf"
+msgstr "PDF"
+
+#. module: touch_payroll_report
+#: model_terms:ir.ui.view,arch_db:touch_payroll_report.report_payroll_pdf
+msgid "Total"
+msgstr "الاجمالى"
+
+#. module: touch_payroll_report
+#: model:ir.model,name:touch_payroll_report.model_payroll_report_wizard
+msgid "payroll.report.wizard"
+msgstr ""
+
+#. module: touch_payroll_report
+#: model:ir.model,name:touch_payroll_report.model_report_touch_payroll_report_excel_payroll_report
+msgid "report.touch_payroll_report.excel_payroll_report"
+msgstr ""
+
+#. module: touch_payroll_report
+#: model:ir.model,name:touch_payroll_report.model_report_touch_payroll_report_report_payroll_pdf
+msgid "report.touch_payroll_report.report_payroll_pdf"
+msgstr ""
+
+#. module: touch_payroll_report
+#: model_terms:ir.ui.view,arch_db:touch_payroll_report.report_payroll_pdf
+msgid "to"
+msgstr "الى"

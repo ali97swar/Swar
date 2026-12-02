@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="xlsx_rental_employee_report" model="ir.actions.report">
+        <field name="name">Rental XLSX</field>
+        <field name="model">rental.employee.wizard</field>
+        <field name="type">ir.actions.report</field>
+        <field name="report_name">swar_customization.xlsx_rental_employees_invoices_report</field>
+        <field name="report_type">xlsx</field>
+        <field name="report_file">swar_customization.xlsx_rental_employees_invoices_report</field>
+    </record>
+</odoo>

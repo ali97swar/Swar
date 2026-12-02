@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+
+    <record id="action_report_payroll_pdf" model="ir.actions.report">
+        <field name="name">Payslip Report</field>
+        <field name="model">payroll.report.wizard</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">touch_payroll_report.report_payroll_pdf</field>
+        <field name="report_file">touch_payroll_report.report_payroll_pdf</field>
+    </record>
+
+
+    <template id="report_payroll_pdf">
+        <t t-call="web.html_container">
+            <t t-call="web.external_layout">
+                <div class="row">
+                    <div class="col-2" dir="ltr" style="font-size:18px;">From :
+                        <span t-esc="date_from"/>
+                    </div>
+                    <div class="col-2" dir="ltr" style="font-size:18px;">To :
+                        <span t-esc="date_to"/>
+                    </div>
+                </div>
+                <br/>
+                <table class="table table-condensed" width="100%">
+                    <thead>
+                        <tr>
+                            <th>No</th>
+                            <th>Payslip Ref</th>
+                            <th>Employee</th>
+                            <t t-foreach="rule_dict.keys()" t-as="rule">
+                                <th>
+                                    <t t-esc="rule"/>
+                                </th>
+                            </t>
+                        </tr>
+
+                    </thead>
+                    <tbody>
+                        <t t-set="sequence" t-value="1"/>
+                        <t t-foreach="docs" t-as="doc">
+                            <tr>
+                                <td>
+                                    <t t-esc="sequence"/>
+                                </td>
+                                <td>
+                                    <t t-esc="doc.number"/>
+                                </td>
+                                <td>
+                                    <t t-esc="doc.employee_id.name"/>
+                                </td>
+
+                                <t t-foreach="rule_dict.keys()" t-as="rule">
+                                    <td>
+                                        <t t-set="line_found" t-value="False"/>
+                                        <t t-foreach="doc.line_ids" t-as="line">
+                                            <t t-if="line.salary_rule_id.name == rule">
+                                                <t t-esc="line.total"/>
+                                                <t t-set="line_found" t-value="True"/>
+                                            </t>
+                                        </t>
+                                        <t t-if="not line_found">0.00</t>
+                                    </td>
+                                </t>
+                            </tr>
+                            <t t-set="sequence" t-value="sequence + 1"/>
+                        </t>
+                        <tr>
+                            <td colspan="3" class="text-center">Total</td>
+                            <t t-foreach="rule_dict.keys()" t-as="rule">
+                                <td>
+                                    <t t-esc="'{0:,.2f}'.format(round(total_dict.get(rule, 0.00), 2))"/>
+                                </td>
+                            </t>
+                        </tr>
+                    </tbody>
+                </table>
+            </t>
+        </t>
+
+    </template>
+
+</odoo>

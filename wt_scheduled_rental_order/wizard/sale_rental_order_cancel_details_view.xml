@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="view_sale_order_cancellation_details_form" model="ir.ui.view">
+        <field name="name">sale.order.cancellation.details.form</field>
+        <field name="model">sale.order.cancellation.details</field>
+        <field name="arch" type="xml">
+            <form string="Cancellation Details">
+                <sheet>
+                    <group>
+                        <!-- <field name="order_id" readonly="1"/> -->
+                        <field name="cancellation_requested" invisible="1"/>
+                        <field name="cancel_by"/>
+                        <field name="cancel_reason"/>
+                    </group>
+                    <footer>
+                        <button name="action_confirm_cancel" type="object" string="Confirm Cancellation" class="btn-primary"/>
+                        <button string="Cancel" class="btn-secondary" special="cancel"/>
+                    </footer>
+                </sheet>
+            </form>
+        </field>
+    </record>
+     <record id="view_sale_order_tree_approval" model="ir.ui.view">
+        <field name="name">sale.order.tree.approval</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//tree" position="inside">
+                <button name="action_manager_approve_cancel" type="object"
+                        string="Approve"
+                        class="oe_highlight o_activity_approve"
+                       />
+                <button name="action_manager_refuse_cancel" type="object"
+                        string="Reject"
+                        class="o_activity_reject"
+                        />
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

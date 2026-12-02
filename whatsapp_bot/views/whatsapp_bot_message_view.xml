@@ -1,0 +1,41 @@
+<odoo>
+    <record id="view_whatsapp_bot_message_form" model="ir.ui.view">
+        <field name="name">whatsapp.bot.message.form</field>
+        <field name="model">whatsapp.bot.message</field>
+        <field name="arch" type="xml">
+            <form string="WhatsApp Bot Message">
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="reply_template_id"/>
+                        <field name="active"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_whatsapp_bot_message_tree" model="ir.ui.view">
+        <field name="name">whatsapp.bot.message.tree</field>
+        <field name="model">whatsapp.bot.message</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="name"/>
+                <field name="reply_template_id"/>
+                <field name="active"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="action_whatsapp_bot_message" model="ir.actions.act_window">
+        <field name="name">WhatsApp Bot</field>
+        <field name="res_model">whatsapp.bot.message</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <menuitem id="menu_whatsapp_bot"
+              name="WhatsApp Bot"
+              parent="whatsapp.whatsapp_configuration_menu"
+              action="action_whatsapp_bot_message"
+              sequence="15"/>
+</odoo>

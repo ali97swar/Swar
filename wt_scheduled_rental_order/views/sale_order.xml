@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="wt_rental_order_form_view" model="ir.ui.view">
+        <field name="name">rental.order.form.wt</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale_renting.rental_order_form_view"/>
+        <field name="arch" type="xml">
+            <div invisible="not is_rental_order and not rental_start_date" position="after">
+                <field name="schedule"/>
+                <field name="repeat_related_order_ids" widget="many2many_tags"/>
+            </div>
+
+            <xpath expr="//group[@name='sale_reporting']" position="after">
+                <group string="Cancellation Details">
+                    <field name="cancel_by" readonly="1"/>
+                    <field name="cancel_reason" readonly="1"/>
+                </group>
+            </xpath>
+            <xpath position="replace" expr="//button[@name='action_cancel']">
+                  <field name="cancellation_requested" invisible="1"/>
+              <button name="action_cancel" string="To Cancel" class="oe_highlight" type="object"
+                 invisible="cancellation_requested or state == 'cancel' or state == 'draft'"/>
+            </xpath>
+
+            <xpath expr="//header" position="inside">
+               <field name="cancellation_requested" invisible="1"/>
+                <button name="action_manager_approve_cancel"
+                        string="Approve Cancellation"
+                        type="object"
+                        class="oe_highlight"
+                        groups="swar_customization.swar_confirm_free_so"
+                        invisible="not cancellation_requested or state == 'cancel' or state == 'draft'"
+                       />
+                <button name="action_manager_refuse_cancel"
+                        string="Refuse Cancellation"
+                        type="object"
+                        class="btn-secondary"
+                        groups="swar_customization.swar_confirm_free_so"
+                       invisible="not cancellation_requested or state == 'cancel' or state == 'draft'"
+                       />
+            </xpath>
+        </field>
+    </record>
+</odoo>

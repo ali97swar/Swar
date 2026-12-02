@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+        <template id="report_payslip_inherit" inherit_id="hr_payroll.report_payslip">
+            <xpath expr="//div[@id='to_pay']" postion="after">
+                <div class="row" style="text-align:center;">
+                    <div class="col-3">
+                        <strong> HR Manager</strong>
+                    </div>
+                    <div class="col-1"/>
+                     <div class="col-3">
+                        <strong> Accountant</strong>
+                    </div>
+                    <div class="col-1"/>
+                     <div class="col-3">
+                        <strong> Employee</strong>
+                    </div>
+                    <div class="col-1"/>
+                </div>
+                <div class="row" style="height:50px;"/>
+                <div class="row" style="text-align:center;">
+                    <div class="col-3">
+                        <strong> --------------------- </strong>
+                    </div>
+                    <div class="col-1"/>
+                     <div class="col-3">
+                        <strong> --------------------- </strong>
+                    </div>
+                    <div class="col-1"/>
+                     <div class="col-3">
+                        <strong> --------------------- </strong>
+                    </div>
+                    <div class="col-1"/>
+                </div>
+            </xpath>
+        </template>
+</odoo>

@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+
+    <record id="view_order_form_inherit_swar" model="ir.ui.view">
+        <field name="name">sale.order.form.sale.inherit.swar</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='partner_id'] " position="after">
+                <field string="Employee" name="rental_employee_id" readonly="1" force_save="1"/>
+                <field name="advance_payment_id" readonly="1" force_save="1"/>
+                <field name="advance_payment_amount" readonly="1" string="Advance Payment Amount"/>
+                <field name="advance_payment_ids" widget="many2many_tags"/>
+                <field name="is_approved" invisible="1"/>
+                <field name="is_refused" invisible="1"/>
+                <field name="is_approved_cancel" invisible="1"/>
+                <field name="can_confirm_so" invisible="1"/>
+                <field name="contract_type" invisible="1"/>
+            </xpath>
+
+            <xpath expr="//header" position="inside">
+<!--                <button name="approve_so" type="object"-->
+<!--                        groups="swar_customization.swar_confirm_free_so" string="Approve"-->
+<!--                        invisible="is_approved or is_refused or contract_type != 'free'"/>-->
+
+                <button name="approve_so" type="object"
+                        groups="swar_customization.swar_confirm_free_so" string="Approve"
+                        invisible="is_approved or is_refused"/>
+
+                <!--  <button name="approved_and_cancel" type="object"
+                          groups="swar_customization.swar_confirm_free_so" string="Approve cancellation"
+                          invisible="state not in ['draft', 'sent', 'sale'] or not id or locked or  is_approved_cancel"/>-->
+            </xpath>
+            <!--   <xpath position="replace" expr="//button[@name='action_cancel']">
+                   <button name="action_cancel" type="object" string="Cancel"
+                           invisible="state not in ['draft', 'sent', 'sale'] or not id or locked or not is_approved_cancel"
+                           data-hotkey="x"/>
+               </xpath>-->
+
+            <xpath expr="//button[@name='action_confirm'][1]" position="attributes">
+                <attribute name="invisible">is_refused or state != 'sent' or not can_confirm_so</attribute>
+            </xpath>
+            <xpath expr="//button[@name='action_confirm'][2]" position="attributes">
+                <attribute name="invisible">is_refused or state != 'draft' or not can_confirm_so</attribute>
+            </xpath>
+
+        </field>
+    </record>
+
+    <record id="view_sale_order_form_inherit_advance" model="ir.ui.view">
+        <field name="name">sale.order.form.advance.payment.button</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header" position="inside">
+                <!--                <button-->
+                <!--                        name="action_open_advance_payment_wizard"-->
+                <!--                        type="object"-->
+                <!--                        string="Advance Payment"-->
+                <!--                        class="btn-primary"-->
+                <!--                        invisible="not is_rental_order or advance_payment_id or state!='draft'"-->
+                <!--                />-->
+                <button
+                        name="action_open_advance_payment_wizard"
+                        type="object"
+                        string="Advance Payment"
+                        class="btn-primary"
+                        invisible="not is_rental_order or state =='cancel' or advance_payment_id"
+                />
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_order_form_driver" model="ir.ui.view">
+        <field name="name">sale.order.form.driver</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="wt_scheduled_rental_order.wt_rental_order_form_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='schedule']" position="after">
+                <field name="driver_domain" readonly="1" invisible="1"/>
+                <!--                <field name="driver_id" readonly="state != 'draft'" required="schedule"/>-->
+                <field name="driver_id" required="schedule"/>
+                <!--                <field name="driver_id" readonly="state != 'draft'" required="schedule" domain="driver_domain"/>-->
+                <field name="order_note" readonly="state != 'draft'"/>
+                <field name="is_tool" readonly="state != 'draft'"/>
+            </xpath>
+
+            <xpath expr="//field[@name='rental_start_date']" position="after">
+                <field name="booking_date" invisible="1"/>
+                <field name="booking_from_hour" invisible="1"/>
+                <field name="booking_to_hour" invisible="1"/>
+            </xpath>
+
+            <!--            <xpath expr="//sheet/notebook" position="inside">-->
+            <!--                <page string="Commission Info">-->
+            <!--                    <group>-->
+            <!--                        <field name="commission_employee_id"/>-->
+            <!--                        <field name="commission_amount"/>-->
+            <!--                    </group>-->
+            <!--                </page>-->
+            <!--            </xpath>-->
+        </field>
+    </record>
+
+
+    <record id="view_sales_order_filter_strict_spaces" model="ir.ui.view">
+        <field name="name">sale.order.list.select.strict</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_sales_order_filter"/>
+        <field name="arch" type="xml">
+
+            <xpath expr="//field[@name='partner_id']" position="replace">
+
+                <field name="partner_id" operator="ilike" filter_domain="[('partner_id', 'ilike', self)]"/>
+            </xpath>
+            <xpath expr="//search" position="inside">
+
+                <field name="partner_name_nospace" string="Customer (ignore spaces)"/>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

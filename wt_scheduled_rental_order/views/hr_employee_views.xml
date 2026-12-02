@@ -1,0 +1,28 @@
+<odoo>
+    <record id="hr_job_form_inherit_driver_cleaner" model="ir.ui.view">
+        <field name="name">hr.job.form.is_driver_is_cleaner</field>
+        <field name="model">hr.job</field>
+        <field name="inherit_id" ref="hr.view_hr_job_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@class='oe_title']" position="after">
+                <group>
+                    <field name="is_cleaner"/>
+                    <field name="is_driver"/>
+                </group>
+            </xpath>
+        </field>
+    </record>
+    <record id="hr_employee_form_inherit_driver_schedule" model="ir.ui.view">
+        <field name="name">hr.employee.form.driver.schedule</field>
+        <field name="model">hr.employee</field>
+        <field name="inherit_id" ref="hr.view_employee_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='job_id']" position="after">
+                <field name="is_driver" invisible="1"/>
+                <field name="is_cleaner" invisible="1"/>
+                <field name="schedule" invisible="not (is_driver or is_cleaner)"/>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

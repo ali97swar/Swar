@@ -1,0 +1,241 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+#   * swar_online_appointment
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 17.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2025-01-01 00:00+0000\n"
+"PO-Revision-Date: 2025-01-01 00:00+0000\n"
+"Last-Translator: \n"
+"Language-Team: Arabic\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Language: ar\n"
+"Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 && n%100<=99 ? 4 : 5;\n"
+
+#. module: swar_online_appointment
+# Main page title
+msgid "Online Cleaning Appointment"
+msgstr "حجز تنظيف عبر الإنترنت"
+
+#. module: swar_online_appointment
+# Labels
+msgid "Visit Type"
+msgstr "نوع الزيارة"
+
+#. module: swar_online_appointment
+msgid "One-time visit"
+msgstr "زيارة لمرة واحدة"
+
+#. module: swar_online_appointment
+msgid "Recurring visits"
+msgstr "زيارات متكررة"
+
+#. module: swar_online_appointment
+msgid "Date"
+msgstr "التاريخ"
+
+#. module: swar_online_appointment
+msgid "Duration"
+msgstr "المدة"
+
+#. module: swar_online_appointment
+msgid "Shift"
+msgstr "الفترة"
+
+#. module: swar_online_appointment
+msgid "Morning (AM)"
+msgstr "صباحًا (ص)"
+
+#. module: swar_online_appointment
+msgid "Evening (PM)"
+msgstr "مساءً (م)"
+
+#. module: swar_online_appointment
+msgid "Available start times"
+msgstr "أوقات البداية المتاحة"
+
+#. module: swar_online_appointment
+msgid "Update Slots"
+msgstr "تحديث الأوقات"
+
+#. module: swar_online_appointment
+msgid "No valid slots for this date, duration and shift. Please adjust your selection or check configuration."
+msgstr "لا توجد أوقات متاحة لهذا التاريخ والمدة والفترة. يرجى تعديل الاختيار أو التحقق من الإعدادات."
+
+#. module: swar_online_appointment
+# Menu item
+msgid "Online Appointment"
+msgstr "حجز إلكتروني"
+
+#. module: swar_online_appointment
+# Stepper labels
+msgid "Date &amp; Time"
+msgstr "التاريخ والوقت"
+
+#. module: swar_online_appointment
+msgid "Details &amp; Address"
+msgstr "التفاصيل والعنوان"
+
+#. module: swar_online_appointment
+msgid "Cleaners"
+msgstr "المنظفون"
+
+#. module: swar_online_appointment
+msgid "Review &amp; Payment"
+msgstr "مراجعة والدفع"
+
+#. module: swar_online_appointment
+# Thank you page
+msgid "Thank you for your booking!"
+msgstr "شكرًا لحجزك!"
+
+#. module: swar_online_appointment
+msgid "Your booking has been created with reference:"
+msgstr "تم إنشاء حجزك بالرقم المرجعي:"
+
+#. module: swar_online_appointment
+msgid "Your booking has been created successfully."
+msgstr "تم إنشاء حجزك بنجاح."
+
+#. module: swar_online_appointment
+msgid "Back to Home"
+msgstr "العودة إلى الصفحة الرئيسية"
+
+#. module: swar_online_appointment
+# Portal home tile
+msgid "Show Online Appointments"
+msgstr "عرض الحجوزات الإلكترونية"
+
+#. module: swar_online_appointment
+msgid "Follow, reschedule or cancel your home cleaning appointments"
+msgstr "تتبع أو أعد جدولة أو ألغِ حجوزات التنظيف المنزلي الخاصة بك"
+
+#. module: swar_online_appointment
+msgid "Appointments"
+msgstr "الحجوزات"
+
+#. module: swar_online_appointment
+# Portal list / detail common strings
+msgid "Search..."
+msgstr "بحث..."
+
+#. module: swar_online_appointment
+msgid "Booking summary"
+msgstr "ملخص الحجز"
+
+#. module: swar_online_appointment
+msgid "Visit type:"
+msgstr "نوع الزيارة:"
+
+#. module: swar_online_appointment
+msgid "Recurring"
+msgstr "متكررة"
+
+#. module: swar_online_appointment
+msgid "One-time"
+msgstr "مرة واحدة"
+
+#. module: swar_online_appointment
+msgid "Date:"
+msgstr "التاريخ:"
+
+#. module: swar_online_appointment
+msgid "Time:"
+msgstr "الوقت:"
+
+#. module: swar_online_appointment
+msgid "Address:"
+msgstr "العنوان:"
+
+#. module: swar_online_appointment
+msgid "Cleaner(s):"
+msgstr "المنظف/المنظفون:"
+
+#. module: swar_online_appointment
+msgid "Price distribution"
+msgstr "توزيع السعر"
+
+#. module: swar_online_appointment
+msgid "Description"
+msgstr "الوصف"
+
+#. module: swar_online_appointment
+msgid "Qty"
+msgstr "الكمية"
+
+#. module: swar_online_appointment
+msgid "Unit"
+msgstr "الوحدة"
+
+#. module: swar_online_appointment
+msgid "Subtotal"
+msgstr "الإجمالي الفرعي"
+
+#. module: swar_online_appointment
+msgid "VAT"
+msgstr "الضريبة"
+
+#. module: swar_online_appointment
+msgid "Total"
+msgstr "الإجمالي"
+
+#. module: swar_online_appointment
+# Reschedule / change-cleaner / cancel screens
+msgid "My Appointments"
+msgstr "حجوزاتي"
+
+#. module: swar_online_appointment
+msgid "Reschedule"
+msgstr "إعادة الجدولة"
+
+#. module: swar_online_appointment
+msgid "No cleaner is assigned yet to this booking."
+msgstr "لم يتم تعيين أي منظف لهذا الحجز بعد."
+
+#. module: swar_online_appointment
+msgid "Duration will remain"
+msgstr "ستظل المدة كما هي"
+
+#. module: swar_online_appointment
+msgid "Cleaner(s) will not change."
+msgstr "لن يتغير المنظف/المنظفون."
+
+#. module: swar_online_appointment
+msgid "New date"
+msgstr "تاريخ جديد"
+
+#. module: swar_online_appointment
+msgid "Current cleaner(s):"
+msgstr "المنظف/المنظفون الحاليون:"
+
+#. module: swar_online_appointment
+msgid "Select a cleaner to change:"
+msgstr "اختر المنظف الذي تريد تغييره:"
+
+#. module: swar_online_appointment
+msgid "Current selection:"
+msgstr "الاختيار الحالي:"
+
+#. module: swar_online_appointment
+msgid "Available cleaners for"
+msgstr "المنظفون المتاحون لـ"
+
+#. module: swar_online_appointment
+msgid "Change cleaner"
+msgstr "تغيير المنظف"
+
+#. module: swar_online_appointment
+msgid "Cancel appointment"
+msgstr "إلغاء الحجز"
+
+#. module: swar_online_appointment
+msgid "Reason"
+msgstr "السبب"
+
+#. module: swar_online_appointment
+msgid "Confirm cancellation"
+msgstr "تأكيد الإلغاء"

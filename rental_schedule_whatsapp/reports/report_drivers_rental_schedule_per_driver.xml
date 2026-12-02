@@ -1,0 +1,181 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+    <!-- ==========================================================
+         PER-DRIVER: Single Driver Schedule (WhatsApp attachment)
+       ========================================================== -->
+
+    <template id="report_drivers_rental_schedule_per_driver_document">
+        <t t-call="web.external_layout">
+            <!-- Here variables are passed directly from Python, NOT via 'data' -->
+            <t t-set="schedules" t-value="schedules"/>
+            <t t-set="driver" t-value="driver"/>
+            <t t-set="report_date" t-value="report_date"/>
+            <t t-set="print_time" t-value="print_time"/>
+            <t t-set="time_window" t-value="time_window"/>
+
+            <div class="page" style="padding-top: 30px !important;">
+
+                <!-- Morning / Afternoon header (cron / manual with time_window) -->
+                <t t-if="time_window">
+                    <div style="text-align:center; font-weight: bold; font-size: 20px; margin: 10px 0;">
+                        <strong t-if="time_window == 'morning'">Morning Schedule</strong>
+                        <strong t-if="time_window == 'afternoon'">Afternoon Schedule</strong>
+                    </div>
+                </t>
+
+                <h2 style="text-align:center;">
+                    Driver Rental Schedule
+                </h2>
+
+                <div class="row">
+                    <div class="col-6 text-start">
+                        <p>Report Date:
+                            <strong t-esc="report_date"/>
+                        </p>
+                        <p>Driver:
+                            <strong t-esc="driver.name"/>
+                        </p>
+                    </div>
+                    <div class="col-6 text-end">
+                        <p>Printed At:
+                            <strong t-esc="print_time"/>
+                        </p>
+                    </div>
+                </div>
+
+                <div class="row mt-3">
+                    <table class="table table-sm" style="width:100%; font-size: 11px;">
+                        <thead>
+                            <tr>
+                                <th style="border: 1px solid #000;">#</th>
+                                <th style="border: 1px solid #000;">Customer</th>
+                                <th style="border: 1px solid #000;">Mobile</th>
+                                <th style="border: 1px solid #000;">Cleaners</th>
+                                <th style="border: 1px solid #000;">Start</th>
+                                <th style="border: 1px solid #000;">End</th>
+                                <th style="border: 1px solid #000;">Address</th>
+                                <th style="border: 1px solid #000;">Note / Location</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <t t-set="index" t-value="1"/>
+                            <t t-foreach="schedules" t-as="s">
+                                <tr t-att-style="
+                                    'background-color: #ffecec; border:1px solid #ff4d4d;'
+                                    if s.get('status') == 'cancel'
+                                    else (
+                                        'background-color: #fff3cd; border:1px solid #ffecb5;'
+                                        if s.get('is_modified')
+                                        else ''
+                                    )">
+
+                                    <td style="border: 1px solid #000;">
+                                        <t t-esc="index"/>
+                                    </td>
+
+                                    <td style="border: 1px solid #000;">
+                                        <t t-esc="s.get('partner_name')"/>
+                                    </td>
+
+                                    <td style="border: 1px solid #000;">
+                                        <t t-if="s.get('partner_mobile')">
+                                            <a t-att-href="'https://wa.me/%s' % s.get('partner_mobile').replace('+', '').replace(' ', '')">
+                                                <t t-esc="s.get('partner_mobile')"/>
+                                            </a>
+                                        </t>
+                                    </td>
+
+                                    <td style="border: 1px solid #000;">
+                                        <t t-esc="s.get('cleaners')"/>
+                                    </td>
+
+                                    <td style="border: 1px solid #000;">
+                                        <t t-esc="s.get('start')"/>
+                                    </td>
+
+                                    <td style="border: 1px solid #000;">
+                                        <t t-esc="s.get('end')"/>
+                                    </td>
+
+                                    <td style="border: 1px solid #000;">
+                                        <t t-set="street" t-value="s.get('street') or ''"/>
+                                        <t t-set="city" t-value="s.get('city') or ''"/>
+                                        <t t-if="street or city">
+                                            <t t-esc="street"/>
+                                            <t t-if="street and city">
+                                                <span>,</span>
+                                            </t>
+                                            <t t-esc="city"/>
+                                        </t>
+                                    </td>
+
+                                    <td style="border: 1px solid #000;">
+                                        <t t-set="note" t-value="s.get('order_note') or ''"/>
+                                        <t t-set="map_location" t-value="s.get('map_location') or ''"/>
+                                        <t t-set="note_url" t-value="''"/>
+
+                                        <t t-if="note">
+                                            <t t-set="note_parts" t-value="note.split('MAP::', 1)"/>
+                                            <t t-if="len(note_parts) &gt; 1">
+                                                <t t-set="note" t-value="note_parts[0].strip()"/>
+                                                <t t-set="note_url" t-value="note_parts[1].strip()"/>
+                                            </t>
+                                        </t>
+
+                                        <t t-if="not note_url and map_location">
+                                            <t t-set="note_url" t-value="map_location.strip()"/>
+                                        </t>
+
+                                        <p>
+                                            <t t-if="note">
+                                                <t t-esc="note"/>
+                                                <br t-if="note_url"/>
+                                            </t>
+
+                                            <t t-if="note_url">
+                                                <t t-if="note_url.startswith('http://') or note_url.startswith('https://')">
+                                                    <a t-att-href="note_url" target="_blank">Map Location</a>
+                                                </t>
+                                                <t t-else="">
+                                                    <a t-att-href="'https://' + note_url" target="_blank">
+                                                        Map Location
+                                                    </a>
+                                                </t>
+                                            </t>
+                                        </p>
+
+                                        <t t-if="s.get('is_tool')">
+                                            <br/>TOOLS
+                                        </t>
+
+                                        <t t-if="s.get('status') == 'cancel'">
+                                            <div style="color:#842029; font-weight:bold; margin-top:4px;">CANCELED</div>
+                                        </t>
+                                    </td>
+                                </tr>
+                                <t t-set="index" t-value="index + 1"/>
+                            </t>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </t>
+    </template>
+
+    <template id="report_drivers_rental_schedule_per_driver">
+        <t t-call="web.html_container">
+            <t t-call="rental_schedule_whatsapp.report_drivers_rental_schedule_per_driver_document"/>
+        </t>
+    </template>
+
+    <record id="action_drivers_rental_schedule_per_driver_report" model="ir.actions.report">
+        <field name="name">Driver Schedule (Per Driver)</field>
+        <field name="model">send.rental.schedule.wizard</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">rental_schedule_whatsapp.report_drivers_rental_schedule_per_driver</field>
+        <field name="report_file">rental_schedule_whatsapp.report_drivers_rental_schedule_per_driver</field>
+        <field name="print_report_name">'Driver_Schedule_%s' % (object.date or '')</field>
+    </record>
+
+</odoo>

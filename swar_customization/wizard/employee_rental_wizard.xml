@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="Big5" ?>
+<odoo>
+
+
+    <record id="rental_employee_wizard_form" model="ir.ui.view">
+        <field name="name">rental employee wizard Form</field>
+        <field name="model">rental.employee.wizard</field>
+        <field name="arch" type="xml">
+            <form>
+                <group>
+                    <group>
+                        <field name="date" required="1"/>
+                        <field name="invoice_ids" invisible="1"/>
+                    </group>
+                    <group>
+                        <field name="date_to" required="1"/>
+                    </group>
+                </group>
+                <group>
+                    <field name="schedule"/>
+                </group>
+                <div>
+                    <label for="skip_adv_related_to_inv" string="Skip Advances related to Invoices"/>
+                    <field name="skip_adv_related_to_inv"/>
+                    <br/>
+                    <small>
+                        This option if checked, it will skip the advance payments related to invoices
+                        in the Invoices table.
+                    </small>
+                </div>
+                <footer>
+                    <button name="print_rental_employee_xlsx_report" string="Print EXCEL" type="object"
+                            class="oe_highlight"
+                            data-hotkey="q"/>
+                    <button name="print_rental_employee_pdf_report" string="Print PDF" type="object"
+                            class="oe_highlight"
+                            data-hotkey="q"/>
+
+                    <button string="Cancel" class="btn-secondary" special="cancel" data-hotkey="x"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+
+    <record id="action_rental_reporting_menu" model="ir.actions.act_window">
+        <field name="name">Rental report</field>
+        <field name="res_model">rental.employee.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <menuitem id="rental_reporting_new_root" name="Reporting" parent="sale_renting.rental_menu_root" sequence="6"/>
+
+    <menuitem
+            parent="rental_reporting_new_root"
+            id="menu_rental_reporting_invoices"
+            name="Invoices Report"
+            groups="account.group_account_manager,base.group_erp_manager"
+            action="action_rental_reporting_menu"/>
+
+    <record id="sale_renting.menu_rental_reporting" model="ir.ui.menu">
+        <field name="parent_id" ref="swar_customization.rental_reporting_new_root"/>
+        <field name="groups_id" eval="[(4, ref('account.group_account_manager')), (4, ref('base.group_erp_manager'))]"/>
+    </record>
+
+
+</odoo>

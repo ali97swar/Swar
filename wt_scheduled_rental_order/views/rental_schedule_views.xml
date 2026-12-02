@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+    <record id="wt_rental_schedule_cleaner_view_gantt" model="ir.ui.view">
+        <field name="name">sale.rental.schedule.cleaner.gantt.wt</field>
+        <field name="model">sale.rental.schedule</field>
+        <field name="inherit_id" ref="sale_renting.rental_schedule_view_gantt"/>
+
+        <field name="arch" type="xml">
+            <xpath expr="//gantt" position="attributes">
+                <attribute name="default_group_by">cleaner_id</attribute>
+                <attribute name="groups_limit">200</attribute>
+                <attribute name="js_class">scheduled_rental_order_gantt</attribute>
+                <attribute name="thumbnails">{'cleaner_id': 'avatar_128'}</attribute>
+                <attribute name="create">false</attribute>
+                <attribute name="cell_create">true</attribute>
+                <attribute name="edit">true</attribute>
+                <attribute name="on_create"></attribute>
+            </xpath>
+
+            <xpath expr="//gantt/field[@name='product_uom_qty']" position="after">
+                <field name="cleaner_id"/>
+                <field name="cutomer_name"/>
+                <field name="cutomer_address"/>
+                <field name="cutomer_city"/>
+                <field name="cutomer_phone"/>
+                <field name="cutomer_mobile"/>
+                <field name="cutomer_zip"/>
+                <field name="rental_start_time"/>
+                <field name="rental_payment_state"/>
+                <field name="rental_hours"/>
+            </xpath>
+
+            <xpath expr="//templates/div[@t-name='gantt-popover']" position="replace">
+                <div t-name="gantt-popover">
+                    <div>
+                        <strong>Order # —</strong>
+                        <t t-esc="name"/>
+                    </div>
+                    <div>
+                        <strong>State # —</strong>
+                        <t t-esc="rental_payment_state"/>
+                    </div>
+                    <div>
+                        <strong>Pickup —</strong>
+                        <t t-esc="pickup_date.toFormat('f')"/>
+                    </div>
+                    <div>
+                        <strong>Return —</strong>
+                        <t t-esc="return_date.toFormat('f')"/>
+                    </div>
+                    <div>
+                        <strong>Customer —</strong>
+                        <t t-esc="cutomer_name"/>
+                    </div>
+                    <div>
+                        <strong>Address —</strong>
+                        <t t-esc="cutomer_address"/>
+                    </div>
+                    <div>
+                        <strong>Phone —</strong>
+                        <t t-esc="cutomer_phone"/>
+                    </div>
+                    <div>
+                        <strong>Mobile —</strong>
+                        <t t-esc="cutomer_mobile"/>
+                    </div>
+                    <div>
+                        <strong>Total Hours —</strong>
+                        <t t-esc="rental_hours"/>
+                    </div>
+                </div>
+            </xpath>
+
+        </field>
+    </record>
+
+    <record id="sale_renting.menu_rental_schedule" model="ir.ui.menu">
+        <field name="sequence" eval="1"/>
+    </record>
+
+    <record id="action_rental_cleaner_gantt" model="ir.actions.act_window">
+        <field name="name">Cleaners Gantt</field>
+        <field name="res_model">sale.rental.schedule</field>
+        <field name="view_mode">gantt</field>
+        <field name="view_id" ref="wt_rental_schedule_cleaner_view_gantt"/>
+        <field name="context">{'group_by_no_leaf': 1, 'search_default_group_by_cleaner_id': 1}</field>
+    </record>
+
+</odoo>
